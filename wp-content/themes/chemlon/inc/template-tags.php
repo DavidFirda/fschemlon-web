@@ -1,0 +1,207 @@
+<?php
+/**
+ * Pieces of the templates: page heads, the layout of block content, header and footer helpers.
+ */
+
+defined('ABSPATH') || exit;
+
+/**
+ * Lays out the blocks of a post: section blocks (Úvod, O súbore …) span the full width with their own
+ * background, cards (Ľudia, Programy, Albumy, the sale) sit in the page column, and ordinary text goes
+ * into a readable column. $tight = the text starts right under a page head.
+ */
+function chemlon_theme_content(?WP_Post $post = null, string $content = ''): void
+{
+    $post = $post ?: get_post();
+    $content = $content !== '' ? $content : (string)($post->post_content ?? '');
+    if (!has_blocks($content)) {
+        if (trim($content) !== '') {
+            echo '<div class="section section--tight"><div class="wrap"><div class="prose">' . wp_filter_content_tags(do_shortcode(wpautop($content))) . '</div></div></div>';
+        }
+        return;
+    }
+    $groups = [];
+    foreach (parse_blocks($content) as $b) {
+        if ($b['blockName'] === null && trim((string)$b['innerHTML']) === '') {
+            continue;
+        }
+        $layout = function_exists('chemlon_block_layout') ? chemlon_block_layout($b) : 'prose';
+        $last = count($groups) - 1;
+        if ($layout !== 'section' && $last >= 0 && $groups[$last][0] === 'column') {
+            $groups[$last][1][] = [$layout, $b];
+        } elseif ($layout === 'section') {
+            $groups[] = ['section', $b];
+        } else {
+            $groups[] = ['column', [[$layout, $b]]];
+        }
+    }
+    foreach ($groups as [$kind, $data]) {
+        if ($kind === 'section') {
+            echo render_block($data); // Rendered by the block (escaped there).
+            continue;
+        }
+        echo '<div class="section section--tight page-column"><div class="wrap">';
+        $prose = [];
+        $flush = function () use (&$prose): void {
+            if ($prose) {
+                $html = wp_filter_content_tags(do_shortcode(do_blocks(serialize_blocks($prose))));
+                if (trim(wp_strip_all_tags($html, true)) !== '' || str_contains($html, '<img') || str_contains($html, '<iframe')) {
+                    echo '<div class="prose">' . $html . '</div>';
+                }
+                $prose = [];
+            }
+        };
+        foreach ($data as [$layout, $b]) {
+            if ($layout === 'prose') {
+                $prose[] = $b;
+                continue;
+            }
+            $flush();
+            echo render_block($b);
+        }
+        $flush();
+        echo '</div></div>';
+    }
+}
+
+/** Header of a page: a photo with the kerchief edge when the page has a featured image, else plain. */
+function chemlon_theme_page_head(array $o): void
+{
+    $o += ['title' => '', 'lead' => '', 'image' => 0, 'icon' => '', 'meta' => '', 'class' => ''];
+    if ($o['image'] && wp_attachment_is_image($o['image'])) {
+        $prev = function_exists('chemlon_img_ctx') ? chemlon_img_ctx(['place' => 'Obrázok stránky (v editore vpravo: Obrázok)', 'owner' => (int)get_queried_object_id()]) : null;
+        echo '<header class="cover ' . esc_attr($o['class']) . '"><div class="cover-media">' . chemlon_img((int)$o['image'], 'chemlon-hero', '100vw', '', false) . '</div><div class="wrap cover-content">';
+        echo $o['icon'] ? '<span class="head-icon" aria-hidden="true">' . chemlon_icon($o['icon']) . '</span>' : '';
+        echo '<h1>' . esc_html($o['title']) . '</h1>';
+        if ($o['lead'] !== '') {
+            echo '<p class="lead">' . esc_html($o['lead']) . '</p>';
+        }
+        echo '</div>' . chemlon_kerchief_edge('cover-edge') . '</header>';
+        if ($prev !== null) {
+            chemlon_img_ctx($prev);
+        }
+        return;
+    }
+    echo '<header class="page-head ' . esc_attr($o['class']) . '"><div class="wrap">';
+    echo $o['icon'] ? '<span class="head-icon" aria-hidden="true">' . chemlon_icon($o['icon']) . '</span>' : '';
+    echo '<h1>' . esc_html($o['title']) . '</h1>';
+    if ($o['lead'] !== '') {
+        echo '<p class="lead">' . esc_html($o['lead']) . '</p>';
+    }
+    if ($o['meta'] !== '') {
+        echo '<p class="album-meta">' . esc_html($o['meta']) . '</p>';
+    }
+    echo '</div></header>';
+}
+
+/** Lead under the title: the page's excerpt written by the editor (never generated from the text). */
+function chemlon_theme_lead(WP_Post $post): string
+{
+    return has_excerpt($post) ? (string)$post->post_excerpt : '';
+}
+
+/** Pages of the sale show a note about the test mode while Stripe is not connected. */
+function chemlon_theme_is_sale_page(): bool
+{
+    if (is_singular('chemlon_koncert')) {
+        return true;
+    }
+    if (is_page()) {
+        $id = chemlon_original((int)get_queried_object_id());
+        $pages = get_option('chemlon_pages', []);
+        return in_array($id, array_map('intval', [$pages['pokladna'] ?? 0, $pages['objednavka'] ?? 0, $pages['program'] ?? 0]), true);
+    }
+    return false;
+}
+
+/** Home address in the current language. */
+function chemlon_theme_home(): string
+{
+    return function_exists('pll_home_url') ? pll_home_url() : home_url('/');
+}
+
+/** The other language for the switch in the header: [slug, name, url] or null. */
+function chemlon_theme_other_language(): ?array
+{
+    if (!function_exists('chemlon_language_links') || !get_theme_mod('chemlon_lang_switch', true)) {
+        return null;
+    }
+    foreach (chemlon_language_links() as $l) {
+        if (!$l['current']) {
+            return $l;
+        }
+    }
+    return null;
+}
+
+function chemlon_theme_socials(): array
+{
+    if (!chemlon_theme_ready()) {
+        return [];
+    }
+    return array_filter([
+        'facebook' => [(string)chemlon_option('facebook_url'), 'Facebook'],
+        'instagram' => [(string)chemlon_option('instagram_url'), 'Instagram'],
+    ], fn($s) => $s[0] !== '');
+}
+
+/** Description and sharing picture when no SEO plugin takes care of it. */
+function chemlon_theme_meta(): void
+{
+    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('THE_SEO_FRAMEWORK_VERSION') || class_exists('AIOSEO\Plugin\AIOSEO')) {
+        return;
+    }
+    $desc = get_bloginfo('description');
+    $share = (int)get_theme_mod('chemlon_share_image');
+    $image = $share && ($src = wp_get_attachment_image_url($share, 'large')) ? $src : get_template_directory_uri() . '/assets/img/og-chemlon.jpg';
+    $title = wp_get_document_title();
+    if (is_singular()) {
+        $post = get_queried_object();
+        if ($post instanceof WP_Post) {
+            if (has_excerpt($post)) {
+                $desc = wp_strip_all_tags($post->post_excerpt);
+            }
+            $thumb = (int)get_post_thumbnail_id($post);
+            if (!$thumb && is_front_page() && function_exists('chemlon_gallery_ids')) {
+                foreach (parse_blocks($post->post_content) as $b) {
+                    if ($b['blockName'] === 'chemlon/uvod' && !empty($b['attrs']['images'][0])) {
+                        $thumb = (int)$b['attrs']['images'][0];
+                        break;
+                    }
+                }
+            }
+            if ($thumb && ($src = wp_get_attachment_image_url($thumb, 'large'))) {
+                $image = $src;
+            }
+        }
+    }
+    $locale = function_exists('chemlon_lang') && chemlon_lang() === 'en' ? 'en_GB' : 'sk_SK';
+    printf("<meta name=\"description\" content=\"%s\">\n", esc_attr($desc));
+    printf("<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n<meta property=\"og:image\" content=\"%s\">\n<meta property=\"og:locale\" content=\"%s\">\n<meta property=\"og:type\" content=\"website\">\n", esc_attr($title), esc_attr($desc), esc_url($image), esc_attr($locale));
+}
+
+/** Pages of the sale are not indexed. */
+add_filter('wp_robots', function (array $robots): array {
+    if (function_exists('chemlon_original') && is_page()) {
+        $pages = get_option('chemlon_pages', []);
+        $id = chemlon_original((int)get_queried_object_id());
+        if (in_array($id, array_map('intval', [$pages['pokladna'] ?? 0, $pages['objednavka'] ?? 0, $pages['ucet'] ?? 0]), true)) {
+            $robots['noindex'] = true;
+            $robots['follow'] = true;
+        }
+    }
+    return $robots;
+});
+
+/** Fallback for the main menu before menus are set up. */
+function chemlon_theme_menu_fallback(): string
+{
+    $out = '';
+    foreach (['program' => __('Program', 'chemlon'), 'o-subore' => __('O súbore', 'chemlon'), 'galeria' => __('Galéria', 'chemlon'), 'kontakt' => __('Kontakt', 'chemlon')] as $key => $label) {
+        $id = function_exists('chemlon_page_id') ? chemlon_page_id($key) : 0;
+        if ($id) {
+            $out .= '<li><a href="' . esc_url(get_permalink($id)) . '"' . (is_page($id) ? ' aria-current="page"' : '') . '>' . esc_html($label) . '</a></li>';
+        }
+    }
+    return $out;
+}

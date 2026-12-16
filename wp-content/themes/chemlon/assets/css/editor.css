@@ -1,0 +1,9 @@
+/* The block editor shows the sections as on the site; animations that wait for scrolling are off. */
+[data-reveal], [data-reveal="clip"] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+.hero-curtain, .hero-controls { display: none !important; }
+.hero-logo, .hero h1, .hero-lead, .hero-actions, .hero-ticket { animation: none !important; }
+.hero { min-height: 32rem; }
+.wp-block[data-type^="chemlon/"] { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+.wp-block[data-type^="chemlon/"] .edge { display: block; }
+.editor-styles-wrapper { background: var(--bg); color: var(--ink); font-family: var(--text, "Instrument Sans", system-ui, sans-serif); }
+.editor-styles-wrapper .wp-block-post-title { font-family: var(--display, Fraunces, Georgia, serif); }

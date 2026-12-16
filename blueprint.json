@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "FS Chemlon – web na skúšku",
+    "description": "Téma a plugin FS Chemlon s obsahom webu, prihlásený administrátor.",
+    "author": "DavidFirda"
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "sk_SK" },
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "polylang" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "git:directory", "url": "https://github.com/DavidFirda/fschemlon-web", "ref": "HEAD", "path": "wp-content/plugins/chemlon" },
+      "options": { "activate": true, "targetFolderName": "chemlon" }
+    },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "git:directory", "url": "https://github.com/DavidFirda/fschemlon-web", "ref": "HEAD", "path": "wp-content/themes/chemlon" },
+      "options": { "activate": true, "targetFolderName": "chemlon" }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\ndefine('WP_ADMIN', true);\nrequire_once '/wordpress/wp-load.php';\nrequire_once ABSPATH . 'wp-admin/includes/admin.php';\nwp_set_current_user(1);\n// Na skúšku stačia menšie náhľady, import je tak rýchlejší.\nadd_filter('intermediate_image_sizes_advanced', fn($s) => array_intersect_key($s, ['medium' => 1, 'medium_large' => 1]));\nforeach (chemlon_run_import() as $line) { echo $line, \"\\n\"; }\nflush_rewrite_rules();\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+/*
+Theme Name: FS Chemlon
+Theme URI: https://fschemlon.sk/
+Author: FS Chemlon
+Description: Téma Folklórneho súboru Chemlon z Humenného. Svetlá a tmavá verzia, úvodná stránka z blokov FS Chemlon s prechodmi medzi časťami, predaj vstupeniek na miesta. Potrebuje plugin „FS Chemlon – obsah a vstupenky“; anglickú verziu robí Polylang.
+Version: 1.0.0
+Requires at least: 6.8
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: chemlon
+Tags: custom-logo, custom-menu, editor-style, translation-ready, block-styles
+*/
+
+/* The styles are in assets/css/site.css. */

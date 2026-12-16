@@ -1,0 +1,28 @@
+<?php
+/**
+ * Vzhľad → Prispôsobiť → FS Chemlon: the edge above the footer, the dark-mode button and the language
+ * switch. (The order, texts and edges of the home page sections are edited on the home page itself.)
+ */
+
+defined('ABSPATH') || exit;
+
+add_action('customize_register', function (WP_Customize_Manager $wp): void {
+    $wp->add_section('chemlon', ['title' => 'FS Chemlon', 'priority' => 30, 'description' => 'Poradie, texty a prechody častí úvodnej stránky upravíte priamo na stránke Úvod v editore blokov.']);
+
+    $wp->add_setting('chemlon_logo_colors', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_logo_colors', ['section' => 'title_tagline', 'priority' => 9, 'label' => 'Logo vo vlastných farbách', 'type' => 'checkbox',
+        'description' => 'Bez zaškrtnutia web logo prefarbí (modré v hlavičke, biele na fotkách) – logo musí mať priehľadné pozadie (PNG alebo WebP). Bez vlastného loga sa použije vstavaný nápis Chemlon.']);
+
+    $wp->add_setting('chemlon_share_image', ['default' => 0, 'sanitize_callback' => 'absint']);
+    $wp->add_control(new WP_Customize_Media_Control($wp, 'chemlon_share_image', ['section' => 'chemlon', 'mime_type' => 'image', 'label' => 'Obrázok pri zdieľaní na sociálnych sieťach',
+        'description' => 'Použije sa pri stránkach bez vlastného obrázka. Ideálne 1200 × 630 px. Bez neho sa použije obrázok s logom súboru.']));
+
+    $wp->add_setting('chemlon_footer_edge', ['default' => 'vlna', 'sanitize_callback' => fn($v) => in_array($v, ['vlna', 'obluk', 'sikmo', 'cipka', 'rovno'], true) ? $v : 'vlna']);
+    $wp->add_control('chemlon_footer_edge', ['section' => 'chemlon', 'label' => 'Prechod nad pätičkou', 'type' => 'select', 'choices' => ['vlna' => 'Vlna', 'obluk' => 'Oblúk', 'sikmo' => 'Šikmo', 'cipka' => 'Čipka', 'rovno' => 'Rovno']]);
+
+    $wp->add_setting('chemlon_theme_toggle', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_theme_toggle', ['section' => 'chemlon', 'label' => 'Tlačidlo tmavého režimu v hlavičke', 'type' => 'checkbox']);
+
+    $wp->add_setting('chemlon_lang_switch', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_lang_switch', ['section' => 'chemlon', 'label' => 'Prepínač SK / EN v hlavičke (keď je zapnutý Polylang)', 'type' => 'checkbox']);
+});

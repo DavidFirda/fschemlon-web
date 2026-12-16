@@ -1,0 +1,25 @@
+/* Sidebar of the FS Chemlon blocks in the block editor. */
+.chemlon-edges { border: 0; margin: 1rem 0 0; padding: 0; }
+.chemlon-edges legend { font-size: 11px; font-weight: 500; text-transform: uppercase; margin-bottom: .5rem; }
+.chemlon-edge-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.chemlon-edge-button.components-button { flex-direction: column; height: auto; padding: 6px 4px; gap: 2px; justify-content: center; font-size: 11px; }
+.chemlon-edge-button svg { color: #0045A4; }
+.chemlon-field-image, .chemlon-field-images { margin-bottom: 1rem; }
+.chemlon-field-label { font-size: 11px; font-weight: 500; text-transform: uppercase; margin: 0 0 .5rem; }
+.chemlon-thumb { display: inline-grid; place-items: center; width: 72px; height: 54px; border-radius: 4px; overflow: hidden; background: #f0f0f0; vertical-align: middle; margin: 0 .5rem .5rem 0; }
+.chemlon-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.chemlon-thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 0 0 .5rem; padding: 0; list-style: none; }
+.chemlon-thumbs li { display: grid; gap: 2px; justify-items: start; }
+.chemlon-thumbs .chemlon-thumb { width: 100%; height: 64px; margin: 0; }
+.chemlon-thumb-actions { display: flex; }
+.chemlon-lines textarea { font-family: ui-monospace, monospace; font-size: 12px; }
+.chemlon-people-editor .components-panel__body { border: 1px solid #e0e0e0; margin-bottom: 6px; }
+.chemlon-people-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.chemlon-add-person { margin-top: 6px; }
+.chemlon-thumb-wrap { display: grid; gap: 4px; margin-bottom: .5rem; }
+.chemlon-field-image .chemlon-thumb-wrap .chemlon-thumb { width: 100%; height: 120px; margin: 0; }
+.chemlon-thumb-info { display: grid; font-size: 11px; line-height: 1.35; color: #50575e; }
+.chemlon-thumb-name { font-weight: 600; color: #1e1e1e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chemlon-thumb-warn { color: #cc1818; font-weight: 600; }
+.chemlon-thumb-wrap.is-weak .chemlon-thumb { outline: 2px solid #cc1818; }
+.chemlon-field-image .chemlon-remove { margin-left: .75rem; }

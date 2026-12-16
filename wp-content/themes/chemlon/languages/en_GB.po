@@ -1,0 +1,886 @@
+# English translation of the FS Chemlon theme and plugin. Source texts are Slovak.
+msgid ""
+msgstr "Project-Id-Version: FS Chemlon 1.0.0\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d fotiek"
+msgstr "%d photos"
+
+msgid "%d fotka"
+msgstr "%d photo"
+
+msgid "%d fotky"
+msgstr "%d photos"
+
+msgid "%d vstupeniek"
+msgstr "%d tickets"
+
+msgid "%d vstupenka"
+msgstr "%d ticket"
+
+msgid "%d vstupenky"
+msgstr "%d tickets"
+
+msgid "%s %% z ceny objednávky"
+msgstr "%s %% of the order price"
+
+msgid "%s uvádza"
+msgstr "%s presents"
+
+msgid "%s už nie je voľné. Vyberte, prosím, iné miesto."
+msgstr "%s is no longer free. Please choose another seat."
+
+msgid "%s za objednávku"
+msgstr "%s per order"
+
+msgid "%s, úvodná stránka"
+msgstr "%s, home page"
+
+msgid "Ak s vybavením nesúhlasíte, môžete nás požiadať o nápravu a následne sa obrátiť na subjekt alternatívneho riešenia sporov, napríklad Slovenskú obchodnú inšpekciu (www.soi.sk)."
+msgstr "If you disagree, you can ask us for redress and then turn to an alternative dispute resolution body, for example the Slovak Trade Inspection (www.soi.sk)."
+
+msgid "Aktuality, fotky a zápis zverejňuje škola na svojej stránke EduPage."
+msgstr "News, photos and enrolment are published by the school on its EduPage site (in Slovak)."
+
+msgid "Albumy pripravujeme."
+msgstr "Albums are coming soon."
+
+msgid "Bez JavaScriptu nekontrolujeme výber hneď, chybu vám ukážeme po odoslaní."
+msgstr "Without JavaScript we cannot check your selection straight away; any problem will be shown after you continue."
+
+msgid "Celá história súboru"
+msgstr "The full history"
+
+msgid "Celú sumu sme automaticky vrátili na váš platobný prostriedok. Pripísanie môže trvať niekoľko pracovných dní."
+msgstr "We have automatically refunded the full amount to your card. It may take a few working days to appear."
+
+msgid "Celý program"
+msgstr "Full programme"
+
+msgid "Ceny vstupeniek ešte nie sú nastavené."
+msgstr "Ticket prices have not been set yet."
+
+msgid "Chemloňáčik na stránke školy"
+msgstr "Chemloňáčik on the school website"
+
+msgid "Chyba 404"
+msgstr "Error 404"
+
+msgid "DFS Chemloňáčik a SZUŠ Kudlovská"
+msgstr "DFS Chemloňáčik and the Kudlovská art school"
+
+msgid "Dobrý deň,"
+msgstr "Hello,"
+
+msgid "Dobrý deň, %s,"
+msgstr "Dear %s,"
+
+msgid "Druh vstupenky pre %s"
+msgstr "Ticket type for %s"
+
+msgid "Dátum"
+msgstr "Date"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Formulár bol odoslaný z inej stránky. Vráťte sa, prosím, späť a skúste to znova."
+msgstr "The form was sent from another website. Please go back and try again."
+
+msgid "Fotoalbum školy"
+msgstr "School photo albums"
+
+msgid "Fotografia %1$d z %2$d"
+msgstr "Photo %1$d of %2$d"
+
+msgid "Fotografie na úvode"
+msgstr "Photos on the home page"
+
+msgid "Galéria"
+msgstr "Gallery"
+
+msgid "Heslo"
+msgstr "Password"
+
+msgid "Hlavné menu"
+msgstr "Main menu"
+
+msgid "Hotovo. Vstupenky sme poslali na %s."
+msgstr "Done. We have sent the tickets to %s."
+
+msgid "Hľadanie: %s"
+msgstr "Search: %s"
+
+msgid "Informácie a vstupenky u organizátora"
+msgstr "Information and tickets from the organiser"
+
+msgid "Informácie o podujatí"
+msgstr "Event information"
+
+msgid "Informácie pre organizátorov"
+msgstr "Information for organisers"
+
+msgid "IČO"
+msgstr "Company ID"
+
+msgid "Kliknite na voľné miesto v pláne."
+msgstr "Click a free seat on the plan."
+
+msgid "Kontakt"
+msgstr "Contact"
+
+msgid "Kopírovať IBAN"
+msgstr "Copy IBAN"
+
+msgid "Lehota na storno uplynula %s."
+msgstr "The cancellation period ended on %s."
+
+msgid "Len ak by sme vás potrebovali kontaktovať pri zmene podujatia."
+msgstr "Only in case we need to contact you about a change to the event."
+
+msgid "Medzisúčet"
+msgstr "Subtotal"
+
+msgid "Meno a priezvisko"
+msgstr "Full name"
+
+msgid "Meno: %1$s · E-mail: %2$s"
+msgstr "Name: %1$s · E-mail: %2$s"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Miesta sú pre vás rezervované ešte"
+msgstr "Your seats are held for another"
+
+msgid "Miesto"
+msgstr "Venue"
+
+msgid "Moje objednávky"
+msgstr "My orders"
+
+msgid "Máte rozpracovanú objednávku."
+msgstr "You have an unfinished order."
+
+msgid "Máte účet?"
+msgstr "Have an account?"
+
+msgid "Môj účet"
+msgstr "My account"
+
+msgid "Na dokončenie nákupu potrebujeme váš súhlas s obchodnými podmienkami."
+msgstr "To complete the purchase we need your agreement to the terms and conditions."
+
+msgid "Na nákup sa, prosím, prihláste alebo zaregistrujte."
+msgstr "Please sign in or register to buy tickets."
+
+msgid "Na toto podujatie sa vstupenky cez náš web nepredávajú."
+msgstr "Tickets for this event are not sold on our website."
+
+msgid "Na toto vystúpenie sa vstupenky cez náš web nepredávajú."
+msgstr "Tickets for this performance are not sold on our website."
+
+msgid "Na vstupenky na podujatie v presne určenom čase sa podľa § 19 ods. 1 písm. l) zákona č. 108/2024 Z. z. nevzťahuje právo odstúpiť od zmluvy do 14 dní. Obchodné podmienky sú v prílohe tohto e-mailu."
+msgstr "Under Section 19(1)(l) of Slovak Act No. 108/2024 Coll., the 14-day right of withdrawal does not apply to tickets for an event on a specific date. The terms and conditions are attached to this e-mail."
+
+msgid "Na úvodnú stránku"
+msgstr "Go to the home page"
+
+msgid "Nahradené novým výberom miest"
+msgstr "Replaced by a new choice of seats"
+
+msgid "Najbližší koncert s predajom vstupeniek"
+msgstr "Next concert with tickets on sale"
+
+msgid "Nakupujete ako %s. Vstupenky nájdete aj vo svojom účte."
+msgstr "You are buying as %s. You will also find the tickets in your account."
+
+msgid "Nakupujete bez registrácie. Vstupenky a odkaz na správu objednávky pošleme na e-mail."
+msgstr "You are buying without an account. We will e-mail you the tickets and a link to manage the order."
+
+msgid "Napíšte meno a priezvisko."
+msgstr "Please enter your full name."
+
+msgid "Napíšte nám"
+msgstr "Write to us"
+
+msgid "Napíšte platný e-mail, aby sme vám mohli odpovedať."
+msgstr "Please enter a valid e-mail address so we can reply."
+
+msgid "Napíšte platný e-mail. Pošleme na neho vstupenky."
+msgstr "Please enter a valid e-mail address. We will send the tickets to it."
+
+msgid "Naraz môžete kúpiť najviac %d vstupeniek."
+msgstr "You can buy at most %d tickets in one order."
+
+msgid "Nepredáva sa"
+msgstr "Not for sale"
+
+msgid "Nevypĺňajte"
+msgstr "Leave empty"
+
+msgid "Nezaplatená včas"
+msgstr "Not paid in time"
+
+msgid "Nič sme nenašli."
+msgstr "Nothing found."
+
+msgid "Novinky školy"
+msgstr "School news"
+
+msgid "Náhľad pre správcu – podujatie ešte nie je zverejnené, predaj nie je spustený."
+msgstr "Administrator preview – the event is not published yet and sales have not started."
+
+msgid "O súbore"
+msgstr "About us"
+
+msgid "Objednať s povinnosťou platby %s"
+msgstr "Order with obligation to pay %s"
+
+msgid "Objednávka %1$s – %2$s"
+msgstr "Order %1$s – %2$s"
+
+msgid "Objednávka %s"
+msgstr "Order %s"
+
+msgid "Objednávka bola stornovaná %s."
+msgstr "The order was cancelled on %s."
+
+msgid "Objednávka nebola zaplatená včas a miesta sme uvoľnili."
+msgstr "The order was not paid in time and the seats were released."
+
+msgid "Objednávka sa nenašla. Skontrolujte odkaz z e-mailu."
+msgstr "Order not found. Please check the link in your e-mail."
+
+msgid "Objednávka čaká na platbu."
+msgstr "The order is waiting for payment."
+
+msgid "Objednávku môžete stornovať do %1$s. Storno: %2$s. Vrátime vám %3$s do 14 dní na kartu, ktorou ste platili. Stornuje sa celá objednávka."
+msgstr "You can cancel the order until %1$s. Cancellation fee: %2$s. We will refund %3$s to your card within 14 days. The whole order is cancelled."
+
+msgid "Objednávku môžete stornovať najneskôr %1$d dní pred koncertom (storno: %2$s)."
+msgstr "You can cancel the order up to %1$d days before the concert (cancellation fee: %2$s)."
+
+msgid "Objednávku môžete stornovať najneskôr do %1$s (%2$s)."
+msgstr "You can cancel the order until %1$s (%2$s)."
+
+msgid "Objednávku sa nepodarilo vytvoriť. Skúste to, prosím, znova."
+msgstr "We could not create the order. Please try again."
+
+msgid "Objednávku sme stornovali."
+msgstr "The order has been cancelled."
+
+msgid "Objednávku sme zrušili a miesta uvoľnili."
+msgstr "The order has been cancelled and the seats released."
+
+msgid "Obsadené"
+msgstr "Taken"
+
+msgid "Ocenenia"
+msgstr "Awards"
+
+msgid "Ochrana osobných údajov"
+msgstr "Privacy policy"
+
+msgid "Odhlásiť sa"
+msgstr "Sign out"
+
+msgid "Odkaz je možno starý alebo sa stránka presťahovala."
+msgstr "The link may be old or the page has moved."
+
+msgid "Odoslali ste priveľa formulárov. Skúste to, prosím, o hodinu."
+msgstr "You have sent too many forms. Please try again in an hour."
+
+msgid "Odoslať reklamáciu"
+msgstr "Send complaint"
+
+msgid "Odstúpenie od zmluvy"
+msgstr "Withdrawal"
+
+msgid "Online predaj sa už skončil."
+msgstr "Online sales have closed."
+
+msgid "Opíšte, prosím, čo reklamujete."
+msgstr "Please describe what you are complaining about."
+
+msgid "Opýtať sa na zápis"
+msgstr "Ask about enrolment"
+
+msgid "Platba prebehne na zabezpečenej stránke platobnej brány. Údaje o karte k nám neprichádzajú."
+msgstr "Payment takes place on the secure page of the payment gateway. Your card details never reach us."
+
+msgid "Platba prišla po čase na zaplatenie, miesta už boli predané"
+msgstr "The payment arrived after the time limit and the seats had been sold"
+
+msgid "Platbu za objednávku %s sme vrátili"
+msgstr "Your payment for order %s has been refunded"
+
+msgid "Platbu zatiaľ spracúvame. Ak ste platbu dokončili, obnovte stránku o chvíľu. Ak nie, objednávka sa po %s automaticky zruší."
+msgstr "We are still processing the payment. If you completed it, refresh the page in a moment. If not, the order will be cancelled automatically after %s."
+
+msgid "Platbu zatiaľ spracúvame. Stránku o chvíľu obnovte."
+msgstr "We are still processing the payment. Please refresh the page in a moment."
+
+msgid "Platnosť formulára vypršala. Vráťte sa, prosím, späť, obnovte stránku a skúste to znova."
+msgstr "The form has expired. Please go back, refresh the page and try again."
+
+msgid "Platnosť tohto zľavového kódu sa skončila alebo ešte nezačala."
+msgstr "This discount code has expired or is not valid yet."
+
+msgid "Platobná brána momentálne neodpovedá. Skúste to, prosím, o chvíľu znova. Vaše miesta ostávajú rezervované."
+msgstr "The payment gateway is not responding right now. Please try again in a moment. Your seats remain reserved."
+
+msgid "Platobná brána vrátenie peňazí odmietla. Skúste to neskôr alebo vráťte platbu ručne."
+msgstr "The payment gateway refused the refund. Please try again later."
+
+msgid "Po prihlásení uvidíte všetky svoje objednávky a vstupenky. Nakupovať môžete aj bez účtu – odkaz na objednávku vám vždy príde e-mailom."
+msgstr "Sign in to see all your orders and tickets. You can also buy without an account – the link to your order always comes by e-mail."
+
+msgid "Podpora"
+msgstr "Support us"
+
+msgid "Podrobnosti"
+msgstr "Details"
+
+msgid "Podujatie je zrušené, peniaze vám vrátime automaticky."
+msgstr "The event has been cancelled; we will refund you automatically."
+
+msgid "Podujatie je zrušené."
+msgstr "The event has been cancelled."
+
+msgid "Podujatie sa už začalo."
+msgstr "The event has already started."
+
+msgid "Pokračovať"
+msgstr "Continue"
+
+msgid "Pokračovať v objednávke"
+msgstr "Continue with the order"
+
+msgid "Pokračovať v platbe"
+msgstr "Continue to payment"
+
+msgid "Poslali sme vám e-mail na potvrdenie žiadosti o vymazanie údajov."
+msgstr "We have sent you an e-mail to confirm the request to delete your data."
+
+msgid "Pozrite si program"
+msgstr "See the programme"
+
+msgid "Pošleme vám e-mail na potvrdenie. Po potvrdení vymažeme váš účet a osobné údaje v objednávkach. Čísla objednávok a sumy musíme uchovať pre účtovníctvo."
+msgstr "We will send you an e-mail to confirm. After that we delete your account and the personal data in your orders. Order numbers and amounts must be kept for accounting."
+
+msgid "Požiadať o vymazanie údajov"
+msgstr "Ask to delete my data"
+
+msgid "Predaj ešte nie je spustený."
+msgstr "Ticket sales have not started yet."
+
+msgid "Predaj sa začne %s."
+msgstr "Sales start on %s."
+
+msgid "Predaj ukončený"
+msgstr "Sales closed"
+
+msgid "Predávajúci a usporiadateľ"
+msgstr "Seller and organiser"
+
+msgid "Prehľad"
+msgstr "Summary"
+
+msgid "Preskočiť na obsah"
+msgstr "Skip to content"
+
+msgid "Pri tomto storne sa nevracia žiadna suma."
+msgstr "No amount is refunded for this cancellation."
+
+msgid "Pri vstupe ukážte QR kód na mobile alebo vytlačený."
+msgstr "Show the QR code at the entrance on your phone or printed."
+
+msgid "Pri vstupe ukážte QR kód. Každá vstupenka platí na jeden vstup."
+msgstr "Show the QR code at the entrance. Each ticket is valid for one entry."
+
+msgid "Prihlásenie"
+msgstr "Sign in"
+
+msgid "Prihlásiť sa"
+msgstr "Sign in"
+
+msgid "Prihláste sa"
+msgstr "Sign in"
+
+msgid "Prijali sme vašu reklamáciu č. %d"
+msgstr "We received your complaint no. %d"
+
+msgid "Problém s objednávkou?"
+msgstr "A problem with your order?"
+
+msgid "Program"
+msgstr "Programme"
+
+msgid "Program a vstupenky"
+msgstr "Programme and tickets"
+
+msgid "Program na najbližšie obdobie pripravujeme. Sledujte nás aj na sociálnych sieťach."
+msgstr "We are preparing the programme for the coming months. Follow us on social media too."
+
+msgid "Pódium"
+msgstr "Stage"
+
+msgid "QR kód vstupenky %s"
+msgstr "QR code of ticket %s"
+
+msgid "Rad %1$s, %2$s, miesto %3$s"
+msgstr "Row %1$s, %2$s, seat %3$s"
+
+msgid "Rad %d"
+msgstr "Row %d"
+
+msgid "Rozpracovaná"
+msgstr "In progress"
+
+msgid "S pozdravom"
+msgstr "Kind regards"
+
+msgid "Sem pošleme vstupenky."
+msgstr "We will send the tickets here."
+
+msgid "Sledujte nás"
+msgstr "Follow us"
+
+msgid "Spolu"
+msgstr "Total"
+
+msgid "Spolu na úhradu"
+msgstr "Total to pay"
+
+msgid "Spoluorganizujeme festivaly"
+msgstr "Festivals we co-organise"
+
+msgid "Spolupracujeme"
+msgstr "Our partners"
+
+msgid "Späť do objednávky"
+msgstr "Back to the order"
+
+msgid "Späť hore"
+msgstr "Back to top"
+
+msgid "Späť na objednávku"
+msgstr "Back to the order"
+
+msgid "Storno"
+msgstr "Cancellation"
+
+msgid "Storno objednávky"
+msgstr "Cancel the order"
+
+msgid "Storno objednávky %s"
+msgstr "Order %s cancelled"
+
+msgid "Storno potvrďte zaškrtnutím políčka."
+msgstr "Please confirm the cancellation by ticking the box."
+
+msgid "Storno sa nepodarilo dokončiť. Napíšte nám, prosím, a vyriešime to."
+msgstr "The cancellation could not be completed. Please write to us and we will sort it out."
+
+msgid "Storno usporiadateľom"
+msgstr "Cancelled by the organiser"
+
+msgid "Storno zákazníkom"
+msgstr "Cancelled by the customer"
+
+msgid "Stornovaná"
+msgstr "Cancelled"
+
+msgid "Stornovať objednávku"
+msgstr "Cancel the order"
+
+msgid "Stripe (Stripe Payments Europe, Ltd., Írsko)"
+msgstr "Stripe (Stripe Payments Europe, Ltd., Ireland)"
+
+msgid "Stránka objednávky"
+msgstr "Order page"
+
+msgid "Stránka sa nenašla"
+msgstr "Page not found"
+
+msgid "Suma platby nesedí s objednávkou"
+msgstr "The amount paid does not match the order"
+
+msgid "Sumu %s vrátime na platobný prostriedok, ktorým ste platili, do 14 dní. Pripísanie na účet môže trvať ešte niekoľko pracovných dní podľa vašej banky."
+msgstr "We will refund %s to the card you paid with within 14 days. Depending on your bank it may take a few more working days to appear."
+
+msgid "Sumu %s vrátime na vašu kartu do 14 dní."
+msgstr "We will refund %s to your card within 14 days."
+
+msgid "Sumu vám vrátime čo najskôr. Ak ju do 14 dní nedostanete, odpíšte nám na tento e-mail."
+msgstr "We will refund the amount as soon as possible. If you do not receive it within 14 days, please reply to this e-mail."
+
+msgid "Súhlasím s %1$s a beriem na vedomie %2$s."
+msgstr "I agree to the %1$s and acknowledge the %2$s."
+
+msgid "Telefón (nepovinný)"
+msgstr "Phone (optional)"
+
+msgid "Telefón môže obsahovať len číslice, medzery a znak +."
+msgstr "The phone number may contain only digits, spaces and +."
+
+msgid "Tento zľavový kód je už vyčerpaný."
+msgstr "This discount code has been used up."
+
+msgid "Tento zľavový kód neexistuje alebo už neplatí."
+msgstr "This discount code does not exist or is no longer valid."
+
+msgid "Tento zľavový kód neplatí na toto podujatie."
+msgstr "This discount code is not valid for this event."
+
+msgid "Testovacia platba"
+msgstr "Test payment"
+
+msgid "Testovacia platba prebehla. Vstupenky sme poslali na %s."
+msgstr "The test payment went through. We have sent the tickets to %s."
+
+msgid "Testovací režim – platby nie sú skutočné"
+msgstr "Test mode – payments are not real"
+
+msgid "Text reklamácie:"
+msgstr "Your complaint:"
+
+msgid "Tešíme sa na vás!"
+msgstr "We look forward to seeing you!"
+
+msgid "Tmavý režim"
+msgstr "Dark mode"
+
+msgid "Toto je náhrada platobnej brány na skúšanie. Žiadne peniaze sa nestrhnú. Po napojení Stripe sa tu zobrazí skutočná platobná stránka."
+msgstr "This is a stand-in for the payment gateway for testing. No money is charged. Once Stripe is connected, the real payment page appears here."
+
+msgid "Toto podujatie je zrušené. Zakúpené vstupenky vám vrátime automaticky."
+msgstr "This event has been cancelled. Tickets you bought will be refunded automatically."
+
+msgid "Tu sa zobrazí formulár na reklamáciu."
+msgstr "The complaint form appears here."
+
+msgid "Tu sa zákazníkovi zobrazia jeho objednávky alebo prihlásenie."
+msgstr "The customer’s orders or the sign-in appear here."
+
+msgid "Tu sa zákazníkovi zobrazí jeho objednávka a vstupenky (odkaz z e-mailu)."
+msgstr "The customer’s order and tickets appear here (link from the e-mail)."
+
+msgid "Tu sa zákazníkovi zobrazí pokladňa s vybranými miestami."
+msgstr "The checkout with the chosen seats appears here."
+
+msgid "Túto objednávku už nie je možné stornovať."
+msgstr "This order can no longer be cancelled."
+
+msgid "Uplatniť"
+msgstr "Apply"
+
+msgid "Uplynulé vystúpenia"
+msgstr "Past performances"
+
+msgid "Usporiadateľ: %1$s, IČO %2$s. Objednávka %3$s."
+msgstr "Organiser: %1$s, company ID %2$s. Order %3$s."
+
+msgid "V jednom rade vyberajte miesta vedľa seba, bez voľného miesta medzi nimi."
+msgstr "In one row, choose seats next to each other without a free seat between them."
+
+msgid "V rade %d by po vašom výbere ostalo osamotené voľné miesto. Posuňte výber o jedno miesto."
+msgstr "Your selection would leave a single free seat in row %d. Please move it by one seat."
+
+msgid "V rade %d ste medzi vybranými miestami nechali voľné miesto. Vyberte miesta vedľa seba."
+msgstr "In row %d you left a free seat between the selected seats. Please choose seats next to each other."
+
+msgid "V tomto albume zatiaľ nie sú fotky."
+msgstr "There are no photos in this album yet."
+
+msgid "Vaše"
+msgstr "Yours"
+
+msgid "Vaše vstupenky"
+msgstr "Your tickets"
+
+msgid "Vaše údaje"
+msgstr "Your details"
+
+msgid "Veľkosť plánu"
+msgstr "Plan size"
+
+msgid "Viac"
+msgstr "More"
+
+msgid "Viac o programe"
+msgstr "More about the programme"
+
+msgid "Viac o zložke"
+msgstr "More about the group"
+
+msgid "Voľné"
+msgstr "Free"
+
+msgid "Vrátená suma: %s na platobný prostriedok, ktorým ste platili."
+msgstr "Refunded: %s to the card you paid with."
+
+msgid "Vstupenka %d"
+msgstr "Ticket %d"
+
+msgid "Vstupenky"
+msgstr "Tickets"
+
+msgid "Vstupenky (QR kódy) nájdete tu:"
+msgstr "Your tickets (QR codes) are here:"
+
+msgid "Vstupenky sú dostupné len pri zaplatenej objednávke."
+msgstr "Tickets are available only for a paid order."
+
+msgid "Vstupenky sú pripravené."
+msgstr "Your tickets are ready."
+
+msgid "Vstupenky z tejto objednávky už boli použité."
+msgstr "The tickets from this order have already been used."
+
+msgid "Vstupenky z tejto objednávky už neplatia."
+msgstr "The tickets of this order are no longer valid."
+
+msgid "Vstupenky: %1$s (%2$s)"
+msgstr "Tickets: %1$s (%2$s)"
+
+msgid "Vstupné"
+msgstr "Admission"
+
+msgid "Vybavenie reklamácie č. %d"
+msgstr "Outcome of complaint no. %d"
+
+msgid "Vybavíme ju najneskôr do %s a o výsledku vás budeme informovať e-mailom."
+msgstr "We will deal with it by %s at the latest and let you know the result by e-mail."
+
+msgid "Vyberte aspoň jedno miesto."
+msgstr "Please choose at least one seat."
+
+msgid "Vyberte si *miesta*"
+msgstr "Choose your *seats*"
+
+msgid "Vyberte si, prosím, iné miesta na stránke %s."
+msgstr "Please choose other seats at %s."
+
+msgid "Vybrané miesta vám podržíme %d minút na zaplatenie."
+msgstr "We will hold the chosen seats for %d minutes while you pay."
+
+msgid "Vybrané miesto neexistuje."
+msgstr "The selected seat does not exist."
+
+msgid "Vybrať miesta"
+msgstr "Choose seats"
+
+msgid "Vybrať miesta znova"
+msgstr "Choose seats again"
+
+msgid "Vyjadrenie:"
+msgstr "Our response:"
+
+msgid "Vytlačiť alebo uložiť ako PDF"
+msgstr "Print or save as PDF"
+
+msgid "Vytvoriť účet"
+msgstr "Create account"
+
+msgid "Všetko o Chemloňáčiku"
+msgstr "All about Chemloňáčik"
+
+msgid "Všetky albumy"
+msgstr "All albums"
+
+msgid "Všetky programy"
+msgstr "All programmes"
+
+msgid "Web"
+msgstr "Website"
+
+msgid "Web používa len nevyhnutné cookies."
+msgstr "This website uses only strictly necessary cookies."
+
+msgid "Za každú vašu podporu ďakujeme."
+msgstr "Thank you for every bit of support."
+
+msgid "Zabudli ste heslo?"
+msgstr "Forgotten your password?"
+
+msgid "Zapamätať si ma"
+msgstr "Remember me"
+
+msgid "Zaplatená"
+msgstr "Paid"
+
+msgid "Zaplatené"
+msgstr "Paid"
+
+msgid "Zaplatené %s"
+msgstr "Paid %s"
+
+msgid "Zaplatené spolu"
+msgstr "Total paid"
+
+msgid "Zaplatiť (test)"
+msgstr "Pay (test)"
+
+msgid "Zastaviť prehrávanie fotografií"
+msgstr "Pause the photos"
+
+msgid "Zatiaľ tu nie sú žiadne objednávky."
+msgstr "There are no orders yet."
+
+msgid "Začiatok"
+msgstr "Starts"
+
+msgid "Zložky"
+msgstr "Groups"
+
+msgid "Zmeniť heslo"
+msgstr "Change password"
+
+msgid "Zmenšiť plán"
+msgstr "Make the plan smaller"
+
+msgid "Zobraziť vstupenky"
+msgstr "Show tickets"
+
+msgid "Zobraziť vstupenky s QR kódmi"
+msgstr "Show tickets with QR codes"
+
+msgid "Zrušenie podujatia usporiadateľom"
+msgstr "The organiser cancelled the event"
+
+msgid "Zrušenie účtu"
+msgstr "Close account"
+
+msgid "Zrušené"
+msgstr "Cancelled"
+
+msgid "Zrušené zákazníkom pred platbou"
+msgstr "Cancelled by the customer before payment"
+
+msgid "Zrušiť objednávku a uvoľniť miesta"
+msgstr "Cancel the order and release the seats"
+
+msgid "Zväčšiť plán"
+msgstr "Enlarge the plan"
+
+msgid "Zľava"
+msgstr "Discount"
+
+msgid "Zľavový kód"
+msgstr "Discount code"
+
+msgid "Zľavový kód sme uplatnili."
+msgstr "The discount code has been applied."
+
+msgid "[doplňte IČO]"
+msgstr "[company ID to be added]"
+
+msgid "[doplňte e-mail]"
+msgstr "[e-mail to be added]"
+
+msgid "[doplňte sídlo]"
+msgstr "[address to be added]"
+
+msgid "[doplňte telefón]"
+msgstr "[phone to be added]"
+
+msgid "alebo vyberte miesta znova."
+msgstr "or choose your seats again."
+
+msgid "alebo zavolajte"
+msgstr "or call"
+
+msgid "bez poplatku"
+msgstr "no fee"
+
+msgid "na vstupenky na podujatie v presne určenom čase sa podľa § 19 ods. 1 písm. l) zákona č. 108/2024 Z. z. nevzťahuje právo odstúpiť od zmluvy do 14 dní."
+msgstr "under § 19(1)(l) of Slovak Act No. 108/2024 Coll., the 14-day right of withdrawal does not apply to tickets for an event on a specific date."
+
+msgid "nepredáva sa"
+msgstr "not for sale"
+
+msgid "obchodnými podmienkami"
+msgstr "terms and conditions"
+
+msgid "objednávka %1$s na podujatie %2$s (%3$s) bola stornovaná. Dôvod: %4$s."
+msgstr "order %1$s for %2$s (%3$s) has been cancelled. Reason: %4$s."
+
+msgid "objednávku môžete stornovať najneskôr do %1$s (%2$s). Potom storno nie je možné."
+msgstr "you can cancel the order until %1$s (%2$s). After that, cancellation is not possible."
+
+msgid "obsadené"
+msgstr "taken"
+
+msgid "platba za objednávku %s k nám prišla až po uplynutí času na zaplatenie a vybrané miesta už medzitým kúpil niekto iný. Mrzí nás to."
+msgstr "the payment for order %s reached us after the time to pay had run out, and meanwhile someone else bought the seats. We are sorry."
+
+msgid "potvrdzujeme prijatie vašej reklamácie č. %1$d dňa %2$s."
+msgstr "we confirm that we received your complaint no. %1$d on %2$s."
+
+msgid "spracúvanie osobných údajov"
+msgstr "processing of personal data"
+
+msgid "testovacia platobná brána"
+msgstr "a test gateway (no real payments)"
+
+msgid "vaša reklamácia č. %1$d bola vybavená dňa %2$s."
+msgstr "your complaint no. %1$d was resolved on %2$s."
+
+msgid "vaša reklamácia č. %1$d bola zamietnutá dňa %2$s."
+msgstr "your complaint no. %1$d was rejected on %2$s."
+
+msgid "voľné"
+msgstr "free"
+
+msgid "vpravo"
+msgstr "right"
+
+msgid "vľavo"
+msgstr "left"
+
+msgid "Áno, chcem stornovať celú objednávku %s."
+msgstr "Yes, I want to cancel the whole order %s."
+
+msgid "Údaje použijeme len na vybavenie reklamácie."
+msgstr "We will use your details only to handle the complaint."
+
+msgid "Čaká na platbu"
+msgstr "Awaiting payment"
+
+msgid "Čas na dokončenie objednávky vypršal alebo ste ešte nevybrali miesta. Vyberte ich, prosím, znova."
+msgstr "The time to complete the order has run out or you have not chosen any seats yet. Please choose them again."
+
+msgid "Čas na zaplatenie vypršal a miesta sme uvoľnili. Vyberte ich, prosím, znova."
+msgstr "The time to pay has run out and the seats were released. Please choose them again."
+
+msgid "Čo reklamujete"
+msgstr "What is your complaint about"
+
+msgid "Číslo objednávky (ak ho máte)"
+msgstr "Order number (if you have one)"
+
+msgid "Číslo účtu"
+msgstr "Bank account"
+
+msgid "Číslo účtu (IBAN)"
+msgstr "Bank account (IBAN)"
+
+msgid "Ďakujeme! Platba prebehla a vstupenky sme poslali na %s."
+msgstr "Thank you! Your payment went through and we have sent the tickets to %s."
+
+msgid "Ďakujeme. Reklamáciu sme prijali a potvrdenie sme poslali na %s."
+msgstr "Thank you. We have received your complaint and sent a confirmation to %s."
+
+msgid "Ďalšie albumy"
+msgstr "More albums"
+
+msgid "ďakujeme za nákup. Platba prebehla a objednávka %s je potvrdená."
+msgstr "thank you for your purchase. Your payment went through and order %s is confirmed."
+
+msgid "Ľudia"
+msgstr "People"
+
+msgid "Žiadne miesto"
+msgstr "No seats"
+

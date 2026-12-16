@@ -1,0 +1,9 @@
+# Nikdy nenahrávať: nastavenia servera, databázy, logy a zálohy
+wp-config.php
+*.sqlite
+*.sql
+*.log
+.env
+__pycache__/
+balicky/
+.DS_Store

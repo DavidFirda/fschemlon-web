@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "palette": [
+        { "slug": "platno", "name": "Plátno", "color": "#FBF7F0" },
+        { "slug": "tien", "name": "Tieň sekcie", "color": "#F3EBDF" },
+        { "slug": "text", "name": "Text", "color": "#1A1D2E" },
+        { "slug": "modra", "name": "Modrá", "color": "#0045A4" },
+        { "slug": "cervena", "name": "Červená", "color": "#DE2410" },
+        { "slug": "safran", "name": "Šafrán", "color": "#E5B227" },
+        { "slug": "nocna", "name": "Nočná modrá", "color": "#002B66" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false,
+      "fontFamilies": [
+        { "slug": "display", "name": "Fraunces (nadpisy)", "fontFamily": "Fraunces, Georgia, serif" },
+        { "slug": "text", "name": "Instrument Sans (text)", "fontFamily": "\"Instrument Sans\", system-ui, sans-serif" }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Malé", "size": "0.95rem" },
+        { "slug": "medium", "name": "Bežné", "size": "1.0625rem" },
+        { "slug": "large", "name": "Väčšie", "size": "1.3rem" }
+      ]
+    },
+    "layout": { "contentSize": "42rem", "wideSize": "76rem" },
+    "spacing": { "customSpacingSize": false },
+    "blocks": {
+      "core/button": { "border": { "radius": false } }
+    }
+  },
+  "styles": {}
+}
