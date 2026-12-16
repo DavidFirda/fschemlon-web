@@ -341,6 +341,11 @@ function chemlon_link(string $url, string $fallback = ''): string
         return $fallback;
     }
     if (str_starts_with($url, '/') && !str_starts_with($url, '//')) {
+        // A path may already start with the folder the site lives in (example.sk/web/…): do not add it twice.
+        $base = rtrim((string)wp_parse_url((string)get_option('home'), PHP_URL_PATH), '/');
+        if ($base !== '' && ($url === $base || str_starts_with($url, $base . '/'))) {
+            $url = substr($url, strlen($base)) ?: '/';
+        }
         return home_url($url);
     }
     return $url;
