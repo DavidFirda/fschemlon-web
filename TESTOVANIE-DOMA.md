@@ -2,6 +2,10 @@
 
 Web si spustíš na vlastnom počítači v programe **Local**. Je zadarmo a pripraví všetko, čo WordPress potrebuje (PHP, databázu aj e-maily). Na internete z toho nič nie je, kým to sám neprenesieš.
 
+## 0. Najrýchlejšie: vyskúšať v prehliadači
+
+Otvor **https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/DavidFirda/fschemlon-web/main/blueprint.json**. Asi o minútu máš celý web vo WordPresse, prihlásený ako administrátor, so skúšobným koncertom s predajom vstupeniek. Beží len v tvojom prehliadači a po zatvorení karty sa zmeny stratia. Na skutočnú prácu slúži Local nižšie.
+
 ## 1. Spustenie (asi 15 minút, prvýkrát)
 
 1. **Nainštaluj Local:** stiahni ho z localwp.com (Windows) a nainštaluj. Pri prvom spustení môžeš registráciu preskočiť.
