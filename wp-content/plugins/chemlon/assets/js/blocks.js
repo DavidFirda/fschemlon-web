@@ -161,6 +161,9 @@
       edit: function (props) {
         var a = props.attributes;
         var set = props.setAttributes;
+        // The preview is drawn in the language of the edited page.
+        var editor = wp.data.select('core/editor');
+        var postId = editor && editor.getCurrentPostId ? editor.getCurrentPostId() : 0;
         var panels = [];
         if (def.variants || def.edge) {
           panels.push(el(c.PanelBody, { key: 'look', title: 'Vzhľad časti', initialOpen: true },
@@ -185,7 +188,7 @@
         if (def.people) {
           panels.push(el(c.PanelBody, { key: 'people', title: 'Ľudia', initialOpen: true }, el(PeopleEditor, { value: a.people, onChange: function (v) { set({ people: v }); } })));
         }
-        var preview = el(c.Disabled, null, el(ServerSideRender, { block: name, attributes: a, httpMethod: 'POST' }));
+        var preview = el(c.Disabled, null, el(ServerSideRender, { block: name, attributes: a, httpMethod: 'POST', urlQueryArgs: postId ? { post_id: postId } : {} }));
         return el('div', be.useBlockProps({ className: 'chemlon-block chemlon-block--' + id }),
           el(be.InspectorControls, null, panels),
           def.people && !(a.people || []).length ? el(c.Placeholder, { icon: def.icon, label: def.title, instructions: 'Ľudí pridáte v paneli vpravo (Nastavenia bloku → Ľudia).' }) : preview

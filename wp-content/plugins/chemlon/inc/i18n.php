@@ -16,6 +16,15 @@ function chemlon_has_polylang(): bool
 /** Language of a form being handled (admin-post.php has no language of its own). */
 $GLOBALS['chemlon_lang_override'] = null;
 
+/**
+ * Query arguments for lists of the current language. Polylang adds the language itself on pages of the site,
+ * but not when the block editor asks for a preview, so lists ask for it explicitly.
+ */
+function chemlon_lang_query(): array
+{
+    return chemlon_has_polylang() ? ['lang' => chemlon_lang()] : [];
+}
+
 /** 'sk' or 'en'. */
 function chemlon_lang(): string
 {

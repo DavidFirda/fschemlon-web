@@ -310,7 +310,13 @@ function chemlon_render_block(string $id, array $a): string
         }
     }
     $prev = chemlon_img_ctx(['place' => 'Blok „' . $def['title'] . '“ – zmeníte ho v editore tejto stránky', 'owner' => (int)(get_the_ID() ?: get_queried_object_id())]);
-    $html = chemlon_view('blocks/' . $id, ['a' => $a, 'def' => $def]);
+    $render = fn() => chemlon_view('blocks/' . $id, ['a' => $a, 'def' => $def]);
+    // The editor's preview has no language of its own: it shows the block in the language of the edited page.
+    $lang = '';
+    if (chemlon_has_polylang() && wp_is_serving_rest_request() && ($pid = (int)get_the_ID())) {
+        $lang = (string)pll_get_post_language($pid);
+    }
+    $html = $lang !== '' ? chemlon_with_lang($lang, $render) : $render();
     chemlon_img_ctx($prev);
     $edge = $a['edge'] ?? 'rovno';
     if ($html !== '' && isset(chemlon_edges()[$edge]) && $edge !== 'rovno') {

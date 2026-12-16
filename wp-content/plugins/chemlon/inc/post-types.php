@@ -191,7 +191,7 @@ function chemlon_upcoming_concerts(int $limit = 0): array
         'orderby' => 'meta_value',
         'order' => 'ASC',
         'meta_query' => [['key' => '_chemlon_starts_at', 'value' => wp_date('Y-m-d 00:00:00'), 'compare' => '>=', 'type' => 'DATETIME']],
-    ]);
+    ] + chemlon_lang_query());
     return array_values(array_filter(array_map(fn($p) => chemlon_concert($p->ID), $q->posts)));
 }
 
@@ -206,7 +206,7 @@ function chemlon_past_concerts(int $limit = 12): array
         'orderby' => 'meta_value',
         'order' => 'DESC',
         'meta_query' => [['key' => '_chemlon_starts_at', 'value' => wp_date('Y-m-d 00:00:00'), 'compare' => '<', 'type' => 'DATETIME']],
-    ]);
+    ] + chemlon_lang_query());
     return array_values(array_filter(array_map(fn($p) => chemlon_concert($p->ID), $q->posts)));
 }
 
@@ -220,12 +220,12 @@ function chemlon_group_pages(): array
         'meta_key' => '_wp_page_template',
         'meta_value' => 'template-zlozka.php',
         'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC'],
-    ]);
+    ] + chemlon_lang_query());
 }
 
 function chemlon_programmes(): array
 {
-    return get_posts(['post_type' => 'chemlon_program', 'post_status' => 'publish', 'numberposts' => 30, 'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC']]);
+    return get_posts(['post_type' => 'chemlon_program', 'post_status' => 'publish', 'numberposts' => 30, 'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC']] + chemlon_lang_query());
 }
 
 /** Albums, newest event first. */
@@ -237,7 +237,7 @@ function chemlon_albums(int $limit = 0, int $exclude = 0): array
         'numberposts' => $limit > 0 ? $limit : 200,
         'exclude' => $exclude ? [$exclude] : [],
         'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'],
-    ]);
+    ] + chemlon_lang_query());
 }
 
 /**
