@@ -21,6 +21,11 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_control('chemlon_footer_edge', ['section' => 'chemlon', 'label' => 'Prechod nad pätičkou', 'type' => 'select', 'choices' => ['vlna' => 'Vlna', 'obluk' => 'Oblúk', 'sikmo' => 'Šikmo', 'cipka' => 'Čipka', 'rovno' => 'Rovno']]);
 
     $wp->add_setting('chemlon_theme_toggle', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_setting('chemlon_nav_account', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_nav_account', ['section' => 'chemlon', 'label' => 'Odkaz „Prihlásiť sa / Môj účet“ v hlavičke', 'type' => 'checkbox',
+        'description' => 'Ostatné odkazy v hlavičke upravíte v časti Menu (Hlavné menu).']);
+    $wp->add_setting('chemlon_nav_tickets', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_nav_tickets', ['section' => 'chemlon', 'label' => 'Červené tlačidlo „Vstupenky“ v hlavičke', 'type' => 'checkbox']);
     $wp->add_control('chemlon_theme_toggle', ['section' => 'chemlon', 'label' => 'Tlačidlo tmavého režimu v hlavičke', 'type' => 'checkbox']);
 
     $wp->add_setting('chemlon_lang_switch', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);

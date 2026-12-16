@@ -40,7 +40,9 @@ function chemlon_theme_content(?WP_Post $post = null, string $content = ''): voi
             echo render_block($data); // Rendered by the block (escaped there).
             continue;
         }
-        echo '<div class="section section--tight page-column"><div class="wrap">';
+        // An empty paragraph (the editor adds one when you click below the last block) must not leave an
+        // empty strip in the page, so the column is printed only when something is in it.
+        ob_start();
         $prose = [];
         $flush = function () use (&$prose): void {
             if ($prose) {
@@ -60,18 +62,20 @@ function chemlon_theme_content(?WP_Post $post = null, string $content = ''): voi
             echo render_block($b);
         }
         $flush();
-        echo '</div></div>';
+        $inner = (string)ob_get_clean();
+        if (trim($inner) !== '') {
+            echo '<div class="section section--tight page-column"><div class="wrap">' . $inner . '</div></div>';
+        }
     }
 }
 
 /** Header of a page: a photo with the kerchief edge when the page has a featured image, else plain. */
 function chemlon_theme_page_head(array $o): void
 {
-    $o += ['title' => '', 'lead' => '', 'image' => 0, 'icon' => '', 'meta' => '', 'class' => ''];
+    $o += ['title' => '', 'lead' => '', 'image' => 0, 'meta' => '', 'class' => ''];
     if ($o['image'] && wp_attachment_is_image($o['image'])) {
         $prev = function_exists('chemlon_img_ctx') ? chemlon_img_ctx(['place' => 'Obrázok stránky (v editore vpravo: Obrázok)', 'owner' => (int)get_queried_object_id()]) : null;
         echo '<header class="cover ' . esc_attr($o['class']) . '"><div class="cover-media">' . chemlon_img((int)$o['image'], 'chemlon-hero', '100vw', '', false) . '</div><div class="wrap cover-content">';
-        echo $o['icon'] ? '<span class="head-icon" aria-hidden="true">' . chemlon_icon($o['icon']) . '</span>' : '';
         echo '<h1>' . esc_html($o['title']) . '</h1>';
         if ($o['lead'] !== '') {
             echo '<p class="lead">' . esc_html($o['lead']) . '</p>';
@@ -83,7 +87,6 @@ function chemlon_theme_page_head(array $o): void
         return;
     }
     echo '<header class="page-head ' . esc_attr($o['class']) . '"><div class="wrap">';
-    echo $o['icon'] ? '<span class="head-icon" aria-hidden="true">' . chemlon_icon($o['icon']) . '</span>' : '';
     echo '<h1>' . esc_html($o['title']) . '</h1>';
     if ($o['lead'] !== '') {
         echo '<p class="lead">' . esc_html($o['lead']) . '</p>';

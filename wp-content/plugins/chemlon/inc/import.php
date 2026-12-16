@@ -459,7 +459,7 @@ class Chemlon_Import
                 $e = $edge($sec['e'] ?? null);
                 $v = (string)($sec['v'] ?? '');
                 $out[] = match ($sec['id']) {
-                    'hero' => $this->block('chemlon/uvod', ['variant' => $v ?: 'slideshow', 'logo' => ($s['hero_logo'] ?? '1') === '1', 'title' => $t('hero_title'), 'text' => $t('hero_text'), 'images' => $ids((string)$s['hero_slides']), 'button' => $en ? 'Programme and tickets' : 'Program a vstupenky', 'button2' => $en ? 'Meet the ensemble' : 'Spoznajte súbor']),
+                    'hero' => $this->block('chemlon/uvod', ['variant' => $v ?: 'slideshow', 'logo' => false, 'title' => $t('hero_title'), 'text' => $t('hero_text'), 'images' => $ids((string)$s['hero_slides']), 'button' => $en ? 'Programme and tickets' : 'Program a vstupenky', 'button2' => $en ? 'Meet the ensemble' : 'Spoznajte súbor']),
                     'program' => $this->block('chemlon/vystupenia', ['variant' => 'rad', 'edge' => $e, 'title' => $t('program_title')]),
                     'about' => $this->block('chemlon/o-subore', ['variant' => $v ?: 'stats', 'edge' => $e, 'title' => $t('about_title'), 'lead' => $t('about_lead'), 'text' => $t('about_text'), 'image' => $this->m((int)$s['about_image']), 'image2' => $this->m((int)$s['about_image2']), 'stats' => $t('stats'), 'button' => $en ? 'More about the ensemble' : 'Celý profil súboru', 'button2' => $en ? 'History since 1971' : 'História od roku 1971', 'button2_url' => $this->url('historia', $lang)]),
                     'groups' => $this->block('chemlon/zlozky', ['variant' => $v ?: 'mozaika', 'edge' => $e, 'title' => $t('groups_title'), 'text' => $t('groups_text')]),

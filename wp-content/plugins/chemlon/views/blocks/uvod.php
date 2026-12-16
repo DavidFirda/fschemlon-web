@@ -25,10 +25,14 @@ $count = count($slides);
   <div class="hero-curtain" aria-hidden="true"></div>
   <div class="wrap hero-content">
     <div class="hero-main">
-      <?php if ($a['logo']): ?><span class="hero-logo" aria-hidden="true"></span><?php endif; ?>
+      <?php if ($a['logo']):
+          $logo = wp_attachment_is_image((int)$a['logo_image']) ? (int)$a['logo_image'] : 0; ?>
+        <?php if ($logo): ?><span class="hero-logo hero-logo--image"><?php echo chemlon_img($logo, 'medium_large', '20rem', '', false); ?></span>
+        <?php else: ?><span class="hero-logo" aria-hidden="true"></span><?php endif; ?>
+      <?php endif; ?>
       <h1 id="hero-h"><span class="sr-only"><?php echo esc_html(get_bloginfo('name')); ?>: </span><?php echo chemlon_accent($a['title']); ?></h1>
       <?php if (trim($a['text']) !== ''): ?><p class="hero-lead"><?php echo esc_html($a['text']); ?></p><?php endif; ?>
-      <div class="actions hero-actions">
+      <div class="actions actions--pair hero-actions">
         <?php if ($a['button'] !== ''): ?><a class="btn btn--primary btn--large" href="<?php echo esc_url(chemlon_link($a['button_url'], chemlon_page_url('program'))); ?>"><?php echo esc_html($a['button']); ?></a><?php endif; ?>
         <?php if ($a['button2'] !== ''): ?><a class="btn btn--on-dark btn--large" href="<?php echo esc_url(chemlon_link($a['button2_url'], chemlon_page_url('o-subore'))); ?>"><?php echo esc_html($a['button2']); ?></a><?php endif; ?>
       </div>

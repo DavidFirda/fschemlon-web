@@ -13,7 +13,7 @@ $photos = chemlon_variant($a, $def) === 'photos';
       <h2 id="o-h" data-reveal><?php echo chemlon_accent($a['title']); ?></h2>
       <?php if (trim($a['lead']) !== ''): ?><p class="about-lead"><?php echo esc_html($a['lead']); ?></p><?php endif; ?>
       <div class="about-text"><?php echo chemlon_paragraphs($a['text']); ?></div>
-      <div class="actions">
+      <div class="actions actions--pair">
         <?php if ($a['button'] !== ''): ?><a class="btn btn--blue" href="<?php echo esc_url(chemlon_link($a['button_url'], chemlon_page_url('o-subore'))); ?>"><?php echo esc_html($a['button']); ?></a><?php endif; ?>
         <?php if ($a['button2'] !== '' && $a['button2_url'] !== ''): ?><a class="btn btn--outline" href="<?php echo esc_url(chemlon_link($a['button2_url'])); ?>"><?php echo esc_html($a['button2']); ?></a><?php endif; ?>
       </div>
@@ -26,7 +26,7 @@ $photos = chemlon_variant($a, $def) === 'photos';
       </div>
       <?php endif; ?>
     <?php else: ?>
-    <div class="about-side<?php echo $a1 ? '' : ' about-side--plain'; ?>">
+    <div class="about-side<?php echo $a1 ? '' : ' about-side--plain'; ?>" data-card="<?php echo esc_attr(chemlon_choice($a, $def, 'card_pos')); ?>" data-overlap="<?php echo $a['card_overlap'] ? '1' : '0'; ?>">
       <?php if ($a1): ?><figure class="about-photo" data-reveal="clip"><?php echo chemlon_img($a1, 'large', '(min-width: 960px) 40vw, 90vw'); ?></figure><?php endif; ?>
       <?php if ($stats): ?>
       <ul class="stats" data-reveal data-reveal-delay="1">

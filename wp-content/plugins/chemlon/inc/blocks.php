@@ -18,7 +18,8 @@ function chemlon_edges(): array
 
 /**
  * Definitions of the blocks. Fields: [key, type, label, default, help].
- * Types: text, textarea, lines (one item per line, parts separated by |), url, toggle, image, images, number.
+ * Types: text, textarea, lines (one item per line, parts separated by |), url, toggle, image, images, number,
+ * select (the sixth item lists the choices; chemlon_choice() reads the value).
  */
 function chemlon_block_defs(): array
 {
@@ -31,7 +32,8 @@ function chemlon_block_defs(): array
             'edge' => null,
             'variants' => ['slideshow' => 'Fotky sa striedajú', 'single' => 'Jedna fotka'],
             'fields' => [
-                ['logo', 'toggle', 'Logo súboru nad nadpisom', true],
+                ['logo', 'toggle', 'Logo nad nadpisom', false, 'Logo je už v hlavičke nad fotkou, tu je navyše.'],
+                ['logo_image', 'image', 'Iné logo nad nadpisom (nepovinné)', 0, 'Bez neho sa použije nápis Chemlon. Najlepšie PNG alebo SVG s priehľadným pozadím.'],
                 ['title', 'text', 'Veľký nadpis', 'Piesne a tance *horného Zemplína*', 'Časť medzi *hviezdičkami* bude červenou kurzívou.'],
                 ['text', 'textarea', 'Text pod nadpisom', ''],
                 ['images', 'images', 'Fotky', [], 'Prvá fotka sa zobrazí hneď a použije sa aj pri zdieľaní na sociálnych sieťach. Na celú šírku obrazovky – ideálne aspoň 2400 px na šírku.', 1920],
@@ -68,6 +70,8 @@ function chemlon_block_defs(): array
                 ['image', 'image', 'Hlavná fotka', 0, '', 1200],
                 ['image2', 'image', 'Druhá fotka (pri variante s dvoma fotkami)', 0, '', 800],
                 ['stats', 'lines', 'Čísla', '', 'Každé na nový riadok: číslo | čo znamená | doplnok. Najviac 4. {roky} = roky na javisku, {krajiny} = počet krajín.'],
+                ['card_pos', 'select', 'Poloha tabuľky s číslami', 'vpravo', '', ['vlavo' => 'Vľavo', 'stred' => 'V strede', 'vpravo' => 'Vpravo']],
+                ['card_overlap', 'toggle', 'Tabuľka zasahuje do fotky', true, 'Vypnite, ak má byť tabuľka celá pod fotkou.'],
                 ['button', 'text', 'Tlačidlo', 'Celý profil súboru'],
                 ['button_url', 'url', 'Odkaz tlačidla', ''],
                 ['button2', 'text', 'Druhé tlačidlo', 'História od roku 1971'],
@@ -97,6 +101,8 @@ function chemlon_block_defs(): array
                 ['text', 'textarea', 'Text', ''],
                 ['steps', 'lines', 'Kroky', '', 'Každý na nový riadok: názov | popis'],
                 ['image', 'image', 'Fotka', 0, '', 1200],
+                ['card_pos', 'select', 'Poloha karty s odkazmi', 'stred', '', ['vlavo' => 'Vľavo', 'stred' => 'V strede', 'vpravo' => 'Vpravo']],
+                ['card_overlap', 'toggle', 'Karta zasahuje do fotky', true, 'Vypnite, ak má byť karta celá pod fotkou.'],
                 ['kids_url', 'url', 'Chemloňáčik na stránke školy (EduPage)', ''],
                 ['news_url', 'url', 'Novinky školy', ''],
                 ['album_url', 'url', 'Fotoalbum školy', ''],
@@ -211,6 +217,18 @@ function chemlon_block_defs(): array
 }
 
 /** Block attributes from the field definitions. */
+/** Value of a select field, or its default when the stored value is not one of the choices. */
+function chemlon_choice(array $a, array $def, string $key): string
+{
+    foreach ($def['fields'] as $f) {
+        if ($f[0] === $key && is_array($f[5] ?? null)) {
+            $v = (string)($a[$key] ?? '');
+            return array_key_exists($v, $f[5]) ? $v : (string)$f[3];
+        }
+    }
+    return '';
+}
+
 function chemlon_block_attributes(array $def): array
 {
     $attrs = [];
@@ -255,7 +273,7 @@ add_action('init', function (): void {
             'title' => $def['title'],
             'description' => $def['description'] ?? '',
             'icon' => $def['icon'],
-            'fields' => array_map(fn($f) => ['key' => $f[0], 'type' => $f[1], 'label' => $f[2], 'help' => $f[4] ?? '', 'min' => $f[5] ?? 0], $def['fields']),
+            'fields' => array_map(fn($f) => ['key' => $f[0], 'type' => $f[1], 'label' => $f[2], 'help' => $f[4] ?? '', 'min' => is_int($f[5] ?? null) ? $f[5] : 0, 'options' => is_array($f[5] ?? null) ? $f[5] : null], $def['fields']),
             'variants' => $def['variants'] ?? null,
             'edge' => array_key_exists('edge', $def) && $def['edge'] !== null,
             'dynamic' => !empty($def['dynamic']),

@@ -102,6 +102,8 @@
     var common = { key: f.key, label: f.label, help: f.help || undefined, __nextHasNoMarginBottom: true };
     switch (f.type) {
       case 'toggle': return el(c.ToggleControl, Object.assign(common, { checked: !!value, onChange: set }));
+      case 'select': return el(c.SelectControl, Object.assign(common, { value: value, __next40pxDefaultSize: true, onChange: set,
+        options: Object.keys(f.options || {}).map(function (k) { return { label: f.options[k], value: k }; }) }));
       case 'textarea': return el(c.TextareaControl, Object.assign(common, { value: value || '', rows: 4, onChange: set }));
       case 'lines': return el(c.TextareaControl, Object.assign(common, { value: value || '', rows: 6, onChange: set, className: 'chemlon-lines' }));
       case 'number': return el(c.TextControl, Object.assign(common, { type: 'number', value: value || 0, onChange: function (v) { set(parseInt(v, 10) || 0); } }));

@@ -28,7 +28,7 @@
     var header = $('#site-header');
     if (header) {
       // On the home page the header lies over the photos until they scroll away under it.
-      var hero = document.body.classList.contains('has-hero-header') ? $('.hero') : null;
+      var hero = document.body.classList.contains('has-hero-header') ? $('.hero, .cover') : null;
       var onScroll = function () {
         header.classList.toggle('is-scrolled', window.scrollY > 8);
         if (hero) header.classList.toggle('is-over-hero', hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);

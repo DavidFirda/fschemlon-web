@@ -1,5 +1,5 @@
 <?php
-/** For children and parents. @var array $a */
+/** For children and parents. @var array $a @var array $def */
 defined('ABSPATH') || exit;
 $steps = chemlon_lines($a['steps'], 2);
 $img = wp_attachment_is_image((int)$a['image']) ? (int)$a['image'] : 0;
@@ -11,7 +11,7 @@ $links = array_filter([
 ?>
 <section class="section kids" data-section="kids" aria-labelledby="deti-h">
   <div class="wrap kids-grid">
-    <div class="kids-visual">
+    <div class="kids-visual" data-card="<?php echo esc_attr(chemlon_choice($a, $def, 'card_pos')); ?>" data-overlap="<?php echo $a['card_overlap'] ? '1' : '0'; ?>">
       <?php if ($img): ?><figure class="kids-photo" data-reveal="clip"><?php echo chemlon_img($img, 'large', '(min-width: 960px) 40vw, 92vw'); ?></figure><?php endif; ?>
       <?php if ($links): ?>
       <div class="kids-card">
@@ -31,7 +31,7 @@ $links = array_filter([
         <?php foreach ($steps as $st): ?><li><h3 class="step-title"><?php echo esc_html($st[0]); ?></h3><?php if ($st[1] !== ''): ?><p><?php echo esc_html($st[1]); ?></p><?php endif; ?></li><?php endforeach; ?>
       </ol>
       <?php endif; ?>
-      <div class="actions">
+      <div class="actions actions--pair">
         <?php if (trim($a['page_url']) !== ''): ?><a class="btn btn--blue" href="<?php echo esc_url(chemlon_link($a['page_url'])); ?>"><?php esc_html_e('Všetko o Chemloňáčiku', 'chemlon'); ?></a><?php endif; ?>
         <a class="btn btn--outline" href="<?php echo esc_url(chemlon_link($a['contact_url'], chemlon_page_url('kontakt'))); ?>"><?php esc_html_e('Opýtať sa na zápis', 'chemlon'); ?></a>
       </div>

@@ -97,23 +97,46 @@ function chemlon_theme_logo_css(): void
     echo '<style id="chemlon-logo">:root{--logo-mask:url("' . $url . '");--logo-img:url("' . $url . '");--logo-ratio:' . esc_attr($ratio) . '}</style>' . "\n";
 }
 
-/** The home page starts with the photo block "Úvod s fotkami": the header then lies over the photos. */
+/**
+ * Does the page open with a photo? Then the header lies over it with a white logo and menu.
+ * That is a page starting with the block "Úvod s fotkami", or a page, group, programme or concert with a photo.
+ * On every other page the header is transparent too, just with dark text.
+ */
 function chemlon_theme_hero_header(): bool
 {
     static $on = null;
-    if ($on === null) {
-        $on = false;
-        $post = is_front_page() ? get_queried_object() : null;
-        if ($post instanceof WP_Post && has_blocks($post->post_content)) {
-            foreach (parse_blocks($post->post_content) as $b) {
-                if ($b['blockName'] !== null) {
-                    $on = $b['blockName'] === 'chemlon/uvod';
-                    break;
+    if ($on !== null) {
+        return $on;
+    }
+    $on = false;
+    $post = get_queried_object();
+    if (!$post instanceof WP_Post || !is_singular()) {
+        return $on;
+    }
+    if (has_blocks($post->post_content)) {
+        foreach (parse_blocks($post->post_content) as $b) {
+            if ($b['blockName'] !== null) {
+                if ($b['blockName'] === 'chemlon/uvod') {
+                    return $on = true;
                 }
+                break;
             }
         }
     }
-    return $on;
+    if (is_front_page() || is_page_template('template-sekcie.php') || is_singular('chemlon_album')) {
+        return $on;
+    }
+    $ready = chemlon_theme_ready();
+    if (is_singular('chemlon_koncert')) {
+        $c = $ready ? chemlon_concert($post->ID) : null;
+        $image = $c ? (int)$c['image_id'] : 0;
+    } else {
+        $image = (int)get_post_thumbnail_id($post);
+        if (!$image && $ready && is_singular('chemlon_program')) {
+            $image = (int)get_post_thumbnail_id(chemlon_original($post->ID));
+        }
+    }
+    return $on = $image > 0 && wp_attachment_is_image($image);
 }
 
 add_filter('body_class', function (array $classes): array {
