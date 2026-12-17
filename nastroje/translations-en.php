@@ -114,4 +114,8 @@ return [
     'Späť hore' => 'Back to top',
     'Predchádzajúce osoby' => 'Previous people',
     'Ďalšie osoby' => 'Next people',
+    'Podporte nás' => 'Support us',
+    'Naskenujte v aplikácii svojej banky' => 'Scan it in your banking app',
+    'QR kód na platbu PAY by square' => 'PAY by square payment QR code',
+    'Podpora FS Chemlon' => 'Support for FS Chemlon',
 ];

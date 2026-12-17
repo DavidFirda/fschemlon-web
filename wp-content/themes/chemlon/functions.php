@@ -24,7 +24,7 @@ add_action('after_setup_theme', function (): void {
     remove_theme_support('core-block-patterns');
     register_nav_menus([
         'primary' => 'Hlavné menu',
-        'footer' => 'Pätička – web',
+        'footer' => 'Pätička – odkazy pod kontaktom',
         'legal' => 'Pätička – vstupenky a dokumenty',
     ]);
     set_post_thumbnail_size(1200, 800, true);

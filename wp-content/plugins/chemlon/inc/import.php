@@ -60,6 +60,7 @@ class Chemlon_Import
         $this->import_front_and_program();
         $this->rewrite_links();
         $this->import_menus();
+        $this->import_theme_defaults();
         update_option('chemlon_hall_blocked', array_values(array_filter((array)($this->data['hall_unavailable'] ?? []), 'chemlon_is_seat_id')), false);
         update_option('users_can_register', 1);
         update_option('default_role', 'subscriber');
@@ -573,14 +574,27 @@ class Chemlon_Import
         }
     }
 
+    /** Look of the site as the ensemble chose it; only settings that were never saved are set. */
+    private function import_theme_defaults(): void
+    {
+        $saved = get_theme_mods() ?: [];
+        foreach (['chemlon_vzor' => 'kriziky', 'chemlon_footer_edge' => 'rovno', 'chemlon_nav_tickets' => false, 'chemlon_nav_account' => true, 'chemlon_footer_groups' => false] as $mod => $value) {
+            if (!array_key_exists($mod, $saved)) {
+                set_theme_mod($mod, $value);
+            }
+        }
+    }
+
     /* ---------- Menus ---------- */
 
     private function import_menus(): void
     {
         $theme = get_stylesheet();
         $defs = [
-            'primary' => ['Hlavné menu', 'Main menu', ['program', 'o-subore', '#zlozky', 'galeria', 'kontakt']],
-            'footer' => ['Pätička – web', 'Footer – website', ['program', 'o-subore', 'historia', 'galeria', 'kontakt', 'pre-organizatorov']],
+            // As the ensemble set it up on 17 Dec 2026: the header has only Kontakt (the rest is on the home page),
+            // the footer shows Kontakt and Pre organizátorov under the phone number.
+            'primary' => ['Hlavné menu', 'Main menu', ['kontakt']],
+            'footer' => ['Pätička – web', 'Footer – website', ['kontakt', 'pre-organizatorov']],
             'legal' => ['Pätička – vstupenky a dokumenty', 'Footer – tickets and documents', ['ucet', 'reklamacia', 'obchodne-podmienky', 'ochrana-osobnych-udajov', 'cookies', 'reklamacny-poriadok']],
         ];
         $locations = get_theme_mod('nav_menu_locations', []);

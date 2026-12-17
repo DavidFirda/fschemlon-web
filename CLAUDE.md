@@ -17,6 +17,10 @@ Web Folklórneho súboru Chemlon z Humenného: klasická téma + jeden plugin + 
     medzier), `stripe.php`, `mail.php`, `front.php` (formuláre cez admin-post.php), `rest.php` (`/wp-json/chemlon/v1/`).
   - `inc/admin/*` – menu Vstupenky vo wp-admin.
   - `inc/import.php` – jednorazový import obsahu z `import/content.json`.
+  - `inc/layout.php` – rovnaké rozloženie v angličtine: `chemlon_copy_layout()` skopíruje poradie blokov a ich vzhľad
+    (varianty, prechody, fotky, prepínače) zo slovenskej stránky do prekladu, texty prekladu ostanú.
+  - `inc/qr.php` – QR kód na platbu PAY by square (`chemlon_paybysquare()`, `chemlon_qr_svg()`), bez externých služieb.
+  - `inc/vysivka.php` – motívy výšivky z košieľ (`chemlon_vysivka()`, `chemlon_vzor()`).
   - `inc/images.php` – kvalita fotiek (originály do 4000 px, kvalita 90, srcset do 4000 px) a prepínač „Obrázky“
     pre editorov. Obrázky vždy vypisovať cez `chemlon_img()` a pri kartách iných príspevkov nastaviť
     `chemlon_img_ctx(['place' => …, 'owner' => ID])`, aby prepínač vedel, kde sa obrázok mení.

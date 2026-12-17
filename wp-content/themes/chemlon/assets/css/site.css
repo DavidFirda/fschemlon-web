@@ -657,24 +657,29 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .support-heart { position: absolute; right: clamp(1.5rem, 3vw, 2.5rem); top: clamp(1.5rem, 3vw, 2.5rem); width: 2.75rem; height: 2.75rem; color: var(--cervena); }
 .support-rose { position: absolute; right: clamp(1.5rem, 3vw, 2.5rem); top: clamp(1.5rem, 3vw, 2.5rem); width: clamp(3.25rem, 2.5rem + 2vw, 4.5rem); height: auto; }
 .support-card h2 { margin-bottom: 1.25rem; padding-right: 3rem; }
-.support-card > p { color: var(--muted); max-width: 32rem; }
-.iban-box { display: grid; gap: .45rem; justify-items: start; margin: 1.75rem 0 1.25rem; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: var(--tint); }
-.iban-label { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.iban-value { margin: 0 0 .5rem; font-family: var(--display); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); font-weight: 600; letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; }
-.support-thanks { margin: 0; font-family: var(--display); font-style: italic; font-size: var(--t-large); color: var(--accent); font-variation-settings: "SOFT" 60, "WONK" 1; }
-.side-title { margin: 0 0 1.25rem; font-family: var(--font); font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.side-title:not(:first-child) { margin-top: 2.75rem; }
+.support-text { margin: 0; max-width: 32rem; color: var(--muted); }
+/* Account and the payment QR code: one typeface (the text one), numbers in even widths */
+.pay-box { display: grid; gap: 1.25rem 1.5rem; align-items: center; margin-top: 1.75rem; padding: 1.25rem 1.4rem; border-radius: var(--radius); background: var(--tint); }
+.pay-box.has-qr { grid-template-columns: minmax(0, 1fr) auto; }
+.pay-account { display: grid; gap: .35rem; justify-items: start; min-width: 0; }
+.pay-label { margin: 0; font-size: var(--t-small); font-weight: 600; color: var(--muted); }
+.pay-iban { margin: 0 0 .6rem; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); font-weight: 650; line-height: 1.35; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.pay-qr { display: grid; gap: .4rem; justify-items: center; margin: 0; }
+.pay-qr .qr { display: block; width: clamp(7.5rem, 6rem + 4vw, 9.5rem); height: auto; border-radius: .6rem; box-shadow: 0 0 0 1px var(--line); }
+.pay-qr figcaption { max-width: 9.5rem; font-size: .78rem; line-height: 1.35; text-align: center; color: var(--muted); }
+@media (max-width: 30rem) { .pay-box.has-qr { grid-template-columns: 1fr; justify-items: start; } }
+.side-title { margin: 0 0 1rem; font-family: var(--font); font-size: 1.05rem; font-weight: 650; letter-spacing: 0; color: var(--ink); }
+.side-title:not(:first-child) { margin-top: 2.5rem; }
 .partners, .festivals { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .partners { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 1.75rem; }
 .partners li { display: grid; gap: .2rem; }
-.partners strong { font-weight: 650; }
+.partners strong, .festivals strong { font-weight: 650; color: var(--ink); }
 .partners a { display: inline-flex; align-items: center; gap: .35rem; color: var(--ink); text-decoration: none; }
 .partners a:hover { color: var(--link); text-decoration: underline; }
 .partners a .ikona { font-size: .85em; color: var(--link); }
 .partners a:hover .ikona--von { transform: translate(2px, -2px); }
 .partners span, .festivals span { font-size: var(--t-small); color: var(--muted); }
-.festivals li { display: grid; gap: .15rem; padding-left: 1rem; border-left: 2px solid var(--safran); }
-.festivals strong { font-family: var(--display); font-size: 1.35rem; font-weight: 600; font-variation-settings: "SOFT" 28, "WONK" 1; }
+.festivals li { display: grid; gap: .2rem; padding-left: 1rem; border-left: 2px solid var(--safran); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--night); color: var(--on-night-muted); }
@@ -682,7 +687,11 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .site-footer a { color: var(--on-night); text-decoration: none; }
 .site-footer a:hover { color: #FFFFFF; text-decoration: underline; }
 .footer-grid { display: grid; gap: 2.5rem 2rem; padding-bottom: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); font-size: var(--t-small); }
-@media (min-width: 1100px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; } }
+@media (min-width: 1100px) { .footer-grid { grid-auto-flow: column; grid-template-columns: 1.5fr; grid-auto-columns: 1fr; } }
+.footer-phone { margin: 0 0 .15rem; }
+.footer-phone a { font-size: 1.05rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.footer-mail { margin: 0 0 .35rem; }
+.footer-contact .footer-links { margin-top: .5rem; }
 .footer-logo { display: block; width: min(14rem, 80%); aspect-ratio: var(--logo-ratio, 1908 / 468); background: #E8EEF9; -webkit-mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; }
 @media (forced-colors: active) { .footer-logo { background: CanvasText; forced-color-adjust: none; } }
 .footer-logo-img { max-height: 4rem; width: auto; }

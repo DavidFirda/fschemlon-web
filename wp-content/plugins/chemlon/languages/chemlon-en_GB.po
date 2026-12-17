@@ -212,6 +212,9 @@ msgstr "Please enter a valid e-mail address. We will send the tickets to it."
 msgid "Naraz môžete kúpiť najviac %d vstupeniek."
 msgstr "You can buy at most %d tickets in one order."
 
+msgid "Naskenujte v aplikácii svojej banky"
+msgstr "Scan it in your banking app"
+
 msgid "Nepredáva sa"
 msgstr "Not for sale"
 
@@ -338,6 +341,12 @@ msgstr "Sign in to see all your orders and tickets. You can also buy without an 
 msgid "Podpora"
 msgstr "Support us"
 
+msgid "Podpora FS Chemlon"
+msgstr "Support for FS Chemlon"
+
+msgid "Podporte nás"
+msgstr "Support us"
+
 msgid "Podrobnosti"
 msgstr "Details"
 
@@ -427,6 +436,9 @@ msgstr "We are preparing the programme for the coming months. Follow us on socia
 
 msgid "Pódium"
 msgstr "Stage"
+
+msgid "QR kód na platbu PAY by square"
+msgstr "PAY by square payment QR code"
 
 msgid "QR kód vstupenky %s"
 msgstr "QR code of ticket %s"
@@ -694,9 +706,6 @@ msgstr "All albums"
 
 msgid "Všetky programy"
 msgstr "All programmes"
-
-msgid "Web"
-msgstr "Website"
 
 msgid "Web používa len nevyhnutné cookies."
 msgstr "This website uses only strictly necessary cookies."

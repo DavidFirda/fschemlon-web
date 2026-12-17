@@ -1,5 +1,5 @@
 <?php
-/** Site footer: logo, socials, menus, groups, support and organiser details. */
+/** Site footer: logo and socials, contact (with the menu „Pätička – pri kontakte“), optional groups, tickets and documents, support. */
 defined('ABSPATH') || exit;
 $ready = chemlon_theme_ready();
 $edge = (string)get_theme_mod('chemlon_footer_edge', 'vlna');
@@ -20,12 +20,16 @@ $socials = chemlon_theme_socials();
         </ul>
       <?php endif; ?>
     </div>
-    <nav aria-labelledby="pata-web">
-      <h2 class="footer-title" id="pata-web"><?php esc_html_e('Web', 'chemlon'); ?></h2>
-      <?php wp_nav_menu(['theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-links', 'depth' => 1, 'fallback_cb' => fn() => print('<ul class="footer-links">' . chemlon_theme_menu_fallback() . '</ul>')]); ?>
-      <?php if ($ready && ($yt = (string)chemlon_option('youtube_url'))): ?><ul class="footer-links"><li><a href="<?php echo esc_url($yt); ?>" rel="noopener" target="_blank">YouTube</a></li></ul><?php endif; ?>
-    </nav>
-    <?php if ($ready && ($groups = chemlon_group_pages())): ?>
+    <?php if ($ready): ?>
+    <div class="footer-contact">
+      <h2 class="footer-title"><?php esc_html_e('Kontakt', 'chemlon'); ?></h2>
+      <?php if ($phone = (string)chemlon_option('contact_phone')): ?><p class="footer-phone"><a href="tel:<?php echo esc_attr(chemlon_tel($phone)); ?>"><?php echo esc_html($phone); ?></a></p><?php endif; ?>
+      <?php if ($mail = (string)chemlon_option('contact_email')): ?><p class="footer-mail"><a href="mailto:<?php echo esc_attr($mail); ?>"><?php echo esc_html($mail); ?></a></p><?php endif; ?>
+      <?php wp_nav_menu(['theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-links', 'depth' => 1, 'fallback_cb' => false]); ?>
+      <?php if ($yt = (string)chemlon_option('youtube_url')): ?><ul class="footer-links"><li><a href="<?php echo esc_url($yt); ?>" rel="noopener" target="_blank">YouTube</a></li></ul><?php endif; ?>
+    </div>
+    <?php endif; ?>
+    <?php if ($ready && get_theme_mod('chemlon_footer_groups', false) && ($groups = chemlon_group_pages())): ?>
     <nav aria-labelledby="pata-zlozky">
       <h2 class="footer-title" id="pata-zlozky"><?php esc_html_e('Zložky', 'chemlon'); ?></h2>
       <ul class="footer-links"><?php foreach ($groups as $g): ?><li><a href="<?php echo esc_url(get_permalink($g)); ?>"><?php echo esc_html(get_the_title($g)); ?></a></li><?php endforeach; ?></ul>
@@ -40,8 +44,6 @@ $socials = chemlon_theme_socials();
       <h2 class="footer-title"><?php esc_html_e('Podpora', 'chemlon'); ?></h2>
       <?php if ($iban = (string)chemlon_option('iban')): ?><p class="footer-small"><?php esc_html_e('Číslo účtu', 'chemlon'); ?></p><p class="iban"><?php echo esc_html($iban); ?></p><?php endif; ?>
       <p class="footer-small"><?php echo esc_html(chemlon_option('org_name')); ?><?php if (chemlon_option('org_address')): ?><br><?php echo esc_html(chemlon_option('org_address')); ?><?php endif; ?><?php if (chemlon_option('org_ico')): ?><br><?php esc_html_e('IČO', 'chemlon'); ?> <?php echo esc_html(chemlon_option('org_ico')); ?><?php endif; ?></p>
-      <?php if ($mail = (string)chemlon_option('contact_email')): ?><p><a href="mailto:<?php echo esc_attr($mail); ?>"><?php echo esc_html($mail); ?></a></p><?php endif; ?>
-      <?php if ($phone = (string)chemlon_option('contact_phone')): ?><p><a href="tel:<?php echo esc_attr(chemlon_tel($phone)); ?>"><?php echo esc_html($phone); ?></a></p><?php endif; ?>
     </div>
     <?php endif; ?>
   </div>

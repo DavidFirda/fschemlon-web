@@ -21,6 +21,9 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_control('chemlon_vzor', ['section' => 'chemlon', 'label' => 'Vzor výšivky', 'type' => 'select',
         'choices' => ['ruze' => 'Ružičky z košele (nový)', 'kriziky' => 'Krížiky (pôvodný)'],
         'description' => 'Platí pre celý web: pás nad pätičkou, pod nadpismi stránok, oddeľovač v texte, kartičky ľudí bez fotky a ozdoba v časti Podpora (ruža alebo srdce).']);
+    $wp->add_setting('chemlon_footer_groups', ['default' => false, 'sanitize_callback' => fn($v) => (bool)$v]);
+    $wp->add_control('chemlon_footer_groups', ['section' => 'chemlon', 'type' => 'checkbox', 'label' => 'Stĺpec „Zložky“ v pätičke',
+        'description' => 'Zoznam stránok zložiek. Odkazy pod telefónom v pätičke (Kontakt, Pre organizátorov) upravíte v Menu → „Pätička – odkazy pod kontaktom“.']);
     $wp->add_setting('chemlon_footer_edge', ['default' => 'vlna', 'sanitize_callback' => fn($v) => in_array($v, ['vlna', 'obluk', 'sikmo', 'cipka', 'rovno'], true) ? $v : 'vlna']);
     $wp->add_control('chemlon_footer_edge', ['section' => 'chemlon', 'label' => 'Prechod nad pätičkou', 'type' => 'select', 'choices' => ['vlna' => 'Vlna', 'obluk' => 'Oblúk', 'sikmo' => 'Šikmo', 'cipka' => 'Čipka', 'rovno' => 'Rovno']]);
 

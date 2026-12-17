@@ -31,9 +31,29 @@ function chemlon_admin_import(): void
           <?php submit_button('Importovať obsah', 'primary large'); ?>
         </form>
       <?php endif; ?>
+      <h2 id="rozlozenie">Rovnaké rozloženie v angličtine</h2>
+      <p>Poradie častí úvodnej stránky a ich vzhľad (varianty, prechody, fotky, prepínače) sa skopírujú zo slovenskej úvodnej stránky do anglickej. Anglické texty ostanú. Predošlá verzia anglickej stránky ostane v jej Revíziách.</p>
+      <?php if ($sync = get_transient('chemlon_sync_log_' . get_current_user_id())): delete_transient('chemlon_sync_log_' . get_current_user_id()); ?>
+        <div class="notice notice-success inline"><p><?php echo implode('<br>', array_map('esc_html', $sync)); ?></p></div>
+      <?php endif; ?>
+      <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <input type="hidden" name="action" value="chemlon_sync_layout">
+        <?php wp_nonce_field('chemlon_sync_layout'); ?>
+        <?php submit_button('Skopírovať rozloženie do angličtiny', 'secondary'); ?>
+      </form>
     </div>
     <?php
 }
+
+add_action('admin_post_chemlon_sync_layout', function (): void {
+    if (!current_user_can('edit_pages')) {
+        wp_die('Na túto akciu nemáte oprávnenie.', '', ['response' => 403]);
+    }
+    check_admin_referer('chemlon_sync_layout');
+    set_transient('chemlon_sync_log_' . get_current_user_id(), chemlon_sync_front_layout(), 10 * MINUTE_IN_SECONDS);
+    wp_safe_redirect(admin_url('tools.php?page=chemlon-import#rozlozenie'));
+    exit;
+});
 
 add_action('admin_post_chemlon_import', function (): void {
     if (!current_user_can('manage_options')) {

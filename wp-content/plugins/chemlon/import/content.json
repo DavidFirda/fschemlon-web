@@ -72,8 +72,8 @@
         "invite_person_en": "Mgr. Miroslav Kerekanič, artistic director",
         "invite_image": "11",
         "logo_image": "",
-        "support_title": "Kroje, cesty *a skúšobne*",
-        "support_title_en": "Costumes, travel *and rehearsal rooms*",
+        "support_title": "Podporte nás",
+        "support_title_en": "Support us",
         "support_text": "Sme občianske združenie. Kroj, autobus na festival aj struny na husle stoja peniaze, ktoré nikto nepreplatí. Každý príspevok pomáha.",
         "support_text_en": "We are a non-profit association. Costumes, a bus to a festival or new violin strings all cost money that nobody pays back. Every contribution helps.",
         "iban": "SK24 1100 0000 0026 2306 6312",
@@ -150,22 +150,10 @@
             "e": "vlna"
         },
         {
-            "id": "world",
-            "on": true,
-            "v": "",
-            "e": "vlna"
-        },
-        {
             "id": "gallery",
             "on": true,
             "v": "albumy",
             "e": "vlna"
-        },
-        {
-            "id": "anniversary",
-            "on": true,
-            "v": "",
-            "e": "rovno"
         },
         {
             "id": "invite",
@@ -174,7 +162,19 @@
             "e": "čipka"
         },
         {
+            "id": "anniversary",
+            "on": true,
+            "v": "",
+            "e": "rovno"
+        },
+        {
             "id": "support",
+            "on": true,
+            "v": "",
+            "e": "vlna"
+        },
+        {
+            "id": "world",
             "on": true,
             "v": "",
             "e": "vlna"

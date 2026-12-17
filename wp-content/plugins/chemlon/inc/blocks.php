@@ -171,9 +171,12 @@ function chemlon_block_defs(): array
             'layout' => 'section',
             'edge' => 'vlna',
             'fields' => [
-                ['title', 'text', 'Nadpis', ''],
+                ['title', 'text', 'Nadpis', '', 'Prázdne = „Podporte nás“.'],
                 ['text', 'textarea', 'Text', ''],
+                ['thanks', 'text', 'Poďakovanie na konci textu', '', 'Prázdne = „Za každú vašu podporu ďakujeme.“ Pomlčka (-) = bez poďakovania.'],
                 ['iban', 'text', 'IBAN', '', 'Prázdne = IBAN z nastavení.'],
+                ['qr', 'toggle', 'QR kód na platbu (PAY by square)', true, 'Banková aplikácia po naskenovaní vyplní IBAN, príjemcu a správu, sumu zadá darca.'],
+                ['qr_note', 'text', 'Správa pre prijímateľa v QR kóde', '', 'Prázdne = „Podpora FS Chemlon“.'],
                 ['partners', 'lines', 'Partneri', '', 'Každý na nový riadok: názov | odkaz | popis'],
                 ['festivals', 'lines', 'Festivaly', '', 'Každý na nový riadok: názov | popis'],
             ],
