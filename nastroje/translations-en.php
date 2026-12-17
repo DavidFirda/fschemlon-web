@@ -111,4 +111,7 @@ return [
     'Zrušené zákazníkom pred platbou' => 'Cancelled by the customer before payment',
     'Nahradené novým výberom miest' => 'Replaced by a new choice of seats',
     'Predaj ukončený' => 'Sales closed',
+    'Späť hore' => 'Back to top',
+    'Predchádzajúce osoby' => 'Previous people',
+    'Ďalšie osoby' => 'Next people',
 ];

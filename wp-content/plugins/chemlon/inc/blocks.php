@@ -194,12 +194,18 @@ function chemlon_block_defs(): array
         ],
         'ludia' => [
             'title' => 'Ľudia (kartičky)',
-            'description' => 'Kartičky s menom, funkciou, fotkou, bodmi a telefónom.',
+            'description' => 'Kartičky s fotkou, menom a pozíciou. Po kliknutí sa rozbalí krátky životopis.',
             'icon' => 'id-alt',
             'layout' => 'wide',
             'people' => true,
             'fields' => [
                 ['heading', 'text', 'Nadpis nad kartičkami', ''],
+                ['arrange', 'select', 'Usporiadanie', 'rad', 'Rad sa dá posúvať do strany šípkami, mriežka ukáže všetkých naraz.', ['rad' => 'V rade s posúvaním', 'mriezka' => 'Mriežka']],
+                ['shape', 'select', 'Tvar fotky', 'zaobleny', '', ['zaobleny' => 'Zaoblený obdĺžnik', 'obluk' => 'Oblúk', 'stvorec' => 'Štvorec', 'kruh' => 'Malý krúžok']],
+                ['size', 'select', 'Veľkosť fotky', 'stredna', '', ['mala' => 'Malá', 'stredna' => 'Stredná', 'velka' => 'Veľká']],
+                ['tone', 'select', 'Farba fotiek', 'zmena', '', ['zmena' => 'Čiernobiele, farebné pri ukázaní', 'farebne' => 'Farebné', 'ciernobiele' => 'Čiernobiele']],
+                ['hover', 'toggle', 'Rozbaliť aj podržaním kurzora', true, 'Kartička sa rozbalí kliknutím; s touto voľbou aj vtedy, keď na nej chvíľu podržíte kurzor.'],
+                ['phone_under', 'toggle', 'Telefón hneď pod pozíciou', false, 'Inak je telefón až v rozbalenej kartičke.'],
             ],
         ],
         'albumy' => [

@@ -258,7 +258,8 @@ class Chemlon_Import
             $pick = fn(string $k) => $lang === 'en' && trim((string)($p[$k . '_en'] ?? '')) !== '' ? $p[$k . '_en'] : (string)($p[$k] ?? '');
             $rows[] = ['name' => $p['name'], 'role' => $pick('role'), 'since' => $pick('since'), 'points' => $pick('points'), 'phone' => $p['phone'] ?? '', 'photo' => $this->m($p['photo'] ?? null)];
         }
-        return $this->block('chemlon/ludia', ['heading' => $heading, 'people' => $rows]);
+        $phones = (bool)array_filter($rows, fn($r) => $r['phone'] !== '');
+        return $this->block('chemlon/ludia', ['heading' => $heading, 'people' => $rows] + ($phones ? ['phone_under' => true] : []));
     }
 
     /** Page text with people and programme cards where the old text had [[ludia]] / [[programy]]. */

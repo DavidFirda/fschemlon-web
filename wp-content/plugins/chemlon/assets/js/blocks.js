@@ -115,7 +115,9 @@
   }
 
   /* People cards editor */
-  var PEOPLE_FIELDS = [['name', 'Meno'], ['role', 'Funkcia'], ['since', 'Od kedy (napr. Od roku 1999)'], ['points', 'Body (každý na nový riadok)', 'textarea'], ['phone', 'Telefón']];
+  var PEOPLE_FIELDS = [['name', 'Meno'], ['role', 'Pozícia (pod fotkou)'], ['bio', 'Krátky životopis (ukáže sa po rozbalení; prázdny riadok = nový odsek)', 'textarea'],
+    ['since', 'Od kedy (napr. Od roku 1999)'], ['points', 'Body (každý na nový riadok)', 'textarea'], ['phone', 'Telefón'],
+    ['pos', 'Výrez fotky', 'select', [{ label: 'Tvár hore', value: 'hore' }, { label: 'Stred fotky', value: 'stred' }]]];
 
   function PeopleEditor(props) {
     var people = props.value || [];
@@ -134,8 +136,11 @@
       people.map(function (p, i) {
         return el(c.PanelBody, { key: i, title: (p.name || 'Nová osoba') + (p.role ? ' – ' + p.role : ''), initialOpen: open[0] === i },
           PEOPLE_FIELDS.map(function (f) {
+            if (f[2] === 'select') {
+              return el(c.SelectControl, { key: f[0], label: f[1], value: p[f[0]] || f[3][0].value, options: f[3], onChange: function (v) { update(i, f[0], v); }, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true });
+            }
             var C = f[2] === 'textarea' ? c.TextareaControl : c.TextControl;
-            return el(C, { key: f[0], label: f[1], value: p[f[0]] || '', onChange: function (v) { update(i, f[0], v); }, __nextHasNoMarginBottom: true });
+            return el(C, { key: f[0], label: f[1], value: p[f[0]] || '', rows: f[0] === 'bio' ? 6 : undefined, onChange: function (v) { update(i, f[0], v); }, __nextHasNoMarginBottom: true });
           }),
           el(ImageField, { label: 'Fotka', min: 600, value: p.photo || 0, onChange: function (v) { update(i, 'photo', v); } }),
           el('div', { className: 'chemlon-people-actions' },
@@ -145,7 +150,7 @@
           )
         );
       }),
-      el(c.Button, { variant: 'primary', className: 'chemlon-add-person', onClick: function () { props.onChange(people.concat([{ name: '', role: '', since: '', points: '', phone: '', photo: 0 }])); open[1](people.length); } }, 'Pridať osobu')
+      el(c.Button, { variant: 'primary', className: 'chemlon-add-person', onClick: function () { props.onChange(people.concat([{ name: '', role: '', bio: '', since: '', points: '', phone: '', photo: 0, pos: 'hore' }])); open[1](people.length); } }, 'Pridať osobu')
     );
   }
 

@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-const CHEMLON_PEOPLE_FIELDS = ['name' => 120, 'role' => 160, 'since' => 80, 'points' => 1500, 'phone' => 40];
+const CHEMLON_PEOPLE_FIELDS = ['name' => 120, 'role' => 160, 'bio' => 3000, 'since' => 80, 'points' => 1500, 'phone' => 40, 'pos' => 10];
 
 /** Cleans a list of people from the block. Points become a list of lines. */
 function chemlon_people_clean(array $rows): array
@@ -24,12 +24,37 @@ function chemlon_people_clean(array $rows): array
         }
         $p['phone'] = preg_replace('/[^0-9+ \/]/', '', $p['phone']) ?? '';
         $p['photo'] = (int)($r['photo'] ?? 0);
+        $p['pos'] = in_array($p['pos'], ['hore', 'stred'], true) ? $p['pos'] : 'hore';
         $p['points'] = array_values(array_filter(array_map(fn($l) => trim(ltrim(trim($l), '-•*')), explode("\n", $p['points'])), fn($l) => $l !== ''));
         if ($p['name'] !== '') {
             $out[] = $p;
         }
         if (count($out) >= 40) {
             break;
+        }
+    }
+    return $out;
+}
+
+/** Initials for a card without a photo: first and last name without degrees (Mgr., ArtD., …). */
+function chemlon_initials(string $name): string
+{
+    $words = array_values(array_filter(array_map(fn($w) => trim($w, " ,"), preg_split('/\s+/u', $name) ?: []),
+        fn($w) => $w !== '' && !str_contains($w, '.') && mb_strtoupper(mb_substr($w, 0, 1)) === mb_substr($w, 0, 1)));
+    if (!$words) {
+        return mb_strtoupper(mb_substr(trim($name), 0, 1));
+    }
+    $first = mb_substr($words[0], 0, 1);
+    return mb_strtoupper(count($words) > 1 ? $first . mb_substr(end($words), 0, 1) : $first);
+}
+
+/** Paragraphs of a biography: an empty line starts a new paragraph. */
+function chemlon_bio_html(string $text): string
+{
+    $out = '';
+    foreach (preg_split('/\n\s*\n/', trim($text)) ?: [] as $para) {
+        if (trim($para) !== '') {
+            $out .= '<p>' . nl2br(esc_html(trim($para)), false) . '</p>';
         }
     }
     return $out;

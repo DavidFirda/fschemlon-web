@@ -146,6 +146,9 @@ add_filter('body_class', function (array $classes): array {
     if (get_theme_mod('chemlon_logo_colors') && chemlon_theme_logo_url()) {
         $classes[] = 'has-color-logo';
     }
+    if (get_theme_mod('chemlon_vzor', 'ruze') === 'kriziky') {
+        $classes[] = 'vzor-kriziky';
+    }
     return $classes;
 });
 

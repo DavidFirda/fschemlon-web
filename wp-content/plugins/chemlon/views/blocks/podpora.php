@@ -8,7 +8,7 @@ $festivals = chemlon_lines($a['festivals'], 2);
 <section class="section section--tint support-section" data-section="support" aria-labelledby="support-h">
   <div class="wrap support">
     <div class="support-card">
-      <?php echo chemlon_icon('srdce', 'support-heart'); ?>
+      <?php echo chemlon_vysivka('ruza', 'support-rose'); ?>
       <h2 id="support-h"><?php echo chemlon_accent($a['title']); ?></h2>
       <?php if (trim($a['text']) !== ''): ?><p><?php echo esc_html($a['text']); ?></p><?php endif; ?>
       <?php if ($iban !== ''): ?>

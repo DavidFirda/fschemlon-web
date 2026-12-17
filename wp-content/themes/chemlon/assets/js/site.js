@@ -53,6 +53,81 @@
     window.matchMedia('(min-width: 1080px)').addEventListener('change', function () { setOpen(false); });
   }
 
+  /* ---------- People cards: open on click, or after holding the pointer on a card; the row scrolls sideways ---------- */
+  function initPeople() {
+    $all('.people-block').forEach(function (block) {
+      var list = $('.leaders', block);
+      if (!list) return;
+      var row = block.getAttribute('data-arrange') === 'rad';
+      var canHover = block.hasAttribute('data-hover') && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var cards = $all('.leader.has-more', list);
+      var foot = $('.people-foot', block);
+      var bar = foot ? $('.people-progress > span', foot) : null;
+      var arrows = foot ? $all('.people-arrow', foot) : [];
+
+      function keepInView(li) {
+        if (!row) return;
+        var left = li.offsetLeft - list.offsetLeft, right = left + li.offsetWidth;
+        var to = null;
+        if (right > list.scrollLeft + list.clientWidth) to = right - list.clientWidth + 8;
+        if (left < list.scrollLeft) to = left - 8;
+        if (to !== null) list.scrollTo({ left: Math.max(0, to), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      function setOpen(li, open, how) {
+        if (open) cards.forEach(function (o) { if (o !== li && o.classList.contains('is-open')) setOpen(o, false); });
+        li.classList.toggle('is-open', open);
+        li.setAttribute('data-how', open ? how : '');
+        $('.leader-face', li).setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) window.setTimeout(function () { keepInView(li); update(); }, reduceMotion || !row ? 0 : 520);
+        else window.setTimeout(update, reduceMotion ? 0 : 520);
+      }
+      cards.forEach(function (li) {
+        var face = $('.leader-face', li), timer = 0;
+        face.addEventListener('click', function () {
+          var open = li.classList.contains('is-open');
+          if (open && li.getAttribute('data-how') === 'hover') { li.setAttribute('data-how', 'click'); return; }
+          setOpen(li, !open, 'click');
+        });
+        if (canHover) {
+          li.addEventListener('mouseenter', function () {
+            window.clearTimeout(timer);
+            if (!li.classList.contains('is-open')) timer = window.setTimeout(function () { setOpen(li, true, 'hover'); }, 650);
+          });
+          li.addEventListener('mouseleave', function () {
+            window.clearTimeout(timer);
+            if (li.getAttribute('data-how') === 'hover') setOpen(li, false);
+          });
+        }
+      });
+      block.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var open = $('.leader.is-open', list);
+        if (open) { setOpen(open, false); $('.leader-face', open).focus(); }
+      });
+
+      function update() {
+        if (!foot) return;
+        var max = list.scrollWidth - list.clientWidth;
+        foot.hidden = max < 4;
+        if (max < 4) return;
+        bar.style.width = (list.clientWidth / list.scrollWidth * 100) + '%';
+        bar.style.left = (list.scrollLeft / list.scrollWidth * 100) + '%';
+        arrows[0].disabled = list.scrollLeft < 4;
+        arrows[1].disabled = list.scrollLeft > max - 4;
+      }
+      if (foot) {
+        arrows.forEach(function (b) {
+          b.addEventListener('click', function () {
+            list.scrollBy({ left: Number(b.getAttribute('data-people')) * Math.max(240, list.clientWidth * .8), behavior: reduceMotion ? 'auto' : 'smooth' });
+          });
+        });
+        list.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
+    });
+  }
+
   /* ---------- Back to the top: shows after scrolling, stays above the bar with the chosen seats ---------- */
   function initToTop() {
     var btn = $('[data-to-top]');
@@ -536,6 +611,7 @@
     initNav();
     initTheme();
     initToTop();
+    initPeople();
     initHero();
     initRails();
     initMarquee();
