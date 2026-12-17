@@ -53,6 +53,22 @@
     window.matchMedia('(min-width: 1080px)').addEventListener('change', function () { setOpen(false); });
   }
 
+  /* ---------- Links to a part of a page written with diacritics or capitals (#Zložky) find the part (#zlozky) ---------- */
+  function initHashFallback() {
+    function go() {
+      var raw = window.location.hash.slice(1);
+      if (!raw) return;
+      var h = raw;
+      try { h = decodeURIComponent(raw); } catch (e) { /* keep as it is */ }
+      if (document.getElementById(h)) return;
+      var norm = h.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-');
+      var el = document.getElementById(norm);
+      if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    window.addEventListener('hashchange', go);
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
+
   /* ---------- People cards: open on click, or after holding the pointer on a card; the row scrolls sideways ---------- */
   function initPeople() {
     $all('.people-block').forEach(function (block) {
@@ -612,6 +628,7 @@
     initTheme();
     initToTop();
     initPeople();
+    initHashFallback();
     initHero();
     initRails();
     initMarquee();
