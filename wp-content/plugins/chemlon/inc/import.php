@@ -592,11 +592,9 @@ class Chemlon_Import
     {
         $theme = get_stylesheet();
         $defs = [
-            // The footer shows Kontakt and Pre organizátorov under the phone number (17 Dec 2026),
-            // the side panel of pages links to the main pages.
+            // The footer shows Kontakt and Pre organizátorov in the Kontakt column (17 Dec 2026).
             'primary' => ['Hlavné menu', 'Main menu', ['program', 'o-subore', '#zlozky', 'galeria', 'kontakt']],
             'footer' => ['Pätička – web', 'Footer – website', ['kontakt', 'pre-organizatorov']],
-            'related' => ['Ďalej na webe', 'More on the website', ['o-subore', 'historia', 'program', 'galeria', 'pre-organizatorov', 'kontakt']],
             'legal' => ['Pätička – vstupenky a dokumenty', 'Footer – tickets and documents', ['ucet', 'reklamacia', 'obchodne-podmienky', 'ochrana-osobnych-udajov', 'cookies', 'reklamacny-poriadok']],
         ];
         $locations = get_theme_mod('nav_menu_locations', []);

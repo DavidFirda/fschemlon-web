@@ -158,9 +158,6 @@ msgstr "Venue"
 msgid "Moje objednávky"
 msgstr "My orders"
 
-msgid "Máte otázku?"
-msgstr "Any questions?"
-
 msgid "Máte rozpracovanú objednávku."
 msgstr "You have an unfinished order."
 
@@ -175,9 +172,6 @@ msgstr "To complete the purchase we need your agreement to the terms and conditi
 
 msgid "Na nákup sa, prosím, prihláste alebo zaregistrujte."
 msgstr "Please sign in or register to buy tickets."
-
-msgid "Na tejto stránke"
-msgstr "On this page"
 
 msgid "Na toto podujatie sa vstupenky cez náš web nepredávajú."
 msgstr "Tickets for this event are not sold on our website."
@@ -482,6 +476,9 @@ msgstr "Festivals we co-organise"
 msgid "Spolupracujeme"
 msgstr "Our partners"
 
+msgid "Spoznajte tiež"
+msgstr "Discover more"
+
 msgid "Späť do objednávky"
 msgstr "Back to the order"
 
@@ -652,9 +649,6 @@ msgstr "Tickets"
 
 msgid "Vstupenky (QR kódy) nájdete tu:"
 msgstr "Your tickets (QR codes) are here:"
-
-msgid "Vstupenky a dokumenty"
-msgstr "Tickets and documents"
 
 msgid "Vstupenky sú dostupné len pri zaplatenej objednávke."
 msgstr "Tickets are available only for a paid order."
@@ -896,17 +890,11 @@ msgstr "Thank you! Your payment went through and we have sent the tickets to %s.
 msgid "Ďakujeme. Reklamáciu sme prijali a potvrdenie sme poslali na %s."
 msgstr "Thank you. We have received your complaint and sent a confirmation to %s."
 
-msgid "Ďalej na webe"
-msgstr "More on the website"
-
 msgid "Ďalšie albumy"
 msgstr "More albums"
 
 msgid "Ďalšie osoby"
 msgstr "Next people"
-
-msgid "Ďalšie zložky"
-msgstr "Other groups"
 
 msgid "ďakujeme za nákup. Platba prebehla a objednávka %s je potvrdená."
 msgstr "thank you for your purchase. Your payment went through and order %s is confirmed."

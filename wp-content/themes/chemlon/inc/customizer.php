@@ -23,7 +23,10 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
         'description' => 'Platí pre celý web: pás nad pätičkou, pod nadpismi stránok, oddeľovač v texte, kartičky ľudí bez fotky a ozdoba v časti Podpora (ruža alebo srdce).']);
     $wp->add_setting('chemlon_footer_groups', ['default' => false, 'sanitize_callback' => fn($v) => (bool)$v]);
     $wp->add_control('chemlon_footer_groups', ['section' => 'chemlon', 'type' => 'checkbox', 'label' => 'Stĺpec „Zložky“ v pätičke',
-        'description' => 'Zoznam stránok zložiek. Odkazy pod telefónom v pätičke (Kontakt, Pre organizátorov) upravíte v Menu → „Pätička – odkazy pod kontaktom“.']);
+        'description' => 'Zoznam stránok zložiek. Odkazy v stĺpci Kontakt (Kontakt, Pre organizátorov) upravíte v Menu → „Pätička – odkazy pod kontaktom“. Názov združenia, e-mail a číslo účtu sú v Chemlon → Nastavenia.']);
+    $wp->add_setting('chemlon_group_more', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_control('chemlon_group_more', ['section' => 'chemlon', 'type' => 'checkbox', 'label' => '„Spoznajte tiež“ na stránkach zložiek',
+        'description' => 'Pod textom každej zložky kartičky s fotkou ostatných zložiek.']);
     $wp->add_setting('chemlon_footer_edge', ['default' => 'vlna', 'sanitize_callback' => fn($v) => in_array($v, ['vlna', 'obluk', 'sikmo', 'cipka', 'rovno'], true) ? $v : 'vlna']);
     $wp->add_control('chemlon_footer_edge', ['section' => 'chemlon', 'label' => 'Prechod nad pätičkou', 'type' => 'select', 'choices' => ['vlna' => 'Vlna', 'obluk' => 'Oblúk', 'sikmo' => 'Šikmo', 'cipka' => 'Čipka', 'rovno' => 'Rovno']]);
 

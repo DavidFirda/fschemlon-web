@@ -103,32 +103,70 @@
         if (left < list.scrollLeft) to = left - 8;
         if (to !== null) list.scrollTo({ left: Math.max(0, to), behavior: reduceMotion ? 'auto' : 'smooth' });
       }
-      function setOpen(li, open, how) {
-        if (open) cards.forEach(function (o) { if (o !== li && o.classList.contains('is-open')) setOpen(o, false); });
+      // The open card takes its new size at once; the cards around it glide to their new places
+      // (no animated width, so nothing jumps half way and the text keeps its size).
+      var settledUntil = 0;
+      function glide(change) {
+        var items = $all('.leader', list);
+        var photos = items.map(function (el) { return $('.leader-photo', el); });
+        var before = items.map(function (el) { return el.getBoundingClientRect(); });
+        var photoBefore = photos.map(function (ph) { return ph ? ph.getBoundingClientRect() : null; });
+        change();
+        settledUntil = Date.now() + 700;
+        if (reduceMotion || !Element.prototype.animate) return;
+        var how = { duration: 420, easing: 'cubic-bezier(.22, .8, .2, 1)' };
+        items.forEach(function (el, i) {
+          var b = el.getBoundingClientRect();
+          var dx = before[i].left - b.left, dy = before[i].top - b.top;
+          if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) el.animate([{ transform: 'translate(' + dx + 'px, ' + dy + 'px)' }, { transform: 'none' }], how);
+          // The photo inside the opened or closed card keeps its place and only slides to the new one.
+          var ph = photos[i];
+          if (!ph || !photoBefore[i]) return;
+          var p = ph.getBoundingClientRect();
+          var px = (photoBefore[i].left - before[i].left) - (p.left - b.left), py = (photoBefore[i].top - before[i].top) - (p.top - b.top);
+          if (Math.abs(px) >= 1 || Math.abs(py) >= 1) ph.animate([{ transform: 'translate(' + px + 'px, ' + py + 'px)' }, { transform: 'none' }], how);
+        });
+      }
+      function mark(li, open, how) {
         li.classList.toggle('is-open', open);
         li.setAttribute('data-how', open ? how : '');
         $('.leader-face', li).setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) window.setTimeout(function () { keepInView(li); update(); }, reduceMotion || !row ? 0 : 520);
-        else window.setTimeout(update, reduceMotion ? 0 : 520);
+      }
+      function setOpen(li, open, how) {
+        glide(function () {
+          if (open) cards.forEach(function (o) { if (o !== li && o.classList.contains('is-open')) mark(o, false); });
+          mark(li, open, how);
+        });
+        if (open && how === 'click') window.requestAnimationFrame(function () { keepInView(li); });
+        update();
+      }
+      var hoverTimer = 0, leaveTimer = 0;
+      function closeHovered() {
+        var o = $('.leader.is-open[data-how="hover"]', list);
+        if (o) setOpen(o, false);
       }
       cards.forEach(function (li) {
-        var face = $('.leader-face', li), timer = 0;
+        var face = $('.leader-face', li);
         face.addEventListener('click', function () {
+          window.clearTimeout(hoverTimer);
           var open = li.classList.contains('is-open');
           if (open && li.getAttribute('data-how') === 'hover') { li.setAttribute('data-how', 'click'); return; }
           setOpen(li, !open, 'click');
         });
         if (canHover) {
-          li.addEventListener('mouseenter', function () {
-            window.clearTimeout(timer);
-            if (!li.classList.contains('is-open')) timer = window.setTimeout(function () { setOpen(li, true, 'hover'); }, 650);
+          // Only a real movement of the mouse over a card opens it (not cards sliding under a resting pointer).
+          li.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse' || li.classList.contains('is-open') || hoverTimer || Date.now() < settledUntil) return;
+            hoverTimer = window.setTimeout(function () { hoverTimer = 0; setOpen(li, true, 'hover'); }, 650);
           });
-          li.addEventListener('mouseleave', function () {
-            window.clearTimeout(timer);
-            if (li.getAttribute('data-how') === 'hover') setOpen(li, false);
-          });
+          li.addEventListener('pointerleave', function () { window.clearTimeout(hoverTimer); hoverTimer = 0; });
         }
       });
+      if (canHover) {
+        // A card opened by the mouse closes when the mouse leaves the whole row, after a short pause.
+        list.addEventListener('pointerleave', function () { leaveTimer = window.setTimeout(closeHovered, 300); });
+        list.addEventListener('pointerenter', function () { window.clearTimeout(leaveTimer); });
+      }
       block.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
         var open = $('.leader.is-open', list);

@@ -26,7 +26,6 @@ add_action('after_setup_theme', function (): void {
         'primary' => 'Hlavné menu',
         'footer' => 'Pätička – odkazy pod kontaktom',
         'legal' => 'Pätička – vstupenky a dokumenty',
-        'related' => 'Bočný panel – ďalšie stránky',
     ]);
     set_post_thumbnail_size(1200, 800, true);
     add_image_size('chemlon-hero', 2000, 1333);

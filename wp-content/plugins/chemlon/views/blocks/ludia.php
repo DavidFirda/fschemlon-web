@@ -12,13 +12,12 @@ if (!$people) {
 $arrange = chemlon_choice($a, $def, 'arrange');
 $shape = chemlon_choice($a, $def, 'shape');
 $size = chemlon_choice($a, $def, 'size');
-$tone = chemlon_choice($a, $def, 'tone');
 $phoneUnder = !empty($a['phone_under']);
 $hid = 'ludia-' . wp_unique_id();
 $imgCtx = chemlon_img_ctx(['place' => 'Fotka osoby (blok Ľudia na tejto stránke)'] + $GLOBALS['chemlon_img_ctx']);
 $photoSizes = ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$size];
 ?>
-<section class="people-block" aria-labelledby="<?php echo esc_attr($hid); ?>" data-arrange="<?php echo esc_attr($arrange); ?>" data-shape="<?php echo esc_attr($shape); ?>" data-size="<?php echo esc_attr($size); ?>" data-tone="<?php echo esc_attr($tone); ?>"<?php echo !empty($a['hover']) ? ' data-hover' : ''; ?>>
+<section class="people-block" aria-labelledby="<?php echo esc_attr($hid); ?>" data-arrange="<?php echo esc_attr($arrange); ?>" data-shape="<?php echo esc_attr($shape); ?>" data-size="<?php echo esc_attr($size); ?>"<?php echo !empty($a['hover']) ? ' data-hover' : ''; ?>>
   <?php if (trim($a['heading']) !== ''): ?><h2 class="people-heading" id="<?php echo esc_attr($hid); ?>"><?php echo chemlon_accent($a['heading']); ?></h2><?php else: ?><h2 class="sr-only" id="<?php echo esc_attr($hid); ?>"><?php esc_html_e('Ľudia', 'chemlon'); ?></h2><?php endif; ?>
   <ul class="leaders" role="list">
     <?php foreach ($people as $i => $x):
