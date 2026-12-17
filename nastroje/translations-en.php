@@ -112,8 +112,6 @@ return [
     'Nahradené novým výberom miest' => 'Replaced by a new choice of seats',
     'Predaj ukončený' => 'Sales closed',
     'Späť hore' => 'Back to top',
-    'Predchádzajúce osoby' => 'Previous people',
-    'Ďalšie osoby' => 'Next people',
     'Podporte nás' => 'Support us',
     'Naskenujte v aplikácii svojej banky' => 'Scan it in your banking app',
     'QR kód na platbu PAY by square' => 'PAY by square payment QR code',

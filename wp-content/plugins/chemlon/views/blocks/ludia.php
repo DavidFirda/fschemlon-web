@@ -1,7 +1,8 @@
 <?php
 /**
  * People cards: photo, name and role. A card with more to say (biography, since when, points, phone)
- * opens on click – or after holding the pointer on it – and shows it next to the photo.
+ * opens on a tap – or after holding the pointer on it – and shows it next to the photo. In a row there are
+ * at most six people side by side; the rest come by dragging the row (mouse) or swiping it (finger).
  * @var array $a @var array $def
  */
 defined('ABSPATH') || exit;
@@ -15,7 +16,7 @@ $size = chemlon_choice($a, $def, 'size');
 $phoneUnder = !empty($a['phone_under']);
 $hid = 'ludia-' . wp_unique_id();
 $imgCtx = chemlon_img_ctx(['place' => 'Fotka osoby (blok Ľudia na tejto stránke)'] + $GLOBALS['chemlon_img_ctx']);
-$photoSizes = ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$size];
+$photoSizes = $arrange === 'rad' ? '17vw' : ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$size];
 ?>
 <section class="people-block" aria-labelledby="<?php echo esc_attr($hid); ?>" data-arrange="<?php echo esc_attr($arrange); ?>" data-shape="<?php echo esc_attr($shape); ?>" data-size="<?php echo esc_attr($size); ?>"<?php echo !empty($a['hover']) ? ' data-hover' : ''; ?>>
   <?php if (trim($a['heading']) !== ''): ?><h2 class="people-heading" id="<?php echo esc_attr($hid); ?>"><?php echo chemlon_accent($a['heading']); ?></h2><?php else: ?><h2 class="sr-only" id="<?php echo esc_attr($hid); ?>"><?php esc_html_e('Ľudia', 'chemlon'); ?></h2><?php endif; ?>
@@ -58,12 +59,5 @@ $photoSizes = ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$siz
       </li>
     <?php endforeach; ?>
   </ul>
-  <?php if ($arrange === 'rad' && count($people) > 1): ?>
-    <div class="people-foot" hidden>
-      <span class="people-progress" aria-hidden="true"><span></span></span>
-      <button type="button" class="people-arrow" data-people="-1" aria-label="<?php esc_attr_e('Predchádzajúce osoby', 'chemlon'); ?>"><?php echo chemlon_icon('sipka'); ?></button>
-      <button type="button" class="people-arrow" data-people="1" aria-label="<?php esc_attr_e('Ďalšie osoby', 'chemlon'); ?>"><?php echo chemlon_icon('sipka'); ?></button>
-    </div>
-  <?php endif; ?>
 </section>
 <?php chemlon_img_ctx($imgCtx);

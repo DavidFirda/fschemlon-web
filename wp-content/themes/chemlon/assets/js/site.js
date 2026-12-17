@@ -91,9 +91,7 @@
       var row = block.getAttribute('data-arrange') === 'rad';
       var canHover = block.hasAttribute('data-hover') && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       var cards = $all('.leader.has-more', list);
-      var foot = $('.people-foot', block);
-      var bar = foot ? $('.people-progress > span', foot) : null;
-      var arrows = foot ? $all('.people-arrow', foot) : [];
+      var dragging = false;
 
       function keepInView(li) {
         if (!row) return;
@@ -156,7 +154,7 @@
         if (canHover) {
           // Only a real movement of the mouse over a card opens it (not cards sliding under a resting pointer).
           li.addEventListener('pointermove', function (e) {
-            if (e.pointerType !== 'mouse' || li.classList.contains('is-open') || hoverTimer || Date.now() < settledUntil) return;
+            if (e.pointerType !== 'mouse' || e.buttons || dragging || li.classList.contains('is-open') || hoverTimer || Date.now() < settledUntil) return;
             hoverTimer = window.setTimeout(function () { hoverTimer = 0; setOpen(li, true, 'hover'); }, 650);
           });
           li.addEventListener('pointerleave', function () { window.clearTimeout(hoverTimer); hoverTimer = 0; });
@@ -173,24 +171,67 @@
         if (open) { setOpen(open, false); $('.leader-face', open).focus(); }
       });
 
+      // The row: edges fade where more people wait, and the mouse can drag it sideways
+      // (hold the button and move); a finger swipes it as any scrolling list.
       function update() {
-        if (!foot) return;
+        if (!row) return;
         var max = list.scrollWidth - list.clientWidth;
-        foot.hidden = max < 4;
-        if (max < 4) return;
-        bar.style.width = (list.clientWidth / list.scrollWidth * 100) + '%';
-        bar.style.left = (list.scrollLeft / list.scrollWidth * 100) + '%';
-        arrows[0].disabled = list.scrollLeft < 4;
-        arrows[1].disabled = list.scrollLeft > max - 4;
+        var scrolls = max > 4;
+        list.classList.toggle('can-drag', scrolls);
+        list.classList.toggle('more-left', scrolls && list.scrollLeft > 4);
+        list.classList.toggle('more-right', scrolls && list.scrollLeft < max - 4);
+        if (scrolls) list.setAttribute('tabindex', '0'); else list.removeAttribute('tabindex');
       }
-      if (foot) {
-        arrows.forEach(function (b) {
-          b.addEventListener('click', function () {
-            list.scrollBy({ left: Number(b.getAttribute('data-people')) * Math.max(240, list.clientWidth * .8), behavior: reduceMotion ? 'auto' : 'smooth' });
-          });
+      if (row) {
+        var drag = null, swallowClick = false;
+        function cardStarts() {
+          var pad = parseFloat(window.getComputedStyle(list).paddingLeft) || 0;
+          return $all('.leader', list).map(function (li) { return li.offsetLeft - pad; });
+        }
+        list.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || !list.classList.contains('can-drag')) return;
+          if (e.target.closest && e.target.closest('.leader-more, a')) return; // text and links in an open card stay usable
+          drag = { id: e.pointerId, x: e.clientX, left: list.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+          window.clearTimeout(hoverTimer); hoverTimer = 0;
         });
+        window.addEventListener('pointermove', function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.x;
+          if (!dragging) {
+            if (Math.abs(dx) < 6) return;
+            dragging = true;
+            list.classList.add('is-dragging');
+          }
+          e.preventDefault();
+          list.scrollLeft = drag.left - dx;
+          var dt = e.timeStamp - drag.lastT;
+          if (dt > 0) drag.v = .8 * ((e.clientX - drag.lastX) / dt) + .2 * drag.v;
+          drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+        });
+        function endDrag() {
+          if (!drag) return;
+          var was = dragging, v = drag.v;
+          drag = null;
+          if (!was) return;
+          dragging = false;
+          swallowClick = true;
+          window.setTimeout(function () { swallowClick = false; }, 60);
+          // A little glide in the direction of the throw, then the nearest card's edge.
+          var max = list.scrollWidth - list.clientWidth;
+          var aim = Math.max(0, Math.min(max, list.scrollLeft - (reduceMotion ? 0 : v * 220)));
+          var best = max;
+          cardStarts().concat([max]).forEach(function (x) { if (x >= 0 && x <= max && Math.abs(x - aim) < Math.abs(best - aim)) best = x; });
+          list.scrollTo({ left: best, behavior: reduceMotion ? 'auto' : 'smooth' });
+          window.setTimeout(function () { list.classList.remove('is-dragging'); }, reduceMotion ? 0 : 450);
+        }
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        // After a drag the released button must not open the card under it.
+        list.addEventListener('click', function (e) { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
+        list.addEventListener('dragstart', function (e) { e.preventDefault(); });
         list.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
+        if ('ResizeObserver' in window) new ResizeObserver(update).observe(list);
         update();
       }
     });

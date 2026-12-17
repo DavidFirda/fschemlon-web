@@ -1,8 +1,9 @@
 <?php
-/** Site header: logo, main menu, account, tickets, language switch, dark mode, mobile menu. */
+/** Site header: logo, social icons (by the logo or on the right; in the menu on phones), main menu, account, tickets, language switch, dark mode, mobile menu. */
 defined('ABSPATH') || exit;
 $ready = chemlon_theme_ready();
 $other = chemlon_theme_other_language();
+$socialsAt = $ready && chemlon_theme_socials() ? (string)get_theme_mod('chemlon_header_socials', 'logo') : 'menu';
 ?><!doctype html>
 <html <?php language_attributes(); ?> class="no-js" data-themeable>
 <head>
@@ -17,10 +18,11 @@ $other = chemlon_theme_other_language();
 <div class="demo-bar" role="note"><?php esc_html_e('Testovací režim – platby nie sú skutočné', 'chemlon'); ?></div>
 <?php endif; ?>
 <header class="site-header<?php echo chemlon_theme_hero_header() ? ' is-over-hero' : ''; ?>" id="site-header">
-  <div class="wrap header-inner">
+  <div class="wrap header-inner socials-<?php echo esc_attr($socialsAt); ?>">
     <a class="brand" href="<?php echo esc_url(chemlon_theme_home()); ?>" aria-label="<?php echo esc_attr(sprintf(__('%s, úvodná stránka', 'chemlon'), get_bloginfo('name'))); ?>">
       <span class="brand-mark" aria-hidden="true"></span>
     </a>
+    <?php if ($socialsAt === 'logo') { chemlon_theme_header_socials('logo'); } ?>
     <nav class="main-nav" id="hlavne-menu" aria-label="<?php esc_attr_e('Hlavné menu', 'chemlon'); ?>">
       <ul>
         <?php
@@ -41,6 +43,7 @@ $other = chemlon_theme_other_language();
       </div>
       <?php endif; ?>
     </nav>
+    <?php if ($socialsAt === 'vpravo') { chemlon_theme_header_socials('vpravo'); } ?>
     <?php if ($other): ?>
     <a class="lang-switch" href="<?php echo esc_url($other['url']); ?>" hreflang="<?php echo esc_attr($other['slug']); ?>" lang="<?php echo esc_attr($other['slug']); ?>"><span aria-hidden="true"><?php echo esc_html(strtoupper($other['slug'])); ?></span><span class="sr-only"><?php echo esc_html($other['name']); ?></span></a>
     <?php endif; ?>

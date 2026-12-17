@@ -293,6 +293,24 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .nav-account a:not(.btn) { color: var(--muted); }
 .nav-cta .btn { min-height: 46px; padding: .7rem 1.4rem; }
 .nav-foot { display: none; }
+/* Facebook and Instagram in the header: icons by the logo (or on the right), only where the menu is in the bar */
+.header-socials { display: none; }
+@media (min-width: 1080px) {
+  .header-socials { display: flex; align-items: center; gap: .1rem; flex: none; list-style: none; margin: 0; padding: 0; }
+  .header-inner.socials-logo .brand { margin-right: 0; }
+  .header-socials--logo { margin-right: auto; padding-left: .85rem; border-left: 1px solid var(--line); }
+  .header-socials a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); transition: background-color .18s var(--ease-out), color .18s var(--ease-out); }
+  .header-socials a:hover { background: var(--tint); color: var(--link); }
+  .header-socials .ikona { width: 1.15rem; height: 1.15rem; }
+}
+/* Narrow computers: the bar stays on one line (no menu item breaks in two) */
+@media (min-width: 1080px) { .main-nav a { white-space: nowrap; } }
+@media (min-width: 1080px) and (max-width: 1259px) {
+  .header-inner { gap: .9rem; }
+  .main-nav ul { gap: 1rem; }
+  .header-socials--logo { padding-left: .5rem; }
+  .header-socials a { width: 36px; }
+}
 .lang-switch { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 .6rem; flex: none; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out); }
 .lang-switch:hover { background: var(--tint); border-color: var(--muted); color: var(--ink); text-decoration: none; }
 .theme-toggle { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 1.25rem; transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out); }
@@ -354,6 +372,9 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .has-hero-header:not(.menu-open) .site-header.is-over-hero { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; box-shadow: none; }
 .has-hero-header:not(.menu-open) .site-header.is-over-hero.is-scrolled { background: rgba(0, 24, 58, .5); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
 .has-hero-header:not(.menu-open) .is-over-hero :is(.brand, .brand:hover, .lang-switch, .theme-toggle, .nav-toggle) { color: #FFFFFF; }
+.has-hero-header:not(.menu-open) .is-over-hero .header-socials a { color: #FFFFFF; }
+.has-hero-header:not(.menu-open) .is-over-hero .header-socials a:hover { background: rgba(255, 255, 255, .16); }
+.has-hero-header:not(.menu-open) .is-over-hero .header-socials--logo { border-color: rgba(255, 255, 255, .4); }
 .has-hero-header:not(.menu-open) .is-over-hero :is(.lang-switch, .theme-toggle) { border-color: rgba(255, 255, 255, .5); }
 .has-hero-header:not(.menu-open) .is-over-hero :is(.lang-switch, .theme-toggle, .nav-toggle):hover { background: rgba(255, 255, 255, .16); border-color: #FFFFFF; }
 @media (min-width: 1080px) {
@@ -699,7 +720,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .site-footer a:hover { color: #FFFFFF; text-decoration: underline; }
 .footer-grid { display: grid; gap: 2.5rem 2rem; padding-bottom: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); font-size: var(--t-small); }
 @media (min-width: 1100px) { .footer-grid { grid-auto-flow: column; grid-template-columns: 1.5fr; grid-auto-columns: 1fr; } }
-.footer-org { margin: 0 0 .5rem; color: var(--on-night); line-height: 1.5; max-width: 22rem; }
+.footer-small.footer-org { margin: 0 0 .6rem; line-height: 1.5; max-width: 22rem; }
 .footer-mail { margin: 0 0 .35rem; }
 .footer-contact .footer-links { margin-top: .25rem; }
 .footer-logo { display: block; width: min(14rem, 80%); aspect-ratio: var(--logo-ratio, 1908 / 468); background: #E8EEF9; -webkit-mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; }
@@ -964,10 +985,10 @@ details.panel[open] summary { margin-bottom: 1rem; }
 @media (forced-colors: active) { .edge { display: none; } }
 
 /* ---------- People cards (leaders, group leaders, contacts, band) ---------- */
-.people-block { --photo-w: 14rem; --card-w: 14rem; --ratio: 4 / 5; --shape: 1.6rem; --open-w: min(46rem, 88vw);
-  margin-block: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); }
-.people-block[data-size="mala"] { --photo-w: 11rem; --card-w: 11rem; }
-.people-block[data-size="velka"] { --photo-w: 18rem; --card-w: 18rem; }
+.people-block { --photo-w: 14rem; --card-w: 14rem; --card-min: 9.5rem; --ratio: 4 / 5; --shape: 1.6rem; --open-w: min(46rem, 88vw);
+  --people-gap: clamp(1rem, .6rem + 1.4vw, 1.75rem); container-type: inline-size; margin-block: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); }
+.people-block[data-size="mala"] { --photo-w: 11rem; --card-w: 11rem; --card-min: 8rem; }
+.people-block[data-size="velka"] { --photo-w: 18rem; --card-w: 18rem; --card-min: 10.5rem; }
 .people-block[data-shape="stvorec"] { --ratio: 1; --shape: .5rem; }
 .people-block[data-shape="obluk"] { --shape: 999px 999px 1.25rem 1.25rem; }
 .people-block[data-shape="kruh"] { --ratio: 1; --shape: 50%; --photo-w: 8.5rem; --card-w: 12rem; --open-w: min(40rem, 88vw); }
@@ -975,13 +996,28 @@ details.panel[open] summary { margin-bottom: 1rem; }
 .people-block[data-shape="kruh"][data-size="velka"] { --photo-w: 11rem; --card-w: 14rem; }
 .people-heading { margin: 0 0 clamp(1.25rem, 1rem + 1vw, 2rem); }
 
-/* The row moves sideways (arrows and a bar under it), the grid shows everyone at once. */
+/* The row: at most six people side by side, the rest come by dragging it with the mouse or swiping it.
+   No scrollbar, no arrows; when more people wait at a side, that edge fades out. The grid shows everyone at once. */
+@property --row-card { syntax: "<length>"; inherits: true; initial-value: 176px; }
 .leaders { list-style: none; margin: 0; padding: 0; }
-.people-block[data-arrange="rad"] .leaders { position: relative; display: flex; align-items: flex-start; gap: clamp(1rem, .6rem + 1.4vw, 1.75rem);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: .35rem .35rem 1rem; margin: -.35rem -.35rem 0; }
+.people-block[data-arrange="rad"] .leaders { --row-card: max(var(--card-min), (100cqw - 5 * var(--people-gap)) / 6);
+  position: relative; display: flex; align-items: flex-start; gap: var(--people-gap);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: .35rem; scrollbar-width: none; padding: .35rem .35rem 1rem; margin: -.35rem -.35rem 0;
+  --fade-l: 0rem; --fade-r: 0rem; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); }
 .people-block[data-arrange="rad"] .leaders::-webkit-scrollbar { display: none; }
-.people-block[data-arrange="rad"] .leader { flex: none; width: var(--card-w); scroll-snap-align: start; }
-.people-block[data-arrange="rad"] .leader.is-open { width: var(--open-w); }
+.people-block[data-arrange="rad"] .leaders.more-left { --fade-l: 2.5rem; }
+.people-block[data-arrange="rad"] .leaders.more-right { --fade-r: 2.5rem; }
+.people-block[data-arrange="rad"] .leaders.can-drag { cursor: grab; -webkit-user-select: none; user-select: none; }
+.people-block[data-arrange="rad"] .leaders.can-drag .leader-more { -webkit-user-select: text; user-select: text; cursor: auto; }
+.people-block[data-arrange="rad"] .leaders.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.people-block[data-arrange="rad"] .leaders.is-dragging * { cursor: grabbing !important; }
+.people-block[data-arrange="rad"] .leaders img { -webkit-user-drag: none; }
+.people-block[data-arrange="rad"] .leader { flex: none; width: var(--row-card); scroll-snap-align: start; }
+.people-block[data-arrange="rad"] .leader.is-open { width: max(var(--open-w), var(--row-card)); }
+/* In the row the photo fills the card and keeps that size when the card opens */
+.people-block[data-arrange="rad"] .leader-photo { width: min(100%, var(--row-card)); }
+.people-block[data-arrange="rad"][data-shape="kruh"] .leader-photo { width: min(100%, var(--row-card) * .76); }
 .people-block[data-arrange="mriezka"] .leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-w)), var(--card-w)));
   grid-auto-flow: dense; gap: clamp(1.25rem, .8rem + 1.5vw, 2rem); container-type: inline-size; }
 @container (min-width: 32rem) { .people-block[data-arrange="mriezka"] .leader.is-open { grid-column: span 2; } }
@@ -1049,6 +1085,8 @@ button.leader-face:hover .leader-plus { background: var(--modra); color: #FFFFFF
 .leader.is-open .leader-more .leader-phone { margin-top: .6rem; }
 @container (min-width: 28rem) {
   .leader.is-open .leader-card { display: grid; grid-template-columns: minmax(0, var(--photo-w)) minmax(0, 1fr); align-items: start; gap: 0 1.5rem; padding: 1.1rem; }
+  .people-block[data-arrange="rad"] .leader.is-open .leader-card { grid-template-columns: var(--row-card) minmax(0, 1fr); }
+  .people-block[data-arrange="rad"][data-shape="kruh"] .leader.is-open .leader-card { grid-template-columns: calc(var(--row-card) * .76) minmax(0, 1fr); }
   .leader.is-open .leader-face { padding: 0; }
   .leader.is-open .leader-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .leader.is-open .leader-more { grid-column: 2; grid-row: 1 / span 2; padding: .4rem .3rem .3rem 0; }
@@ -1062,18 +1100,7 @@ button.leader-face:hover .leader-plus { background: var(--modra); color: #FFFFFF
 }
 @keyframes leader-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Under the row: how far it is scrolled, and arrows */
-.people-foot { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; }
-.people-foot[hidden] { display: none; }
-.people-progress { position: relative; flex: 1; height: 3px; margin-right: 1rem; border-radius: 3px; background: var(--line); overflow: hidden; }
-.people-progress > span { position: absolute; left: 0; top: 0; bottom: 0; width: 30%; border-radius: 3px; background: var(--modra-svit); transition: left .25s var(--ease-out), width .25s var(--ease-out); }
-.people-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
-  color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out); }
-.people-arrow:hover:not(:disabled) { background: var(--modra); border-color: var(--modra); color: #FFFFFF; }
-.people-arrow:disabled { opacity: .4; cursor: default; }
-.people-arrow[data-people="-1"] .ikona { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .leader-photo img, .leader-plus { transition: none; } .leader.is-open .leader-more { animation: none; } }
-@media print { .leader-more { display: block !important; } .people-foot, .leader-plus { display: none !important; } }
+@media print { .leader-more { display: block !important; } .leader-plus { display: none !important; } .people-block[data-arrange="rad"] .leaders { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
 .prose + .people-block { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
 
 /* ---------- The ensemble's programmes ---------- */

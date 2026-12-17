@@ -37,6 +37,10 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_setting('chemlon_nav_tickets', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_nav_tickets', ['section' => 'chemlon', 'label' => 'Červené tlačidlo „Vstupenky“ v hlavičke', 'type' => 'checkbox']);
     $wp->add_control('chemlon_theme_toggle', ['section' => 'chemlon', 'label' => 'Tlačidlo tmavého režimu v hlavičke', 'type' => 'checkbox']);
+    $wp->add_setting('chemlon_header_socials', ['default' => 'logo', 'sanitize_callback' => fn($v) => in_array($v, ['logo', 'vpravo', 'menu'], true) ? $v : 'logo']);
+    $wp->add_control('chemlon_header_socials', ['section' => 'chemlon', 'type' => 'select', 'label' => 'Ikonky sietí (Facebook, Instagram) v hlavičke',
+        'choices' => ['logo' => 'Hneď pri logu', 'vpravo' => 'Vpravo, pred prepínačom jazyka', 'menu' => 'Len v menu na mobile a tablete'],
+        'description' => 'Na mobile a tablete sú ikonky vždy v menu (pod odkazmi). Adresy sietí sú v Chemlon → Nastavenia.']);
 
     $wp->add_setting('chemlon_lang_switch', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_lang_switch', ['section' => 'chemlon', 'label' => 'Prepínač SK / EN v hlavičke (keď je zapnutý Polylang)', 'type' => 'checkbox']);

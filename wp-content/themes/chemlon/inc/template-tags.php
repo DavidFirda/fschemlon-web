@@ -197,6 +197,20 @@ function chemlon_theme_socials(): array
     ], fn($s) => $s[0] !== '');
 }
 
+/** Facebook and Instagram as icons in the header on a computer (on phones and tablets they are in the menu). */
+function chemlon_theme_header_socials(string $where): void
+{
+    $socials = chemlon_theme_socials();
+    if (!$socials) {
+        return;
+    }
+    echo '<ul class="header-socials header-socials--' . esc_attr($where) . '" role="list">';
+    foreach ($socials as $ic => [$href, $label]) {
+        echo '<li><a href="' . esc_url($href) . '" rel="noopener" target="_blank" title="' . esc_attr($label) . '">' . chemlon_icon($ic) . '<span class="sr-only">' . esc_html($label) . '</span></a></li>';
+    }
+    echo '</ul>';
+}
+
 /** Description and sharing picture when no SEO plugin takes care of it. */
 function chemlon_theme_meta(): void
 {

@@ -23,7 +23,7 @@ $socials = chemlon_theme_socials();
     <?php if ($ready): ?>
     <div class="footer-contact">
       <h2 class="footer-title"><?php esc_html_e('Kontakt', 'chemlon'); ?></h2>
-      <p class="footer-org"><?php echo esc_html(chemlon_option('org_name')); ?><?php if (chemlon_option('org_address')): ?><br><?php echo esc_html(chemlon_option('org_address')); ?><?php endif; ?><?php if (chemlon_option('org_ico')): ?><br><?php esc_html_e('IČO', 'chemlon'); ?> <?php echo esc_html(chemlon_option('org_ico')); ?><?php endif; ?></p>
+      <p class="footer-small footer-org"><?php echo esc_html(chemlon_option('org_name')); ?><?php if (chemlon_option('org_address')): ?><br><?php echo esc_html(chemlon_option('org_address')); ?><?php endif; ?><?php if (chemlon_option('org_ico')): ?><br><?php esc_html_e('IČO', 'chemlon'); ?> <?php echo esc_html(chemlon_option('org_ico')); ?><?php endif; ?></p>
       <?php if ($mail = (string)chemlon_option('contact_email')): ?><p class="footer-mail"><a href="mailto:<?php echo esc_attr($mail); ?>"><?php echo esc_html($mail); ?></a></p><?php endif; ?>
       <?php wp_nav_menu(['theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-links', 'depth' => 1, 'fallback_cb' => false]); ?>
       <?php if ($yt = (string)chemlon_option('youtube_url')): ?><ul class="footer-links"><li><a href="<?php echo esc_url($yt); ?>" rel="noopener" target="_blank">YouTube</a></li></ul><?php endif; ?>

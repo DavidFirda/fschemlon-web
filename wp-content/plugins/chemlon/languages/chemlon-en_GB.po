@@ -392,9 +392,6 @@ msgstr "Sales start on %s."
 msgid "Predaj ukončený"
 msgstr "Sales closed"
 
-msgid "Predchádzajúce osoby"
-msgstr "Previous people"
-
 msgid "Predávajúci a usporiadateľ"
 msgstr "Seller and organiser"
 
@@ -892,9 +889,6 @@ msgstr "Thank you. We have received your complaint and sent a confirmation to %s
 
 msgid "Ďalšie albumy"
 msgstr "More albums"
-
-msgid "Ďalšie osoby"
-msgstr "Next people"
 
 msgid "ďakujeme za nákup. Platba prebehla a objednávka %s je potvrdená."
 msgstr "thank you for your purchase. Your payment went through and order %s is confirmed."

@@ -203,10 +203,10 @@ function chemlon_block_defs(): array
             'people' => true,
             'fields' => [
                 ['heading', 'text', 'Nadpis nad kartičkami', ''],
-                ['arrange', 'select', 'Usporiadanie', 'rad', 'Rad sa dá posúvať do strany šípkami, mriežka ukáže všetkých naraz.', ['rad' => 'V rade s posúvaním', 'mriezka' => 'Mriežka']],
+                ['arrange', 'select', 'Usporiadanie', 'rad', 'V rade je na širokej obrazovke najviac šesť osôb, ďalšie sa ukážu potiahnutím radu myšou (na mobile prstom). Mriežka ukáže všetkých naraz.', ['rad' => 'V rade s posúvaním', 'mriezka' => 'Mriežka']],
                 ['shape', 'select', 'Tvar fotky', 'zaobleny', '', ['zaobleny' => 'Zaoblený obdĺžnik', 'obluk' => 'Oblúk', 'stvorec' => 'Štvorec', 'kruh' => 'Malý krúžok']],
-                ['size', 'select', 'Veľkosť fotky', 'stredna', '', ['mala' => 'Malá', 'stredna' => 'Stredná', 'velka' => 'Veľká']],
-                ['hover', 'toggle', 'Rozbaliť aj podržaním kurzora', true, 'Kartička sa rozbalí kliknutím; s touto voľbou aj vtedy, keď na nej chvíľu podržíte kurzor.'],
+                ['size', 'select', 'Veľkosť fotky', 'stredna', 'V rade určuje, koľko osôb sa zmestí na tablete a mobile (na počítači je ich v rade vždy šesť).', ['mala' => 'Malá', 'stredna' => 'Stredná', 'velka' => 'Veľká']],
+                ['hover', 'toggle', 'Rozbaliť aj podržaním kurzora', false, 'Kartička sa rozbalí ťuknutím alebo kliknutím; s touto voľbou aj vtedy, keď na nej chvíľu podržíte kurzor.'],
                 ['phone_under', 'toggle', 'Telefón hneď pod pozíciou', false, 'Inak je telefón až v rozbalenej kartičke.'],
             ],
         ],
