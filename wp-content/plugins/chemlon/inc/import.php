@@ -17,6 +17,7 @@ class Chemlon_Import
     private $log;
     private array $data = [];
     private array $media = [];       // old media id => attachment id
+    private array $downloads = [];   // old address (/znacka/…zip) => file in the Media library
     private array $pages = [];       // old slug => ['sk' => post id, 'en' => post id]
     private array $albums = [];      // old slug => ['sk' => id, 'en' => id]
     private bool $pll = false;
@@ -51,6 +52,7 @@ class Chemlon_Import
         $this->setup_languages();
         $this->import_settings();
         $this->import_media($dir . '/media');
+        $this->import_downloads($dir . '/na-stiahnutie');
         $this->import_pages();
         $this->import_programmes();
         $this->import_albums();
@@ -198,6 +200,29 @@ class Chemlon_Import
             $done++;
         }
         $this->log('Fotky: ' . $done . ' nových, spolu ' . count($this->media) . '.');
+    }
+
+    /** Packs for organisers and the press (logos, photos) → Media library, so the links on the pages work. */
+    private function import_downloads(string $dir): void
+    {
+        foreach (glob($dir . '/*.zip') ?: [] as $src) {
+            $name = basename($src);
+            $existing = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_chemlon_import', 'meta_value' => 'file:' . $name, 'lang' => '']);
+            $id = $existing ? (int)$existing[0] : 0;
+            if (!$id) {
+                $upload = wp_upload_bits($name, null, (string)file_get_contents($src));
+                if (!empty($upload['error'])) {
+                    $this->log('Súbor ' . $name . ': ' . $upload['error']);
+                    continue;
+                }
+                $id = wp_insert_attachment(['post_mime_type' => 'application/zip', 'post_title' => pathinfo($name, PATHINFO_FILENAME), 'post_status' => 'inherit'], $upload['file']);
+                if (is_wp_error($id) || !$id) {
+                    continue;
+                }
+                update_post_meta($id, '_chemlon_import', 'file:' . $name);
+            }
+            $this->downloads['/znacka/' . $name] = wp_make_link_relative((string)wp_get_attachment_url($id));
+        }
     }
 
     private function m(?int $old): int
@@ -536,7 +561,9 @@ class Chemlon_Import
         foreach ($posts as $post) {
             $lang = str_ends_with((string)get_post_meta($post->ID, '_chemlon_import', true), ':en') ? 'en' : 'sk';
             $map = $all[$lang] ?? [];
-            $new = preg_replace_callback('~href="(/[a-z0-9/_-]*)"~', function ($m) use ($map) {
+            $map += $this->downloads;
+            // The first export wrote some links as "tools/kontakt"; both forms lead to the same page.
+            $new = preg_replace_callback('~href="(?:tools)?(/[a-z0-9/_.-]*)"~', function ($m) use ($map) {
                 $path = rtrim($m[1], '/');
                 return isset($map[$path]) ? 'href="' . esc_attr($map[$path]) . '"' : $m[0];
             }, $post->post_content);
