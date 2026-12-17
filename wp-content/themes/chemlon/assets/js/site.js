@@ -53,20 +53,34 @@
     window.matchMedia('(min-width: 1080px)').addEventListener('change', function () { setOpen(false); });
   }
 
-  /* ---------- Links to a part of a page written with diacritics or capitals (#Zložky) find the part (#zlozky) ---------- */
+  /* ---------- Links to a part of a page (#zlozky): also when written with diacritics or capitals (#Zložky),
+     and again after the page has fully loaded (photos and fonts can move the part after the first jump) ---------- */
   function initHashFallback() {
-    function go() {
+    var moved = false;
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
+    });
+    function target() {
       var raw = window.location.hash.slice(1);
-      if (!raw) return;
+      if (!raw) return null;
       var h = raw;
       try { h = decodeURIComponent(raw); } catch (e) { /* keep as it is */ }
-      if (document.getElementById(h)) return;
-      var norm = h.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-');
-      var el = document.getElementById(norm);
-      if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      var el = document.getElementById(h);
+      if (!el && h.normalize) el = document.getElementById(h.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, '-'));
+      return el;
     }
-    window.addEventListener('hashchange', go);
-    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    function go(smooth) {
+      var el = target();
+      if (!el) return;
+      var header = $('.site-header');
+      var top = el.getBoundingClientRect().top;
+      var want = header ? header.getBoundingClientRect().bottom : 0;
+      if (Math.abs(top - want) > 24) el.scrollIntoView({ behavior: smooth && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
+    }
+    window.addEventListener('hashchange', function () { go(true); });
+    var settle = function () { if (!moved) go(false); };
+    if (document.readyState === 'complete') settle(); else window.addEventListener('load', function () { setTimeout(settle, 60); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settle, 60); });
   }
 
   /* ---------- People cards: open on click, or after holding the pointer on a card; the row scrolls sideways ---------- */
