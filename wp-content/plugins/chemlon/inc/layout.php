@@ -267,3 +267,22 @@ add_action('admin_init', function (): void {
     set_theme_mod('chemlon_nav_account', true);
     chemlon_add_next_pages();
 }, 20);
+
+/* Addresses of the ensemble's Facebook and Instagram as the ensemble gave them (17 Dec 2026, evening).
+   Only replaces the earlier addresses from the import; an address typed in the settings stays. */
+add_action('init', function (): void {
+    if (get_option('chemlon_social_urls') === '20261217') {
+        return;
+    }
+    $s = get_option('chemlon_settings', []);
+    if (is_array($s)) {
+        $new = ['facebook_url' => ['https://www.facebook.com/folklornysuborchemlonhumenne/', 'https://www.facebook.com/folklornysuborchemlonhumenne'], 'instagram_url' => ['https://www.instagram.com/fs_chemlon/', 'https://www.instagram.com/fs_chemlon']];
+        foreach ($new as $key => [$old, $url]) {
+            if (($s[$key] ?? '') === $old) {
+                $s[$key] = $url;
+            }
+        }
+        update_option('chemlon_settings', $s);
+    }
+    update_option('chemlon_social_urls', '20261217');
+});
