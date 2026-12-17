@@ -118,6 +118,12 @@ TSTST.TTT.TSTST
 }
 
 /** Path of crosses for one kind of stitch; one cell is 10 units. */
+/** Which embroidery the site uses (Customize → FS Chemlon → Vzor výšivky): 'ruze' = roses from the shirts, 'kriziky' = the original crosses. */
+function chemlon_vzor(): string
+{
+    return get_theme_mod('chemlon_vzor', 'ruze') === 'kriziky' ? 'kriziky' : 'ruze';
+}
+
 function chemlon_vysivka_path(array $rows, string $kind): string
 {
     $d = '';

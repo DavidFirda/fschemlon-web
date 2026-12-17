@@ -46,7 +46,7 @@ $photoSizes = ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$siz
           <?php if ($phone !== '' && $phoneUnder): ?><p class="leader-phone"><?php echo $phone; ?></p><?php endif; ?>
           <?php if ($more): ?>
             <div class="leader-more" id="<?php echo esc_attr($id); ?>">
-              <?php echo chemlon_vysivka('ruzicka', 'leader-rose'); ?>
+              <?php if (chemlon_vzor() === 'ruze') { echo chemlon_vysivka('ruzicka', 'leader-rose'); } ?>
               <p class="leader-more-name" aria-hidden="true"><?php echo esc_html($x['name']); ?></p>
               <?php if ($x['role'] !== ''): ?><p class="leader-more-role" aria-hidden="true"><?php echo esc_html($x['role']); ?></p><?php endif; ?>
               <?php if ($x['since'] !== ''): ?><p class="leader-chips"><span><?php echo esc_html($x['since']); ?></span></p><?php endif; ?>

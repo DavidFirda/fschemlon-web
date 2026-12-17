@@ -654,6 +654,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .support { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
 @media (min-width: 960px) { .support { grid-template-columns: 1fr 1fr; } }
 .support-card { position: relative; padding: clamp(1.75rem, 1.2rem + 2.5vw, 3rem); border-radius: var(--radius-l); background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.support-heart { position: absolute; right: clamp(1.5rem, 3vw, 2.5rem); top: clamp(1.5rem, 3vw, 2.5rem); width: 2.75rem; height: 2.75rem; color: var(--cervena); }
 .support-rose { position: absolute; right: clamp(1.5rem, 3vw, 2.5rem); top: clamp(1.5rem, 3vw, 2.5rem); width: clamp(3.25rem, 2.5rem + 2vw, 4.5rem); height: auto; }
 .support-card h2 { margin-bottom: 1.25rem; padding-right: 3rem; }
 .support-card > p { color: var(--muted); max-width: 32rem; }
@@ -985,7 +986,7 @@ button.leader-face:hover .leader-photo img { transform: scale(1.04); }
 /* No photo yet: initials on the light background with the band of roses from the shirts */
 .leader-photo--empty { display: grid; place-items: center; }
 .leader-photo--empty::after { content: ""; position: absolute; left: 0; right: 0; bottom: 19%; height: 20%; background-color: var(--ornament); opacity: .3;
-  -webkit-mask: url("../img/vysivka-pas.svg") 50% 50% / auto 100% repeat-x; mask: url("../img/vysivka-pas.svg") 50% 50% / auto 100% repeat-x; }
+  -webkit-mask: var(--pas-img) 50% 50% / auto 100% repeat-x; mask: var(--pas-img) 50% 50% / auto 100% repeat-x; }
 .leader-initials { position: relative; margin-bottom: 30%; font-family: var(--display); font-size: clamp(1.8rem, calc(var(--photo-w) * .26), 3.6rem);
   font-weight: 600; line-height: 1; letter-spacing: .02em; color: var(--link); }
 .people-block[data-shape="kruh"] .leader-photo--empty::after { display: none; }

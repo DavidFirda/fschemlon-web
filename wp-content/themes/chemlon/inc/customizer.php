@@ -18,9 +18,9 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
         'description' => 'Použije sa pri stránkach bez vlastného obrázka. Ideálne 1200 × 630 px. Bez neho sa použije obrázok s logom súboru.']));
 
     $wp->add_setting('chemlon_vzor', ['default' => 'ruze', 'sanitize_callback' => fn($v) => in_array($v, ['ruze', 'kriziky'], true) ? $v : 'ruze']);
-    $wp->add_control('chemlon_vzor', ['section' => 'chemlon', 'label' => 'Vzor výšivky v pásoch', 'type' => 'select',
-        'choices' => ['ruze' => 'Ružičky z košele', 'kriziky' => 'Krížiky'],
-        'description' => 'Pás nad pätičkou, pod nadpismi stránok a oddeľovač v texte.']);
+    $wp->add_control('chemlon_vzor', ['section' => 'chemlon', 'label' => 'Vzor výšivky', 'type' => 'select',
+        'choices' => ['ruze' => 'Ružičky z košele (nový)', 'kriziky' => 'Krížiky (pôvodný)'],
+        'description' => 'Platí pre celý web: pás nad pätičkou, pod nadpismi stránok, oddeľovač v texte, kartičky ľudí bez fotky a ozdoba v časti Podpora (ruža alebo srdce).']);
     $wp->add_setting('chemlon_footer_edge', ['default' => 'vlna', 'sanitize_callback' => fn($v) => in_array($v, ['vlna', 'obluk', 'sikmo', 'cipka', 'rovno'], true) ? $v : 'vlna']);
     $wp->add_control('chemlon_footer_edge', ['section' => 'chemlon', 'label' => 'Prechod nad pätičkou', 'type' => 'select', 'choices' => ['vlna' => 'Vlna', 'obluk' => 'Oblúk', 'sikmo' => 'Šikmo', 'cipka' => 'Čipka', 'rovno' => 'Rovno']]);
 
