@@ -9,7 +9,7 @@ Nový web Folklórneho súboru Chemlon (Humenné) vo WordPresse 7.2: téma **FS 
   - úvodná stránka z blokov s prechodmi medzi časťami (vlna, oblúk, šikmo, čipka),
   - kartičky ľudí, programy súboru, fotoalbumy s lightboxom,
   - logo „Chemlon“ a ikona Ch,
-  - písma Fraunces a Instrument Sans sú priložené.
+  - písma Fraunces (nadpisy), Literata (bežný text) a Instrument Sans (menu, tlačidlá, formuláre) sú priložené.
 - **Predaj vstupeniek** na vlastné koncerty v divadelnej sále MsKS Humenné:
   - plán sály so 409 miestami, výber miest bez medzier, 60 minút na zaplatenie,
   - Stripe Checkout,

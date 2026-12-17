@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
  * background, cards (Ľudia, Programy, Albumy, the sale) sit in the page column, and ordinary text goes
  * into a readable column. $tight = the text starts right under a page head.
  */
-function chemlon_theme_content(?WP_Post $post = null, string $content = ''): void
+function chemlon_theme_content(?WP_Post $post = null, string $content = '', bool $aside = false): void
 {
     $post = $post ?: get_post();
     $content = $content !== '' ? $content : (string)($post->post_content ?? '');
@@ -44,11 +44,15 @@ function chemlon_theme_content(?WP_Post $post = null, string $content = ''): voi
         // empty strip in the page, so the column is printed only when something is in it.
         ob_start();
         $prose = [];
-        $flush = function () use (&$prose): void {
+        $flush = function () use (&$prose, &$aside, $post): void {
             if ($prose) {
                 $html = wp_filter_content_tags(do_shortcode(do_blocks(serialize_blocks($prose))));
                 if (trim(wp_strip_all_tags($html, true)) !== '' || str_contains($html, '<img') || str_contains($html, '<iframe')) {
-                    echo '<div class="prose">' . $html . '</div>';
+                    $html = chemlon_theme_heading_ids($html);
+                    // The first block of text gets the side panel next to it, so the page uses its whole width.
+                    $side = $aside && $post ? chemlon_theme_aside($post, $html) : '';
+                    $aside = false;
+                    echo $side !== '' ? '<div class="page-split"><div class="prose">' . $html . '</div>' . $side . '</div>' : '<div class="prose">' . $html . '</div>';
                 }
                 $prose = [];
             }
@@ -59,7 +63,14 @@ function chemlon_theme_content(?WP_Post $post = null, string $content = ''): voi
                 continue;
             }
             $flush();
-            echo render_block($b);
+            $block = render_block($b);
+            // The account and the complaint form sit next to the side panel too (links to the documents).
+            if ($aside && $post && in_array($b['blockName'], ['chemlon/ucet', 'chemlon/reklamacia'], true) && trim($block) !== '') {
+                $side = chemlon_theme_aside($post, '');
+                $aside = false;
+                $block = $side !== '' ? '<div class="page-split"><div class="page-main">' . $block . '</div>' . $side . '</div>' : $block;
+            }
+            echo $block;
         }
         $flush();
         $inner = (string)ob_get_clean();
@@ -67,6 +78,127 @@ function chemlon_theme_content(?WP_Post $post = null, string $content = ''): voi
             echo '<div class="section section--tight page-column"><div class="wrap">' . $inner . '</div></div>';
         }
     }
+}
+
+/** Pages with the side panel: ordinary pages, groups and programmes; not the checkout and the order (they need the width). */
+function chemlon_theme_has_aside(WP_Post $post): bool
+{
+    if (!function_exists('chemlon_page_id')) {
+        return false;
+    }
+    foreach (['pokladna', 'objednavka'] as $key) {
+        if (chemlon_page_id($key) === (int)$post->ID) {
+            return false;
+        }
+    }
+    return (bool)apply_filters('chemlon_theme_has_aside', true, $post);
+}
+
+/** Headings of a text get ids, so the side panel can link to them. */
+function chemlon_theme_heading_ids(string $html): string
+{
+    $used = [];
+    return (string)preg_replace_callback('~<h2\b([^>]*)>(.*?)</h2>~is', function ($m) use (&$used) {
+        if (preg_match('~\sid=~i', $m[1])) {
+            return $m[0];
+        }
+        $id = sanitize_title(wp_strip_all_tags($m[2])) ?: 'cast';
+        $base = $id;
+        for ($i = 2; isset($used[$id]); $i++) {
+            $id = $base . '-' . $i;
+        }
+        $used[$id] = true;
+        return '<h2' . $m[1] . ' id="' . esc_attr($id) . '">' . $m[2] . '</h2>';
+    }, $html);
+}
+
+/**
+ * Side panel of a page: "Na tejto stránke" (headings of the text, when there are at least two),
+ * links to related pages and a short contact. Related pages: other groups on a group page, the documents
+ * on a ticket or legal page, otherwise the menu "Bočný panel – ďalšie stránky".
+ */
+function chemlon_theme_aside(WP_Post $post, string $html): string
+{
+    $parts = [];
+    preg_match_all('~<h2\b[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>~is', $html, $hm, PREG_SET_ORDER);
+    if (count($hm) >= 2) {
+        $items = '';
+        foreach ($hm as $h) {
+            $items .= '<li><a href="#' . esc_attr($h[1]) . '">' . esc_html(wp_strip_all_tags($h[2])) . '</a></li>';
+        }
+        $parts[] = '<nav class="side-box side-toc" aria-labelledby="side-toc-h"><h2 class="side-box-title" id="side-toc-h">' . esc_html__('Na tejto stránke', 'chemlon') . '</h2><ol>' . $items . '</ol></nav>';
+    }
+
+    $links = [];
+    $title = __('Ďalej na webe', 'chemlon');
+    $menuLinks = function (string $location) use ($post): array {
+        $out = [];
+        $locations = get_nav_menu_locations();
+        if (empty($locations[$location])) {
+            return $out;
+        }
+        // get_nav_menu_locations() already gives the menus of the page's language (Polylang).
+        foreach ((array)wp_get_nav_menu_items((int)$locations[$location]) as $it) {
+            if ((int)$it->object_id === (int)$post->ID && $it->object === 'page') {
+                continue;
+            }
+            $out[] = [$it->url, $it->title];
+        }
+        return $out;
+    };
+    if (get_page_template_slug($post) === 'template-zlozka.php') {
+        $title = __('Ďalšie zložky', 'chemlon');
+        foreach (chemlon_group_pages() as $g) {
+            if ((int)$g->ID !== (int)$post->ID) {
+                $links[] = [get_permalink($g), get_the_title($g)];
+            }
+        }
+    } else {
+        $legal = $menuLinks('legal');
+        $legalIds = [];
+        $locations = get_nav_menu_locations();
+        if (!empty($locations['legal'])) {
+            foreach ((array)wp_get_nav_menu_items((int)$locations['legal']) as $it) {
+                $legalIds[] = (int)$it->object_id;
+            }
+        }
+        if (in_array((int)$post->ID, $legalIds, true)) {
+            $title = __('Vstupenky a dokumenty', 'chemlon');
+            $links = $legal;
+        } else {
+            $links = $menuLinks('related');
+            if (!$links) {
+                foreach (['o-subore', 'historia', 'program', 'galeria', 'pre-organizatorov', 'kontakt'] as $key) {
+                    $id = function_exists('chemlon_page_id') ? chemlon_page_id($key) : 0;
+                    if ($id && $id !== (int)$post->ID) {
+                        $links[] = [get_permalink($id), get_the_title($id)];
+                    }
+                }
+            }
+        }
+    }
+    if ($links) {
+        $items = '';
+        foreach ($links as [$url, $label]) {
+            $items .= '<li><a href="' . esc_url($url) . '"><span>' . esc_html($label) . '</span>' . chemlon_icon('sipka') . '</a></li>';
+        }
+        $parts[] = '<nav class="side-box side-links" aria-labelledby="side-links-h"><h2 class="side-box-title" id="side-links-h">' . esc_html($title) . '</h2><ul>' . $items . '</ul></nav>';
+    }
+
+    $kontakt = function_exists('chemlon_page_id') ? chemlon_page_id('kontakt') : 0;
+    $phone = (string)chemlon_option('contact_phone');
+    $mail = (string)chemlon_option('contact_email');
+    if ($kontakt !== (int)$post->ID && ($phone !== '' || $mail !== '')) {
+        $c = '<div class="side-box side-contact"><h2 class="side-box-title">' . esc_html__('Máte otázku?', 'chemlon') . '</h2>';
+        if ($phone !== '') {
+            $c .= '<p class="side-phone"><a href="tel:' . esc_attr(chemlon_tel($phone)) . '">' . chemlon_icon('telefon') . esc_html($phone) . '</a></p>';
+        }
+        if ($mail !== '') {
+            $c .= '<p class="side-mail"><a href="mailto:' . esc_attr($mail) . '">' . esc_html($mail) . '</a></p>';
+        }
+        $parts[] = $c . '</div>';
+    }
+    return $parts ? '<aside class="page-aside">' . implode('', $parts) . '</aside>' : '';
 }
 
 /** Header of a page: a photo with the kerchief edge when the page has a featured image, else plain. */

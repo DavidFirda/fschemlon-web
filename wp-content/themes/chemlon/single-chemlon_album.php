@@ -14,7 +14,8 @@ while (have_posts()):
     $others = $ready ? chemlon_albums(4, $post->ID) : []; ?>
 <article <?php post_class(); ?>>
   <?php chemlon_theme_page_head(['title' => get_the_title(), 'lead' => chemlon_theme_lead($post), 'meta' => $ready ? chemlon_album_meta($post->ID, count($photos)) : '']); ?>
-  <?php if ($ready): chemlon_theme_content($post, chemlon_without_galleries_raw($post->post_content)); endif; ?>
+  <?php // Without its gallery the album may have no text at all; then nothing is printed (not the gallery twice).
+  if ($ready && trim($rest = chemlon_without_galleries_raw($post->post_content)) !== ''): chemlon_theme_content($post, $rest); endif; ?>
   <div class="section section--tight">
     <div class="wrap">
       <?php if ($photos): ?>

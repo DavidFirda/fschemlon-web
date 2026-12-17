@@ -211,6 +211,16 @@ function chemlon_block_defs(): array
                 ['phone_under', 'toggle', 'Telefón hneď pod pozíciou', false, 'Inak je telefón až v rozbalenej kartičke.'],
             ],
         ],
+        'dalej' => [
+            'title' => 'Pokračujte ďalej (odkazy na stránky)',
+            'description' => 'Kartičky s fotkou, ktoré vedú na ďalšie stránky webu, napríklad z O súbore na Históriu.',
+            'icon' => 'excerpt-view',
+            'layout' => 'wide',
+            'fields' => [
+                ['title', 'text', 'Nadpis', '', 'Prázdne = „Pokračujte ďalej“.'],
+                ['links', 'lines', 'Stránky', '', 'Každá na nový riadok: odkaz | nadpis | krátky popis. Odkaz skopírujte z adresy stránky. Nadpis a popis sú nepovinné, fotka sa vezme z titulnej fotky stránky.'],
+            ],
+        ],
         'albumy' => [
             'title' => 'Albumy fotografií',
             'description' => 'Všetky albumy z časti Fotogaléria.',

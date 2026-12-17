@@ -41,6 +41,8 @@ Web Folklórneho súboru Chemlon z Humenného: klasická téma + jeden plugin + 
 - Administrácia je len slovenská (bez `__()` je v poriadku).
 - Žiadne externé CDN, písma ani skripty (GDPR, výkon). Nové JS bez build kroku, kompatibilné s `wp.*` globálmi.
 - Dizajn: farby a písma sú v `site.css` (CSS premenné), svetlá aj tmavá verzia (`html[data-theme="dark"]`).
+  Písma: `--display` Fraunces (nadpisy), `--text` Literata (bežný text, odseky, perex), `--font` Instrument Sans (menu, tlačidlá, formuláre, popisky).
+  Stránky s textom majú vpravo bočný panel (`chemlon_theme_aside()`: obsah stránky, menu „Bočný panel – ďalšie stránky“, kontakt).
   Akcent v nadpise sa píše hviezdičkami: `Zložky *súboru*` → `chemlon_accent()`.
 
 ## Testovanie

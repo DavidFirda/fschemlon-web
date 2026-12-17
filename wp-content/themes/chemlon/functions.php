@@ -26,6 +26,7 @@ add_action('after_setup_theme', function (): void {
         'primary' => 'Hlavné menu',
         'footer' => 'Pätička – odkazy pod kontaktom',
         'legal' => 'Pätička – vstupenky a dokumenty',
+        'related' => 'Bočný panel – ďalšie stránky',
     ]);
     set_post_thumbnail_size(1200, 800, true);
     add_image_size('chemlon-hero', 2000, 1333);
@@ -62,6 +63,7 @@ add_action('wp_head', function (): void {
     echo '<meta name="theme-color" content="#FBF7F0">' . "\n";
     echo '<link rel="preload" href="' . esc_url($uri . '/fonts/fraunces-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
     echo '<link rel="preload" href="' . esc_url($uri . '/fonts/instrument-sans-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+    echo '<link rel="preload" href="' . esc_url($uri . '/fonts/literata-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
     if (!has_site_icon()) {
         echo '<link rel="icon" href="' . esc_url($uri . '/img/favicon.svg') . '" type="image/svg+xml">' . "\n";
         echo '<link rel="icon" href="' . esc_url($uri . '/img/favicon.ico') . '" sizes="48x48">' . "\n";

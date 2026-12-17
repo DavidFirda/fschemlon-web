@@ -11,7 +11,7 @@ while (have_posts()):
   <?php
   add_action('chemlon_concert_description', function () use ($post): void {
       if (trim($post->post_content) !== '') {
-          chemlon_theme_content($post);
+          chemlon_theme_content($post, '', true);
       }
   });
   echo $c ? chemlon_concert_page($post->ID) : apply_filters('the_content', get_the_content()); // Escaped in the plugin's view.

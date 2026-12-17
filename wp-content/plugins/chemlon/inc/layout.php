@@ -114,3 +114,156 @@ add_action('admin_init', function (): void {
     }
     chemlon_sync_front_layout();
 });
+
+/** A photo for a card that leads to a page: its featured image, else a photo from its blocks, else the first photo of the home page. */
+function chemlon_page_picture(int $id): int
+{
+    if ($thumb = (int)get_post_thumbnail_id($id)) {
+        return $thumb;
+    }
+    foreach ([$id, (int)get_option('page_on_front')] as $pid) {
+        if (!$pid) {
+            continue;
+        }
+        foreach (parse_blocks((string)get_post_field('post_content', $pid)) as $b) {
+            $attrs = $b['attrs'] ?? [];
+            if (!empty($attrs['image'])) {
+                return (int)$attrs['image'];
+            }
+            if (!empty($attrs['images'][0])) {
+                return (int)$attrs['images'][0];
+            }
+        }
+    }
+    return 0;
+}
+
+/** The "Pokračujte ďalej" block that leads from a page to related ones (as the ensemble wished on 17 Dec 2026). */
+function chemlon_next_pages_block(string $slug, string $lang): string
+{
+    $sets = [
+        'o-subore' => [
+            ['historia', 'História od roku 1971', 'Ako súbor vznikol, kto ho viedol a kam ho cesty zaviedli.', 'History since 1971', 'How the ensemble began, who led it and where it travelled.'],
+            ['galeria', 'Galéria', 'Fotky z koncertov, festivalov a zájazdov.', 'Gallery', 'Photos from concerts, festivals and tours.'],
+            ['pre-organizatorov', 'Pozvite nás', 'Programy na festivaly, slávnosti aj svadby.', 'Invite us', 'Programmes for festivals, celebrations and weddings.'],
+            ['program', 'Program a vstupenky', 'Najbližšie vystúpenia a predaj vstupeniek.', 'Programme and tickets', 'Upcoming performances and tickets.'],
+        ],
+        'historia' => [
+            ['o-subore', 'O súbore', 'Kto sme dnes, čo tancujeme a spievame.', 'About the ensemble', 'Who we are today and what we dance and sing.'],
+            ['galeria', 'Galéria', 'Fotky z koncertov, festivalov a zájazdov.', 'Gallery', 'Photos from concerts, festivals and tours.'],
+            ['program', 'Program a vstupenky', 'Najbližšie vystúpenia a predaj vstupeniek.', 'Programme and tickets', 'Upcoming performances and tickets.'],
+        ],
+    ];
+    $lines = [];
+    foreach ($sets[$slug] ?? [] as [$key, $sk, $skText, $en, $enText]) {
+        $pages = get_option('chemlon_pages', []);
+        $id = (int)($pages[$key] ?? 0);
+        if ($id && $lang === 'en' && function_exists('pll_get_post')) {
+            $id = (int)pll_get_post($id, 'en');
+        }
+        if ($id) {
+            $lines[] = wp_make_link_relative((string)get_permalink($id)) . ' | ' . ($lang === 'en' ? $en : $sk) . ' | ' . ($lang === 'en' ? $enText : $skText);
+        }
+    }
+    if (!$lines) {
+        return '';
+    }
+    return '<!-- wp:chemlon/dalej ' . wp_json_encode(['links' => implode("\n", $lines)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ' /-->';
+}
+
+/** Adds the "Pokračujte ďalej" block at the end of O súbore and História (both languages) when the page has none. */
+function chemlon_add_next_pages(): void
+{
+    $pages = get_option('chemlon_pages', []);
+    foreach (['o-subore', 'historia'] as $slug) {
+        $sk = (int)($pages[$slug] ?? 0);
+        if (!$sk) {
+            continue;
+        }
+        $ids = ['sk' => $sk];
+        if (function_exists('pll_get_post') && ($en = (int)pll_get_post($sk, 'en'))) {
+            $ids['en'] = $en;
+        }
+        foreach ($ids as $lang => $id) {
+            $content = (string)get_post_field('post_content', $id);
+            if (str_contains($content, 'wp:chemlon/dalej')) {
+                continue;
+            }
+            $block = chemlon_next_pages_block($slug, $lang);
+            if ($block !== '') {
+                wp_update_post(['ID' => $id, 'post_content' => wp_slash(rtrim($content) . "\n\n" . $block)]);
+            }
+        }
+    }
+}
+
+/** The main menu in both languages gets back Program, O súbore, Zložky, Galéria and Kontakt (items added by hand stay, after them). */
+function chemlon_restore_main_menu(): void
+{
+    $locations = get_theme_mod('nav_menu_locations', []);
+    $menus = ['sk' => (int)($locations['primary'] ?? 0)];
+    if (function_exists('PLL') && isset(PLL()->options)) {
+        $all = PLL()->options->get('nav_menus') ?: [];
+        $menus = ['sk' => (int)($all[get_stylesheet()]['primary']['sk'] ?? $menus['sk']), 'en' => (int)($all[get_stylesheet()]['primary']['en'] ?? 0)];
+    }
+    $pages = get_option('chemlon_pages', []);
+    foreach ($menus as $lang => $menuId) {
+        if (!$menuId || !wp_get_nav_menu_object($menuId)) {
+            continue;
+        }
+        $items = (array)wp_get_nav_menu_items($menuId, ['post_status' => 'any']);
+        $used = [];
+        $pos = 1;
+        foreach (['program', 'o-subore', '#zlozky', 'galeria', 'kontakt'] as $key) {
+            $found = null;
+            if ($key === '#zlozky') {
+                foreach ($items as $it) {
+                    if (str_ends_with((string)$it->url, '#zlozky')) {
+                        $found = $it;
+                    }
+                }
+            } else {
+                $pid = (int)($pages[$key] ?? 0);
+                if ($pid && $lang !== 'sk' && function_exists('pll_get_post')) {
+                    $pid = (int)pll_get_post($pid, $lang);
+                }
+                if (!$pid) {
+                    continue;
+                }
+                foreach ($items as $it) {
+                    if ($it->object === 'page' && (int)$it->object_id === $pid) {
+                        $found = $it;
+                    }
+                }
+            }
+            if ($found) {
+                wp_update_post(['ID' => (int)$found->ID, 'menu_order' => $pos]);
+                $used[] = (int)$found->ID;
+            } elseif ($key === '#zlozky') {
+                $home = function_exists('pll_home_url') ? pll_home_url($lang) : home_url('/');
+                wp_update_nav_menu_item($menuId, 0, ['menu-item-title' => $lang === 'en' ? 'Groups' : 'Zložky', 'menu-item-url' => wp_make_link_relative($home) . '#zlozky', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish', 'menu-item-position' => $pos]);
+            } else {
+                wp_update_nav_menu_item($menuId, 0, ['menu-item-object-id' => $pid, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => $pos]);
+            }
+            $pos++;
+        }
+        foreach ($items as $it) {
+            if (!in_array((int)$it->ID, $used, true)) {
+                wp_update_post(['ID' => (int)$it->ID, 'menu_order' => $pos++]);
+            }
+        }
+    }
+}
+
+/* One-time update of 17 Dec 2026 (afternoon): the whole main menu and the Vstupenky button back,
+   "Pokračujte ďalej" cards on O súbore and História. */
+add_action('admin_init', function (): void {
+    if ((int)get_option('chemlon_upgrade', 0) >= 20261218 || !current_user_can('edit_pages') || wp_doing_ajax()) {
+        return;
+    }
+    update_option('chemlon_upgrade', 20261218);
+    chemlon_restore_main_menu();
+    set_theme_mod('chemlon_nav_tickets', true);
+    set_theme_mod('chemlon_nav_account', true);
+    chemlon_add_next_pages();
+}, 20);

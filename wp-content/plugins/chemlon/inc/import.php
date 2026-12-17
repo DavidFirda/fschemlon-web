@@ -61,6 +61,7 @@ class Chemlon_Import
         $this->rewrite_links();
         $this->import_menus();
         $this->import_theme_defaults();
+        chemlon_add_next_pages();
         update_option('chemlon_hall_blocked', array_values(array_filter((array)($this->data['hall_unavailable'] ?? []), 'chemlon_is_seat_id')), false);
         update_option('users_can_register', 1);
         update_option('default_role', 'subscriber');
@@ -578,7 +579,7 @@ class Chemlon_Import
     private function import_theme_defaults(): void
     {
         $saved = get_theme_mods() ?: [];
-        foreach (['chemlon_vzor' => 'kriziky', 'chemlon_footer_edge' => 'rovno', 'chemlon_nav_tickets' => false, 'chemlon_nav_account' => true, 'chemlon_footer_groups' => false] as $mod => $value) {
+        foreach (['chemlon_vzor' => 'kriziky', 'chemlon_footer_edge' => 'rovno', 'chemlon_nav_tickets' => true, 'chemlon_nav_account' => true, 'chemlon_footer_groups' => false] as $mod => $value) {
             if (!array_key_exists($mod, $saved)) {
                 set_theme_mod($mod, $value);
             }
@@ -591,10 +592,11 @@ class Chemlon_Import
     {
         $theme = get_stylesheet();
         $defs = [
-            // As the ensemble set it up on 17 Dec 2026: the header has only Kontakt (the rest is on the home page),
-            // the footer shows Kontakt and Pre organizátorov under the phone number.
-            'primary' => ['Hlavné menu', 'Main menu', ['kontakt']],
+            // The footer shows Kontakt and Pre organizátorov under the phone number (17 Dec 2026),
+            // the side panel of pages links to the main pages.
+            'primary' => ['Hlavné menu', 'Main menu', ['program', 'o-subore', '#zlozky', 'galeria', 'kontakt']],
             'footer' => ['Pätička – web', 'Footer – website', ['kontakt', 'pre-organizatorov']],
+            'related' => ['Ďalej na webe', 'More on the website', ['o-subore', 'historia', 'program', 'galeria', 'pre-organizatorov', 'kontakt']],
             'legal' => ['Pätička – vstupenky a dokumenty', 'Footer – tickets and documents', ['ucet', 'reklamacia', 'obchodne-podmienky', 'ochrana-osobnych-udajov', 'cookies', 'reklamacny-poriadok']],
         ];
         $locations = get_theme_mod('nav_menu_locations', []);
@@ -629,7 +631,7 @@ class Chemlon_Import
             $all[$theme] = $pllMenus;
             PLL()->options->set('nav_menus', $all);
         }
-        $this->log('Menu: hlavné, pätička – web, pätička – dokumenty.');
+        $this->log('Menu: hlavné, pätička – pri kontakte, pätička – dokumenty, bočný panel.');
     }
 }
 

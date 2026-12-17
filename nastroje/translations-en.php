@@ -118,4 +118,11 @@ return [
     'Naskenujte v aplikácii svojej banky' => 'Scan it in your banking app',
     'QR kód na platbu PAY by square' => 'PAY by square payment QR code',
     'Podpora FS Chemlon' => 'Support for FS Chemlon',
+    'Na tejto stránke' => 'On this page',
+    'Ďalej na webe' => 'More on the website',
+    'Ďalšie zložky' => 'Other groups',
+    'Vstupenky a dokumenty' => 'Tickets and documents',
+    'Máte otázku?' => 'Any questions?',
+    'Pokračujte ďalej' => 'Read on',
+    'Pokračovať' => 'Read more',
 ];
