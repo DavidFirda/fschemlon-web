@@ -548,6 +548,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 @media (min-width: 1000px) {
   .groups--mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
   .groups--mosaic > :first-child { grid-column: span 2; grid-row: span 2; }
+  .groups--mosaic .group-lead { min-height: 2lh; } /* names of cards side by side stay level */
   /* fill the last row: with 5 groups the last card takes two columns, with 4 all three */
   .groups--mosaic > :last-child:nth-child(3n+2) { grid-column: span 2; }
   .groups--mosaic > :last-child:nth-child(3n+1):not(:first-child) { grid-column: span 3; }
@@ -1067,13 +1068,14 @@ button.leader-face:hover .leader-photo img { transform: scale(1.04); }
 .leader.is-open .leader-plus { transform: rotate(45deg); }
 button.leader-face:hover .leader-plus { background: var(--modra); color: #FFFFFF; }
 
-.leader-caption { display: grid; gap: .3rem; max-width: 100%; }
-.leader-name { font-family: var(--display); font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem); font-weight: 640; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+/* site.js gives cards next to each other the same height of names and captions, so positions and phones line up */
+.leader-caption { display: grid; align-content: start; gap: .3rem; max-width: 100%; min-height: var(--caption-h, 0); font-family: var(--font); }
+.leader-name { font-family: var(--display); font-size: clamp(1.1rem, 1rem + .35vw, 1.3rem); font-weight: 640; line-height: 1.2; color: var(--ink); text-wrap: balance; min-height: var(--name-h, 0); }
 .leader-role { font-size: var(--t-small); line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .leader-phone { margin: .7rem 0 0; text-align: center; }
-.leader-phone a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-weight: 620; color: var(--link); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.leader-phone a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-family: var(--font); font-size: clamp(.8rem, 8.6cqi, 1rem); font-weight: 620; color: var(--link); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .leader-phone a:hover { text-decoration: underline; }
-.leader-phone .ikona { width: 1.1rem; height: 1.1rem; }
+.leader-phone .ikona { flex: none; width: 1.1em; height: 1.1em; }
 
 /* Open card: photo on the left, the person's story on the right (under the photo on a narrow card) */
 .leader-more { display: none; position: relative; }

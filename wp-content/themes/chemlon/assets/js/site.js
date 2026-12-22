@@ -93,6 +93,39 @@
       var cards = $all('.leader.has-more', list);
       var dragging = false;
 
+      // Cards side by side: positions and phone numbers start at the same height,
+      // even when one name or position takes two lines and the other one.
+      function alignCaptions() {
+        var rows = {};
+        var all = $all('.leader', list);
+        all.forEach(function (li) { li.style.removeProperty('--name-h'); li.style.removeProperty('--caption-h'); });
+        all.forEach(function (li) {
+          if (li.classList.contains('is-open')) return;
+          var key = row ? 0 : li.offsetTop;
+          (rows[key] = rows[key] || []).push(li);
+        });
+        Object.keys(rows).map(function (key) {
+          var name = 0, role = 0;
+          rows[key].forEach(function (li) {
+            var n = $('.leader-name', li), p = $('.leader-role', li);
+            if (n) name = Math.max(name, n.getBoundingClientRect().height);
+            if (p) role = Math.max(role, p.getBoundingClientRect().height + 5);
+          });
+          return [rows[key], name, name + role];
+        }).forEach(function (x) {
+          x[0].forEach(function (li) {
+            li.style.setProperty('--name-h', x[1].toFixed(1) + 'px');
+            li.style.setProperty('--caption-h', x[2].toFixed(1) + 'px');
+          });
+        });
+      }
+      alignCaptions();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignCaptions);
+      var alignedAt = list.clientWidth;
+      window.addEventListener('resize', function () {
+        if (list.clientWidth !== alignedAt) { alignedAt = list.clientWidth; alignCaptions(); }
+      });
+
       function keepInView(li) {
         if (!row) return;
         var left = li.offsetLeft - list.offsetLeft, right = left + li.offsetWidth;
@@ -134,6 +167,7 @@
         glide(function () {
           if (open) cards.forEach(function (o) { if (o !== li && o.classList.contains('is-open')) mark(o, false); });
           mark(li, open, how);
+          alignCaptions();
         });
         if (open && how === 'click') window.requestAnimationFrame(function () { keepInView(li); });
         update();
