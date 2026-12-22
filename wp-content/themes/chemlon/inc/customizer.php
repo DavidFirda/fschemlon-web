@@ -13,6 +13,14 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_control('chemlon_logo_style', ['section' => 'title_tagline', 'priority' => 8, 'label' => 'Vstavané logo súboru', 'type' => 'select',
         'choices' => ['farebne' => 'Farebná čižma a nápis Chemlon', 'jednofarebne' => 'Čižma vo farbe nápisu', 'napis' => 'Len nápis Chemlon'],
         'description' => 'Platí v hlavičke, v pätičke a nad nadpisom úvodu. Keď nižšie nahráte vlastné logo, použije sa to.']);
+    foreach ([
+        'chemlon_logo_band_white' => ['#2F6BD1', 'Pás na klobúku, keď je logo biele', 'Na fotkách, v pätičke a v tmavom režime. Predvolená je modrá, červená z kresby je #DA3832.'],
+        'chemlon_logo_band' => ['#DA3832', 'Pás na klobúku, keď je logo farebné', 'Na svetlých stránkach. Predvolená je červená.'],
+    ] as $key => [$color, $label, $help]) {
+        $wp->add_setting($key, ['default' => $color, 'sanitize_callback' => 'sanitize_hex_color']);
+        $wp->add_control(new WP_Customize_Color_Control($wp, $key, ['section' => 'title_tagline', 'priority' => 8, 'label' => $label, 'description' => $help,
+            'active_callback' => fn() => get_theme_mod('chemlon_logo_style', 'farebne') === 'farebne' && !get_theme_mod('custom_logo')]));
+    }
     $wp->add_setting('chemlon_logo_colors', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_logo_colors', ['section' => 'title_tagline', 'priority' => 9, 'label' => 'Logo vo vlastných farbách', 'type' => 'checkbox',
         'description' => 'Bez zaškrtnutia web logo prefarbí (modré v hlavičke, biele na fotkách) – logo musí mať priehľadné pozadie (PNG alebo WebP). Týka sa len vlastného nahratého loga.']);

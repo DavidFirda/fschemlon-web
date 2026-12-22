@@ -283,8 +283,8 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
   transition: transform .34s var(--ease-out); }
 .brand:hover .brand-mark { transform: scale(1.03) rotate(-.6deg); }
 /* Built-in logo (SVG): lettering in currentColor, the boot in its own colours – light lines on photos and in the dark mode */
-:is(.brand-mark, .hero-logo, .footer-logo).logo-svg { --cizma-linka: #3F4040; --cizma-pas: #DA3832; --cizma-pero: #758EC4; --cizma-kvety: #FFFFFF; height: auto; overflow: visible; background: none; -webkit-mask: none; mask: none; }
-:is(.hero-logo, .footer-logo).logo-svg, :root[data-theme="dark"] .logo-svg, .has-hero-header:not(.menu-open) .is-over-hero .logo-svg { --cizma-linka: #FFFFFF; --cizma-pas: #E2402F; --cizma-pero: #9DB4E4; }
+:is(.brand-mark, .hero-logo, .footer-logo).logo-svg { --cizma-linka: #3F4040; --cizma-pas: var(--pas-farebne, #DA3832); --cizma-pero: #758EC4; --cizma-kvety: #FFFFFF; height: auto; overflow: visible; background: none; -webkit-mask: none; mask: none; }
+:is(.hero-logo, .footer-logo).logo-svg, :root[data-theme="dark"] .logo-svg, .has-hero-header:not(.menu-open) .is-over-hero .logo-svg { --cizma-linka: #FFFFFF; --cizma-pas: var(--pas-biele, #2F6BD1); --cizma-pero: #9DB4E4; }
 .brand-mark.logo-svg { width: auto; height: clamp(2.9rem, 2.35rem + 1.7vw, 3.7rem); aspect-ratio: auto; }
 @media (max-width: 389px) { .brand-mark.logo-svg { width: calc(100vw - 12.7rem); height: auto; } }
 .brand-mark.logo-svg--napis { height: clamp(2.15rem, 1.75rem + 1.4vw, 2.9rem); }

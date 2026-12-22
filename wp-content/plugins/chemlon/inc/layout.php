@@ -306,10 +306,10 @@ function chemlon_refresh_download(int $id, string $src): bool
 
 /* New logo with the boot (22 Dec 2026): the pack "Logá súboru" imported earlier is replaced once. */
 add_action('admin_init', function (): void {
-    if (get_option('chemlon_znacka') === '20261222' || !current_user_can('upload_files') || wp_doing_ajax()) {
+    if (get_option('chemlon_znacka') === '20261222b' || !current_user_can('upload_files') || wp_doing_ajax()) {
         return;
     }
-    update_option('chemlon_znacka', '20261222');
+    update_option('chemlon_znacka', '20261222b');
     $found = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_chemlon_import', 'meta_value' => 'file:fschemlon-znacka.zip', 'lang' => '']);
     if ($found) {
         chemlon_refresh_download((int)$found[0], CHEMLON_IMPORT_DIR . '/na-stiahnutie/fschemlon-znacka.zip');

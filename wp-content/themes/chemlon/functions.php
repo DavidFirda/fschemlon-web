@@ -115,6 +115,13 @@ function chemlon_theme_logo_css(): void
 {
     $logo = chemlon_theme_logo_url();
     if (!$logo) {
+        // Band on the hat: its colour on the white logo (photos, footer, dark mode) and on the coloured one.
+        $css = '';
+        foreach (['--pas-biele' => 'chemlon_logo_band_white', '--pas-farebne' => 'chemlon_logo_band'] as $var => $mod) {
+            $color = sanitize_hex_color((string)get_theme_mod($mod, ''));
+            $css .= $color ? $var . ':' . $color . ';' : '';
+        }
+        echo $css !== '' ? '<style id="chemlon-logo">:root{' . $css . '}</style>' . "\n" : '';
         return;
     }
     $url = esc_url($logo['url']);
