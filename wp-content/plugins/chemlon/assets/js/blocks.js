@@ -114,44 +114,119 @@
     }
   }
 
-  /* People cards editor */
-  var PEOPLE_FIELDS = [['name', 'Meno'], ['role', 'Pozícia (pod fotkou)'], ['bio', 'Krátky životopis (ukáže sa po rozbalení; prázdny riadok = nový odsek)', 'textarea'],
-    ['since', 'Od kedy (napr. Od roku 1999)'], ['points', 'Body (každý na nový riadok)', 'textarea'], ['phone', 'Telefón'],
-    ['pos', 'Výrez fotky', 'select', [{ label: 'Tvár hore', value: 'hore' }, { label: 'Stred fotky', value: 'stred' }]]];
+  /* People cards editor. A page keeps who is on it, the order and the position under the name; everything else
+     belongs to the person (menu Osoby) and is the same on the whole site. Changes of a person made here are
+     ordinary unsaved changes of that record: WordPress offers to save them together with the page. */
+  var PERSON = 'chemlon_osoba';
+  var EN = config.lang === 'en';
+  var PERSON_FIELDS = [['bio', 'Krátky životopis (ukáže sa po rozbalení; prázdny riadok = nový odsek)', 'textarea', true],
+    ['since', 'Od kedy (napr. Od roku 1999)', 'text', true], ['points', 'Body (každý na nový riadok)', 'textarea', true], ['phone', 'Telefón', 'text', false],
+    ['pos', 'Výrez fotky', 'select', false, [{ label: 'Tvár hore', value: 'hore' }, { label: 'Stred fotky', value: 'stred' }]]];
+
+  function metaKey(key, translated) { return 'chemlon_' + key + (EN && translated ? '_en' : ''); }
+  function titleOf(rec) { return rec && rec.title ? (typeof rec.title === 'string' ? rec.title : rec.title.raw || rec.title.rendered || '') : ''; }
+  function personRecord(select, id) {
+    var rec = id ? select('core').getEditedEntityRecord('postType', PERSON, id) : null;
+    return rec && rec.id ? rec : null;
+  }
+  function plainKey(name) {
+    return name.split(/[\s,]+/).filter(function (w) { return w && w.indexOf('.') < 0; }).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function PersonRow(props) {
+    var row = props.row;
+    var rec = useSelect(function (select) { return personRecord(select, row.id); }, [row.id]);
+    var loading = useSelect(function (select) { return row.id && !select('core').hasFinishedResolution('getEditedEntityRecord', ['postType', PERSON, row.id]) && !select('core').hasFinishedResolution('getEntityRecord', ['postType', PERSON, row.id]); }, [row.id]);
+    var name = rec ? titleOf(rec) : (row.name || (loading ? 'Načítavam…' : 'Osoba bola odstránená'));
+    var meta = (rec && rec.meta) || {};
+    function edit(changes) { wp.data.dispatch('core').editEntityRecord('postType', PERSON, row.id, changes); }
+    function setMeta(key, v) { var m = {}; m[key] = v; edit({ meta: Object.assign({}, meta, m) }); }
+    var mainRole = meta[metaKey('role', true)] || meta.chemlon_role || '';
+    return el(c.PanelBody, { title: name + (row.role || mainRole ? ' – ' + (row.role || mainRole) : ''), initialOpen: props.initialOpen },
+      el(c.TextControl, { label: 'Pozícia pod menom – len na tejto stránke', value: row.role || '', placeholder: mainRole, onChange: props.onRole, help: mainRole ? 'Prázdne = hlavná pozícia osoby.' : undefined, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }),
+      rec ? el('div', { className: 'chemlon-person-shared' },
+        el('p', { className: 'chemlon-field-label' }, EN ? 'Rovnaké na celom webe (anglický text)' : 'Rovnaké na celom webe'),
+        el('p', { className: 'components-base-control__help' }, 'Zmena sa prejaví pri tejto osobe na každej stránke.'),
+        el(c.TextControl, { label: 'Meno', value: titleOf(rec), onChange: function (v) { edit({ title: v }); }, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }),
+        PERSON_FIELDS.map(function (f) {
+          var key = metaKey(f[0], f[3]);
+          var common = { key: key, label: f[1], value: meta[key] || '', onChange: function (v) { setMeta(key, v); }, __nextHasNoMarginBottom: true };
+          if (f[2] === 'select') return el(c.SelectControl, Object.assign(common, { value: meta[key] || 'hore', options: f[4], __next40pxDefaultSize: true }));
+          if (EN && f[3] && meta['chemlon_' + f[0]]) common.placeholder = meta['chemlon_' + f[0]];
+          return f[2] === 'textarea' ? el(c.TextareaControl, Object.assign(common, { rows: 5 })) : el(c.TextControl, Object.assign(common, { __next40pxDefaultSize: true }));
+        }),
+        el(ImageField, { label: 'Fotka', min: 600, value: rec.featured_media || 0, onChange: function (v) { edit({ featured_media: v }); } })
+      ) : null,
+      el('div', { className: 'chemlon-people-actions' },
+        el(c.Button, { variant: 'tertiary', icon: 'arrow-up-alt2', disabled: props.first, onClick: function () { props.onMove(-1); } }, 'Vyššie'),
+        el(c.Button, { variant: 'tertiary', icon: 'arrow-down-alt2', disabled: props.last, onClick: function () { props.onMove(1); } }, 'Nižšie'),
+        el(c.Button, { variant: 'tertiary', isDestructive: true, onClick: props.onRemove }, 'Odobrať z tejto stránky')
+      )
+    );
+  }
 
   function PeopleEditor(props) {
     var people = props.value || [];
-    var open = useState(people.length ? -1 : 0);
-    function update(i, key, v) {
-      var next = people.map(function (p, k) { if (k !== i) return p; var o = Object.assign({}, p); o[key] = v; return o; });
-      props.onChange(next);
-    }
+    var opened = useState(-1);
+    var fresh = useState('');
+    var busy = useState(false);
+    var all = useSelect(function (select) { return select('core').getEntityRecords('postType', PERSON, { per_page: 100, orderby: 'title', order: 'asc', status: 'publish' }); }, []) || [];
+    var here = people.map(function (p) { return p.id; });
+    function replace(i, row) { props.onChange(people.map(function (p, k) { return k === i ? row : p; })); }
     function move(i, d) {
       var j = i + d;
       if (j < 0 || j >= people.length) return;
       var next = people.slice(); var t = next[i]; next[i] = next[j]; next[j] = t;
+      opened[1](-1);
       props.onChange(next);
+    }
+    function add(id) {
+      if (!id || here.indexOf(id) >= 0) return;
+      opened[1](id);
+      props.onChange(people.concat([{ id: id, role: '' }]));
+    }
+    function create() {
+      var name = fresh[0].trim();
+      if (!name) return;
+      var same = all.filter(function (p) { return plainKey(titleOf(p)) === plainKey(name); })[0];
+      if (same) { fresh[1](''); add(same.id); return; }
+      busy[1](true);
+      wp.data.dispatch('core').saveEntityRecord('postType', PERSON, { title: name, status: 'publish' }).then(function (rec) {
+        busy[1](false);
+        if (rec && rec.id) { fresh[1](''); add(rec.id); }
+      }, function () { busy[1](false); });
     }
     return el('div', { className: 'chemlon-people-editor' },
       people.map(function (p, i) {
-        return el(c.PanelBody, { key: i, title: (p.name || 'Nová osoba') + (p.role ? ' – ' + p.role : ''), initialOpen: open[0] === i },
-          PEOPLE_FIELDS.map(function (f) {
-            if (f[2] === 'select') {
-              return el(c.SelectControl, { key: f[0], label: f[1], value: p[f[0]] || f[3][0].value, options: f[3], onChange: function (v) { update(i, f[0], v); }, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true });
-            }
-            var C = f[2] === 'textarea' ? c.TextareaControl : c.TextControl;
-            return el(C, { key: f[0], label: f[1], value: p[f[0]] || '', rows: f[0] === 'bio' ? 6 : undefined, onChange: function (v) { update(i, f[0], v); }, __nextHasNoMarginBottom: true });
-          }),
-          el(ImageField, { label: 'Fotka', min: 600, value: p.photo || 0, onChange: function (v) { update(i, 'photo', v); } }),
-          el('div', { className: 'chemlon-people-actions' },
-            el(c.Button, { variant: 'tertiary', icon: 'arrow-up-alt2', disabled: i === 0, onClick: function () { move(i, -1); } }, 'Vyššie'),
-            el(c.Button, { variant: 'tertiary', icon: 'arrow-down-alt2', disabled: i === people.length - 1, onClick: function () { move(i, 1); } }, 'Nižšie'),
-            el(c.Button, { variant: 'tertiary', isDestructive: true, onClick: function () { if (window.confirm('Odstrániť ' + (p.name || 'osobu') + '?')) props.onChange(people.filter(function (_, k) { return k !== i; })); } }, 'Odstrániť')
-          )
-        );
+        return el(PersonRow, {
+          key: (p.id || p.name) + '-' + i, row: p, first: i === 0, last: i === people.length - 1, initialOpen: !!p.id && opened[0] === p.id,
+          onRole: function (v) { replace(i, Object.assign({}, p, { role: v })); },
+          onMove: function (d) { move(i, d); },
+          onRemove: function () { props.onChange(people.filter(function (_, k) { return k !== i; })); }
+        });
       }),
-      el(c.Button, { variant: 'primary', className: 'chemlon-add-person', onClick: function () { props.onChange(people.concat([{ name: '', role: '', bio: '', since: '', points: '', phone: '', photo: 0, pos: 'hore' }])); open[1](people.length); } }, 'Pridať osobu')
+      el('div', { className: 'chemlon-add-person' },
+        el(c.ComboboxControl, { label: 'Pridať osobu zo zoznamu', value: null, options: all.filter(function (p) { return here.indexOf(p.id) < 0; }).map(function (p) { return { value: p.id, label: titleOf(p) }; }), onChange: function (v) { add(parseInt(v, 10)); }, __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }),
+        el(c.TextControl, { label: 'Alebo nová osoba – meno', value: fresh[0], onChange: fresh[1], __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }),
+        el(c.Button, { variant: 'primary', disabled: !fresh[0].trim() || busy[0], isBusy: busy[0], onClick: create }, 'Vytvoriť a pridať')
+      )
     );
+  }
+
+  /* The preview shows unsaved changes of the persons too. */
+  function PeoplePreview(props) {
+    var rows = props.attributes.people || [];
+    var people = useSelect(function (select) {
+      return JSON.stringify(rows.map(function (p) {
+        var rec = personRecord(select, p.id);
+        if (!rec) return p;
+        var m = rec.meta || {};
+        var live = { name: titleOf(rec), photo: rec.featured_media || 0, role: m[metaKey('role', true)] || m.chemlon_role || '', phone: m.chemlon_phone || '', pos: m.chemlon_pos || '' };
+        ['bio', 'since', 'points'].forEach(function (k) { live[k] = m[metaKey(k, true)] || m['chemlon_' + k] || ''; });
+        return { id: p.id, role: p.role || '', live: live };
+      }));
+    }, [rows]);
+    return el(ServerSideRender, Object.assign({}, props, { attributes: Object.assign({}, props.attributes, { people: JSON.parse(people) }) }));
   }
 
   Object.keys(config.blocks).forEach(function (id) {
@@ -195,7 +270,7 @@
         if (def.people) {
           panels.push(el(c.PanelBody, { key: 'people', title: 'Ľudia', initialOpen: true }, el(PeopleEditor, { value: a.people, onChange: function (v) { set({ people: v }); } })));
         }
-        var preview = el(c.Disabled, null, el(ServerSideRender, { block: name, attributes: a, httpMethod: 'POST', urlQueryArgs: postId ? { post_id: postId } : {} }));
+        var preview = el(c.Disabled, null, el(def.people ? PeoplePreview : ServerSideRender, { block: name, attributes: a, httpMethod: 'POST', urlQueryArgs: postId ? { post_id: postId } : {} }));
         return el('div', be.useBlockProps({ className: 'chemlon-block chemlon-block--' + id }),
           el(be.InspectorControls, null, panels),
           def.people && !(a.people || []).length ? el(c.Placeholder, { icon: def.icon, label: def.title, instructions: 'Ľudí pridáte v paneli vpravo (Nastavenia bloku → Ľudia).' }) : preview

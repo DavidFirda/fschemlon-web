@@ -154,7 +154,7 @@ function chemlon_block_defs(): array
             'title' => 'Pozvite nás',
             'icon' => 'megaphone',
             'layout' => 'section',
-            'edge' => 'cipka',
+            'edge' => 'rovno',
             'fields' => [
                 ['title', 'text', 'Nadpis', ''],
                 ['text', 'textarea', 'Text', ''],
@@ -272,7 +272,7 @@ function chemlon_block_attributes(array $def): array
 }
 
 add_action('init', function (): void {
-    wp_register_script('chemlon-blocks', CHEMLON_URL . 'assets/js/blocks.js', ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render', 'wp-data', 'wp-i18n'], CHEMLON_VERSION, true);
+    wp_register_script('chemlon-blocks', CHEMLON_URL . 'assets/js/blocks.js', ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render', 'wp-data', 'wp-core-data', 'wp-i18n'], CHEMLON_VERSION, true);
     $schema = [];
     foreach (chemlon_block_defs() as $id => $def) {
         $attrs = chemlon_block_attributes($def);
@@ -303,6 +303,10 @@ add_action('init', function (): void {
 });
 
 add_action('enqueue_block_editor_assets', function (): void {
+    // Persons have Slovak and English texts: the block edits those of the page's language.
+    $post = get_post();
+    $lang = chemlon_has_polylang() ? (string)(($post ? pll_get_post_language($post->ID) : '') ?: sanitize_key($_GET['new_lang'] ?? '')) : '';
+    wp_add_inline_script('chemlon-blocks', 'window.chemlonBlocks.lang = ' . wp_json_encode($lang === 'en' ? 'en' : 'sk') . ';', 'before');
     wp_enqueue_style('chemlon-blocks-editor', CHEMLON_URL . 'assets/css/blocks-editor.css', [], CHEMLON_VERSION);
 });
 

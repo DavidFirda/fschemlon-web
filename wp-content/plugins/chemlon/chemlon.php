@@ -20,7 +20,7 @@ define('CHEMLON_FILE', __FILE__);
 define('CHEMLON_URL', plugin_dir_url(__FILE__));
 
 foreach ([
-    'helpers', 'i18n', 'settings', 'icons', 'vysivka', 'qr', 'post-types', 'people', 'blocks', 'layout', 'shortcodes',
+    'helpers', 'i18n', 'settings', 'icons', 'vysivka', 'qr', 'post-types', 'people', 'persons', 'blocks', 'layout', 'shortcodes',
     'tickets/schema', 'tickets/hall', 'tickets/seats', 'tickets/orders', 'tickets/stripe', 'tickets/mail',
     'tickets/front', 'tickets/rest', 'tickets/cron', 'tickets/privacy',
     'hardening', 'images', 'import',

@@ -6,7 +6,7 @@
  * @var array $a @var array $def
  */
 defined('ABSPATH') || exit;
-$people = chemlon_people_clean((array)($a['people'] ?? []));
+$people = chemlon_people_clean(chemlon_people_rows((array)($a['people'] ?? [])));
 if (!$people) {
     return;
 }
@@ -15,7 +15,7 @@ $shape = chemlon_choice($a, $def, 'shape');
 $size = chemlon_choice($a, $def, 'size');
 $phoneUnder = !empty($a['phone_under']);
 $hid = 'ludia-' . wp_unique_id();
-$imgCtx = chemlon_img_ctx(['place' => 'Fotka osoby (blok Ľudia na tejto stránke)'] + $GLOBALS['chemlon_img_ctx']);
+$imgCtx = chemlon_img_ctx(['place' => 'Fotka osoby – zmeníte ju v menu Osoby, platí na celom webe'] + $GLOBALS['chemlon_img_ctx']);
 $photoSizes = $arrange === 'rad' ? '17vw' : ['mala' => '11rem', 'stredna' => '14rem', 'velka' => '18rem'][$size];
 ?>
 <section class="people-block" aria-labelledby="<?php echo esc_attr($hid); ?>" data-arrange="<?php echo esc_attr($arrange); ?>" data-shape="<?php echo esc_attr($shape); ?>" data-size="<?php echo esc_attr($size); ?>"<?php echo !empty($a['hover']) ? ' data-hover' : ''; ?>>

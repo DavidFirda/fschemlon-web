@@ -46,7 +46,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_setting('chemlon_nav_account', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_nav_account', ['section' => 'chemlon', 'label' => 'Odkaz „Prihlásiť sa / Môj účet“ v hlavičke', 'type' => 'checkbox',
         'description' => 'Ostatné odkazy v hlavičke upravíte v časti Menu (Hlavné menu).']);
-    $wp->add_setting('chemlon_nav_tickets', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp->add_setting('chemlon_nav_tickets', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_nav_tickets', ['section' => 'chemlon', 'label' => 'Červené tlačidlo „Vstupenky“ v hlavičke', 'type' => 'checkbox']);
     $wp->add_control('chemlon_theme_toggle', ['section' => 'chemlon', 'label' => 'Tlačidlo tmavého režimu v hlavičke', 'type' => 'checkbox']);
     $wp->add_setting('chemlon_header_socials', ['default' => 'logo', 'sanitize_callback' => fn($v) => in_array($v, ['logo', 'vpravo', 'menu'], true) ? $v : 'logo']);

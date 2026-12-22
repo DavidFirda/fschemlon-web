@@ -1,8 +1,8 @@
 <?php
 /**
  * People cards (block "Ľudia"): the ensemble's leaders, group leaders, contact persons, band members.
- * Every page keeps its own list, so one person can have a different role on different pages; the
- * English page has its own block with English roles.
+ * Who a person is comes from the shared record (persons.php); a page keeps the list, its order and the
+ * position under the name, so one person can have a different position on different pages.
  */
 
 defined('ABSPATH') || exit;

@@ -197,8 +197,8 @@ function chemlon_add_next_pages(): void
     }
 }
 
-/** The main menu in both languages gets back Program, O súbore, Zložky, Galéria and Kontakt (items added by hand stay, after them). */
-function chemlon_restore_main_menu(): void
+/** The main menu in both languages: O súbore, Program, Zložky, Galéria, Kontakt (items added by hand stay, after them). Missing ones come back unless $restore is false. */
+function chemlon_restore_main_menu(bool $restore = true): void
 {
     $locations = get_theme_mod('nav_menu_locations', []);
     $menus = ['sk' => (int)($locations['primary'] ?? 0)];
@@ -214,7 +214,7 @@ function chemlon_restore_main_menu(): void
         $items = (array)wp_get_nav_menu_items($menuId, ['post_status' => 'any']);
         $used = [];
         $pos = 1;
-        foreach (['program', 'o-subore', '#zlozky', 'galeria', 'kontakt'] as $key) {
+        foreach (['o-subore', 'program', '#zlozky', 'galeria', 'kontakt'] as $key) {
             $found = null;
             if ($key === '#zlozky') {
                 foreach ($items as $it) {
@@ -239,6 +239,8 @@ function chemlon_restore_main_menu(): void
             if ($found) {
                 wp_update_post(['ID' => (int)$found->ID, 'menu_order' => $pos]);
                 $used[] = (int)$found->ID;
+            } elseif (!$restore) {
+                continue;
             } elseif ($key === '#zlozky') {
                 $home = function_exists('pll_home_url') ? pll_home_url($lang) : home_url('/');
                 wp_update_nav_menu_item($menuId, 0, ['menu-item-title' => $lang === 'en' ? 'Groups' : 'Zložky', 'menu-item-url' => wp_make_link_relative($home) . '#zlozky', 'menu-item-type' => 'custom', 'menu-item-status' => 'publish', 'menu-item-position' => $pos]);
@@ -315,3 +317,47 @@ add_action('admin_init', function (): void {
         chemlon_refresh_download((int)$found[0], CHEMLON_IMPORT_DIR . '/na-stiahnutie/fschemlon-znacka.zip');
     }
 });
+
+/** The English menus made by the import get their places back when Polylang has none for English. */
+function chemlon_assign_english_menus(): void
+{
+    if (!function_exists('PLL') || !isset(PLL()->options) || !PLL()->model->get_language('en')) {
+        return;
+    }
+    $all = PLL()->options->get('nav_menus') ?: [];
+    $theme = get_stylesheet();
+    foreach (['primary' => 'Main menu', 'footer' => 'Footer – website', 'legal' => 'Footer – tickets and documents'] as $loc => $name) {
+        $menu = empty($all[$theme][$loc]['en']) ? wp_get_nav_menu_object($name) : false;
+        if ($menu) {
+            $all[$theme][$loc]['en'] = (int)$menu->term_id;
+        }
+    }
+    PLL()->options->set('nav_menus', $all);
+}
+
+/* As the ensemble wished on 22 Dec 2026: menu O súbore, Program, Zložky, Galéria, Kontakt, Môj účet without the
+   Vstupenky button, and the red section "Festival, mestské slávnosti…" with a straight edge. Once; then it is up to the editors. */
+add_action('admin_init', function (): void {
+    if ((int)get_option('chemlon_upgrade', 0) >= 20261222 || !current_user_can('edit_pages') || wp_doing_ajax()) {
+        return;
+    }
+    update_option('chemlon_upgrade', 20261222);
+    chemlon_assign_english_menus();
+    chemlon_restore_main_menu(false);
+    set_theme_mod('chemlon_nav_tickets', false);
+    global $wpdb;
+    foreach ($wpdb->get_results("SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status IN ('publish','draft','private') AND post_content LIKE '%wp:chemlon/pozvite%'") as $p) {
+        $blocks = parse_blocks($p->post_content);
+        $changed = false;
+        foreach ($blocks as &$b) {
+            if ($b['blockName'] === 'chemlon/pozvite' && ($b['attrs']['edge'] ?? '') === 'cipka') {
+                $b['attrs']['edge'] = 'rovno';
+                $changed = true;
+            }
+        }
+        unset($b);
+        if ($changed) {
+            wp_update_post(['ID' => (int)$p->ID, 'post_content' => wp_slash(serialize_blocks($blocks))]);
+        }
+    }
+}, 25);

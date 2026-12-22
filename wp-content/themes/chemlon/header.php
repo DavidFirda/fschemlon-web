@@ -31,7 +31,7 @@ $socialsAt = $ready && chemlon_theme_socials() ? (string)get_theme_mod('chemlon_
         if ($ready):
             $logged = is_user_logged_in(); ?>
           <?php if (get_theme_mod('chemlon_nav_account', true)): ?><li class="nav-account"><a href="<?php echo esc_url(chemlon_page_url('ucet')); ?>"<?php echo is_page(chemlon_page_id('ucet')) ? ' aria-current="page"' : ''; ?>><?php echo $logged ? esc_html__('Môj účet', 'chemlon') : esc_html__('Prihlásiť sa', 'chemlon'); ?></a></li><?php endif; ?>
-          <?php if (get_theme_mod('chemlon_nav_tickets', true)): ?><li class="nav-cta"><a class="btn btn--primary" href="<?php echo esc_url(chemlon_page_url('program')); ?>"><?php esc_html_e('Vstupenky', 'chemlon'); ?></a></li><?php endif; ?>
+          <?php if (get_theme_mod('chemlon_nav_tickets', false)): ?><li class="nav-cta"><a class="btn btn--primary" href="<?php echo esc_url(chemlon_page_url('program')); ?>"><?php esc_html_e('Vstupenky', 'chemlon'); ?></a></li><?php endif; ?>
         <?php endif; ?>
       </ul>
       <?php if ($ready): ?>

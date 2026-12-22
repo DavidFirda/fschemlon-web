@@ -21,6 +21,7 @@ class Chemlon_Import
     private array $pages = [];       // old slug => ['sk' => post id, 'en' => post id]
     private array $albums = [];      // old slug => ['sk' => id, 'en' => id]
     private bool $pll = false;
+    private array $persons = [];
 
     public function __construct(callable $log)
     {
@@ -53,6 +54,7 @@ class Chemlon_Import
         $this->import_settings();
         $this->import_media($dir . '/media');
         $this->import_downloads($dir . '/na-stiahnutie');
+        $this->import_persons();
         $this->import_pages();
         $this->import_programmes();
         $this->import_albums();
@@ -280,15 +282,33 @@ class Chemlon_Import
         return "<!-- wp:gallery {\"linkTo\":\"media\",\"sizeSlug\":\"large\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$inner\n</figure>\n<!-- /wp:gallery -->";
     }
 
-    /** People of a page in one language (old fields *_en become the English block). */
+    /** Persons with the data shown the same everywhere; existing ones are not rewritten. */
+    private function import_persons(): void
+    {
+        $new = 0;
+        foreach ((array)($this->data['persons'] ?? []) as $p) {
+            $id = chemlon_find_person($p['name']);
+            if (!$id) {
+                $id = chemlon_create_person(['photo' => $this->m($p['photo'] ?? null)] + $p);
+                $new++;
+            }
+            $this->persons[chemlon_person_key($p['name'])] = $id;
+        }
+        $this->log('Osoby: ' . count($this->persons) . ' (nové ' . $new . ').');
+    }
+
+    /** People of a page in one language: who, and the position there. */
     private function people(array $people, string $heading, string $lang): string
     {
         $rows = [];
         foreach ($people as $p) {
             $pick = fn(string $k) => $lang === 'en' && trim((string)($p[$k . '_en'] ?? '')) !== '' ? $p[$k . '_en'] : (string)($p[$k] ?? '');
-            $rows[] = ['name' => $p['name'], 'role' => $pick('role'), 'since' => $pick('since'), 'points' => $pick('points'), 'phone' => $p['phone'] ?? '', 'photo' => $this->m($p['photo'] ?? null)];
+            $id = $this->persons[chemlon_person_key($p['name'])] ?? 0;
+            if ($id) {
+                $rows[] = ['id' => $id, 'role' => $pick('role')];
+            }
         }
-        $phones = (bool)array_filter($rows, fn($r) => $r['phone'] !== '');
+        $phones = (bool)array_filter($people, fn($p) => !empty($p['phone_here']));
         return $this->block('chemlon/ludia', ['heading' => $heading, 'people' => $rows] + ($phones ? ['phone_under' => true] : []));
     }
 
@@ -582,7 +602,7 @@ class Chemlon_Import
     private function import_theme_defaults(): void
     {
         $saved = get_theme_mods() ?: [];
-        foreach (['chemlon_vzor' => 'kriziky', 'chemlon_footer_edge' => 'rovno', 'chemlon_nav_tickets' => true, 'chemlon_nav_account' => true, 'chemlon_footer_groups' => false] as $mod => $value) {
+        foreach (['chemlon_vzor' => 'kriziky', 'chemlon_footer_edge' => 'rovno', 'chemlon_nav_tickets' => false, 'chemlon_nav_account' => true, 'chemlon_footer_groups' => false] as $mod => $value) {
             if (!array_key_exists($mod, $saved)) {
                 set_theme_mod($mod, $value);
             }
@@ -596,7 +616,7 @@ class Chemlon_Import
         $theme = get_stylesheet();
         $defs = [
             // The footer shows Kontakt and Pre organizátorov in the Kontakt column (17 Dec 2026).
-            'primary' => ['Hlavné menu', 'Main menu', ['program', 'o-subore', '#zlozky', 'galeria', 'kontakt']],
+            'primary' => ['Hlavné menu', 'Main menu', ['o-subore', 'program', '#zlozky', 'galeria', 'kontakt']],
             'footer' => ['Pätička – web', 'Footer – website', ['kontakt', 'pre-organizatorov']],
             'legal' => ['Pätička – vstupenky a dokumenty', 'Footer – tickets and documents', ['ucet', 'reklamacia', 'obchodne-podmienky', 'ochrana-osobnych-udajov', 'cookies', 'reklamacny-poriadok']],
         ];

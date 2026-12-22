@@ -159,7 +159,7 @@
             "id": "invite",
             "on": true,
             "v": "",
-            "e": "čipka"
+            "e": "rovno"
         },
         {
             "id": "anniversary",
@@ -422,6 +422,162 @@
             "sort": 0
         }
     ],
+    "persons": [
+        {
+            "name": "doc. Vladimír Marušin, ArtD.",
+            "role": "Choreograf a tanečný pedagóg",
+            "role_en": "Choreographer and dance teacher",
+            "since": "Spolupráca od roku 2008",
+            "since_en": "Working with us since 2008",
+            "points": "Jeho choreografie určujú umelecký rukopis Chemlonu.\nAutor programu Živosť, radosť, veselosť.",
+            "points_en": "His choreographies shape Chemlon’s artistic style.\nAuthor of the programme Živosť, radosť, veselosť.",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Mgr. Miroslav Kerekanič",
+            "role": "Umelecký vedúci",
+            "role_en": "Artistic director",
+            "since": "Od roku 1992",
+            "since_en": "Since 1992",
+            "points": "Zakladateľ ľudovej hudby Sokolej (1992)\nZakladateľ mužskej speváckej skupiny Hačure (1999)\nZakladateľ detského folklórneho súboru Chemloňáčik (2001)\nZakladateľ dievčenskej speváckej skupiny Bosoročky (2015)",
+            "points_en": "Founder of the Sokolej folk band (1992)\nFounder of the Hačure male singing group (1999)\nFounder of the Chemloňáčik children’s folk ensemble (2001)\nFounder of the Bosoročky female singing group (2015)",
+            "phone": "+421 915 704 567",
+            "photo": 29
+        },
+        {
+            "name": "Ladislav Ferík",
+            "role": "Výkonný riaditeľ",
+            "role_en": "Executive director",
+            "since": "Od roku 1999",
+            "since_en": "Since 1999",
+            "points": "Tanečník FS Chemlon v rokoch 1972 – 1979.\nV rokoch 1979 – 1980 vedúci tanečnej zložky.\nOd roku 2001 spieva v mužskej speváckej skupine Hačure.",
+            "points_en": "Dancer of FS Chemlon from 1972 to 1979.\nLeader of the dance company in 1979 – 1980.\nHas sung in the Hačure male singing group since 2001.",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Anna Marušinová",
+            "role": "Tanečná pedagogička",
+            "role_en": "Dance teacher",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Bc. Michal Gnip, DiS. art.",
+            "role": "Tanečný pedagóg, vedúci tanečnej zložky",
+            "role_en": "Dance teacher, leader of the dance company",
+            "since": "",
+            "since_en": "",
+            "points": "Tanečný pedagóg a vedúci tanečnej zložky FS Chemlon.\nUmelecký vedúci DFS Chemloňáčik.",
+            "points_en": "Dance teacher and leader of the FS Chemlon dance company.\nArtistic director of DFS Chemloňáčik.",
+            "phone": "+421 915 415 887",
+            "photo": null
+        },
+        {
+            "name": "Ľudovít Džubák",
+            "role": "Vedúci MSS Hačure",
+            "role_en": "Leader of MSS Hačure",
+            "since": "",
+            "since_en": "",
+            "points": "Spieva od mala – k spevu ho priviedol otec Albert.\nSólista FS Chemlon a vedúci MSS Hačure.\nLaureát festivalov Zempľin špiva a Spevy môjho rodu.\nSpieval na medzinárodných festivaloch v Aténach a Paríži.\nV roku 2016 vydal profilové CD Dolu našim valaľikom.",
+            "points_en": "Has sung since childhood – his father Albert led him to it.\nSoloist of FS Chemlon and leader of MSS Hačure.\nLaureate of the festivals Zempľin špiva and Spevy môjho rodu.\nHas sung at international festivals in Athens and Paris.\nReleased his solo album Dolu našim valaľikom in 2016.",
+            "phone": "+421 907 956 406",
+            "photo": 30
+        },
+        {
+            "name": "Bc. Daniela Kerekaničová",
+            "role": "Vedúca speváckej skupiny",
+            "role_en": "Leader of the singing group",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Mgr. art. Vierka Hajduková",
+            "role": "Husle",
+            "role_en": "Violin",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Štefan Galik",
+            "role": "Husle",
+            "role_en": "Violin",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Mgr. Vitalina Hotra",
+            "role": "Husle",
+            "role_en": "Violin",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Mgr. Miroslav Dzijak",
+            "role": "Kontrabas",
+            "role_en": "Double bass",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Michal Hajduk",
+            "role": "Kontrabas",
+            "role_en": "Double bass",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Mykhaylo Zakhariya",
+            "role": "Cimbal",
+            "role_en": "Cimbalom",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "",
+            "photo": null
+        },
+        {
+            "name": "Natália Bošková",
+            "role": "Krojovňa, požičiavanie krojov a čepenie",
+            "role_en": "Costume room, costume hire and bridal capping",
+            "since": "",
+            "since_en": "",
+            "points": "",
+            "points_en": "",
+            "phone": "+421 905 589 711",
+            "photo": null
+        }
+    ],
     "pages": [
         {
             "id": 1,
@@ -442,57 +598,27 @@
                 {
                     "name": "doc. Vladimír Marušin, ArtD.",
                     "role": "Choreograf a tanečný pedagóg",
-                    "role_en": "Choreographer and dance teacher",
-                    "since": "Spolupráca od roku 2008",
-                    "since_en": "Working with us since 2008",
-                    "points": "Jeho choreografie určujú umelecký rukopis Chemlonu.\nAutor programu Živosť, radosť, veselosť.",
-                    "points_en": "His choreographies shape Chemlon’s artistic style.\nAuthor of the programme Živosť, radosť, veselosť.",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Choreographer and dance teacher"
                 },
                 {
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Umelecký vedúci",
-                    "role_en": "Artistic director",
-                    "since": "Od roku 1992",
-                    "since_en": "Since 1992",
-                    "points": "Zakladateľ ľudovej hudby Sokolej (1992)\nZakladateľ mužskej speváckej skupiny Hačure (1999)\nZakladateľ detského folklórneho súboru Chemloňáčik (2001)\nZakladateľ dievčenskej speváckej skupiny Bosoročky (2015)",
-                    "points_en": "Founder of the Sokolej folk band (1992)\nFounder of the Hačure male singing group (1999)\nFounder of the Chemloňáčik children’s folk ensemble (2001)\nFounder of the Bosoročky female singing group (2015)",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Artistic director"
                 },
                 {
                     "name": "Ladislav Ferík",
                     "role": "Výkonný riaditeľ",
-                    "role_en": "Executive director",
-                    "since": "Od roku 1999",
-                    "since_en": "Since 1999",
-                    "points": "Tanečník FS Chemlon v rokoch 1972 – 1979.\nV rokoch 1979 – 1980 vedúci tanečnej zložky.\nOd roku 2001 spieva v mužskej speváckej skupine Hačure.",
-                    "points_en": "Dancer of FS Chemlon from 1972 to 1979.\nLeader of the dance company in 1979 – 1980.\nHas sung in the Hačure male singing group since 2001.",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Executive director"
                 },
                 {
                     "name": "Anna Marušinová",
                     "role": "Tanečná pedagogička",
-                    "role_en": "Dance teacher",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Dance teacher"
                 },
                 {
                     "name": "Bc. Michal Gnip, DiS. art.",
                     "role": "Tanečný pedagóg, vedúci tanečnej zložky",
-                    "role_en": "Dance teacher, leader of the dance company",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Umelecký vedúci DFS Chemloňáčik.",
-                    "points_en": "Artistic director of DFS Chemloňáčik.",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Dance teacher, leader of the dance company"
                 }
             ],
             "people_title": "Umelecké vedenie",
@@ -562,13 +688,7 @@
                 {
                     "name": "Bc. Michal Gnip, DiS. art.",
                     "role": "Umelecký vedúci DFS Chemloňáčik",
-                    "role_en": "Artistic director of DFS Chemloňáčik",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Tanečný pedagóg a vedúci tanečnej zložky FS Chemlon.",
-                    "points_en": "Dance teacher and leader of the FS Chemlon dance company.",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Artistic director of DFS Chemloňáčik"
                 }
             ],
             "people_title": "Kto Chemloňáčik vedie",
@@ -593,24 +713,12 @@
                 {
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Umelecký šéf, hudobný sprievod a úprava piesní",
-                    "role_en": "Artistic director, accompaniment and song arrangements",
-                    "since": "Od roku 1999",
-                    "since_en": "Since 1999",
-                    "points": "Skupinu založil v roku 1999.\nVedie aj ľudovú hudbu Sokolej, ktorá Hačure sprevádza.",
-                    "points_en": "Founded the group in 1999.\nAlso leads the Sokolej folk band that accompanies Hačure.",
-                    "phone": "",
-                    "photo": 29
+                    "role_en": "Artistic director, accompaniment and song arrangements"
                 },
                 {
                     "name": "Ľudovít Džubák",
                     "role": "Vedúci skupiny",
-                    "role_en": "Group leader",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Spieva od mala – k spevu ho priviedol otec Albert.\nSólista FS Chemlon a vedúci MSS Hačure.\nLaureát festivalov Zempľin špiva a Spevy môjho rodu.\nSpieval na medzinárodných festivaloch v Aténach a Paríži.\nV roku 2016 vydal profilové CD Dolu našim valaľikom.",
-                    "points_en": "Has sung since childhood – his father Albert led him to it.\nSoloist of FS Chemlon and leader of MSS Hačure.\nLaureate of the festivals Zempľin špiva and Spevy môjho rodu.\nHas sung at international festivals in Athens and Paris.\nReleased his solo album Dolu našim valaľikom in 2016.",
-                    "phone": "",
-                    "photo": 30
+                    "role_en": "Group leader"
                 }
             ],
             "people_title": "Vedenie skupiny",
@@ -635,24 +743,12 @@
                 {
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Umelecký vedúci",
-                    "role_en": "Artistic director",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Skupinu založil v roku 2015.",
-                    "points_en": "Founded the group in 2015.",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Artistic director"
                 },
                 {
                     "name": "Daniela Kerekaničová",
                     "role": "Vedúca speváckej skupiny",
-                    "role_en": "Leader of the singing group",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Leader of the singing group"
                 }
             ],
             "people_title": "Vedenie skupiny",
@@ -677,90 +773,42 @@
                 {
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Vedúci, akordeón",
-                    "role_en": "Leader, accordion",
-                    "since": "Od roku 1992",
-                    "since_en": "Since 1992",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Leader, accordion"
                 },
                 {
                     "name": "Mgr. art. Vierka Hajduková",
                     "role": "Husle",
-                    "role_en": "Violin",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Violin"
                 },
                 {
                     "name": "Štefan Galik",
                     "role": "Husle",
-                    "role_en": "Violin",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Violin"
                 },
                 {
                     "name": "Bc. Daniela Kerekaničová",
                     "role": "Husle",
-                    "role_en": "Violin",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Violin"
                 },
                 {
                     "name": "Mgr. Vitalina Hotra",
                     "role": "Husle",
-                    "role_en": "Violin",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Violin"
                 },
                 {
                     "name": "Mgr. Miroslav Dzijak",
                     "role": "Kontrabas",
-                    "role_en": "Double bass",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Double bass"
                 },
                 {
                     "name": "Michal Hajduk",
                     "role": "Kontrabas",
-                    "role_en": "Double bass",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Double bass"
                 },
                 {
                     "name": "Mykhaylo Zakhariya",
                     "role": "Cimbal",
-                    "role_en": "Cimbalom",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "",
-                    "photo": null
+                    "role_en": "Cimbalom"
                 }
             ],
             "people_title": "Zostava",
@@ -812,8 +860,8 @@
             "title_en": "Contact",
             "lead": "Napíšte nám alebo zavolajte. Radi odpovieme na otázky o vystúpeniach, vstupenkách aj členstve.",
             "lead_en": "Write to us or call. We are happy to answer questions about performances, tickets and membership.",
-            "content": "<!-- wp:paragraph -->\n<p><strong>[chemlon_udaj kluc=\"org_name\"]</strong><br>[chemlon_udaj kluc=\"org_address\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]<br>Telefón: [chemlon_udaj kluc=\"org_phone\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>IČO: [chemlon_udaj kluc=\"org_ico\"]<br>@@ludia@@<br>Otázky k objednávkam vstupeniek nám píšte s číslom objednávky. Reklamácie môžete podať aj cez <a href=\"/reklamacia\">formulár</a>.</p>\n<!-- /wp:paragraph -->",
-            "content_en": "<!-- wp:paragraph -->\n<p><strong>[chemlon_udaj kluc=\"org_name\"]</strong><br>[chemlon_udaj kluc=\"org_address\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]<br>Phone: [chemlon_udaj kluc=\"org_phone\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Company ID (IČO): [chemlon_udaj kluc=\"org_ico\"]<br>@@ludia@@<br>Please include your order number with any questions about tickets. Complaints can also be submitted through the <a href=\"/reklamacia\">form</a>.</p>\n<!-- /wp:paragraph -->",
+            "content": "<!-- wp:paragraph -->\n<p><strong>[chemlon_udaj kluc=\"org_name\"]</strong><br>[chemlon_udaj kluc=\"org_address\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]<br>Telefón: [chemlon_udaj kluc=\"org_phone\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>IČO: [chemlon_udaj kluc=\"org_ico\"]</p>\n<!-- /wp:paragraph -->\n\n@@ludia@@\n\n<!-- wp:paragraph -->\n<p>Otázky k objednávkam vstupeniek nám píšte s číslom objednávky. Reklamácie môžete podať aj cez <a href=\"/reklamacia\">formulár</a>.</p>\n<!-- /wp:paragraph -->",
+            "content_en": "<!-- wp:paragraph -->\n<p><strong>[chemlon_udaj kluc=\"org_name\"]</strong><br>[chemlon_udaj kluc=\"org_address\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]<br>Phone: [chemlon_udaj kluc=\"org_phone\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Company ID (IČO): [chemlon_udaj kluc=\"org_ico\"]</p>\n<!-- /wp:paragraph -->\n\n@@ludia@@\n\n<!-- wp:paragraph -->\n<p>Please include your order number with any questions about tickets. Complaints can also be submitted through the <a href=\"/reklamacia\">form</a>.</p>\n<!-- /wp:paragraph -->",
             "image": null,
             "gallery": [],
             "sort": 9,
@@ -824,45 +872,25 @@
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Umelecký vedúci",
                     "role_en": "Artistic director",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "+421 915 704 567",
-                    "photo": null
+                    "phone_here": true
                 },
                 {
                     "name": "Ľudovít Džubák",
                     "role": "Vedúci MSS Hačure",
                     "role_en": "Leader of MSS Hačure",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "+421 907 956 406",
-                    "photo": null
+                    "phone_here": true
                 },
                 {
                     "name": "Michal Gnip",
                     "role": "Asistent tanca",
                     "role_en": "Dance assistant",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "+421 915 415 887",
-                    "photo": null
+                    "phone_here": true
                 },
                 {
                     "name": "Natália Bošková",
                     "role": "Krojovňa, požičiavanie krojov a čepenie",
                     "role_en": "Costume room, costume hire and bridal capping",
-                    "since": "",
-                    "since_en": "",
-                    "points": "",
-                    "points_en": "",
-                    "phone": "+421 905 589 711",
-                    "photo": null
+                    "phone_here": true
                 }
             ],
             "people_title": "Kontaktné osoby",
@@ -952,8 +980,8 @@
             "title_en": "For organisers",
             "lead": "Pozývate folklórny súbor na festival alebo podujatie? Všetko potrebné nájdete na jednom mieste.",
             "lead_en": "Inviting a Slovak folk ensemble to your festival? Here is everything you need in one place.",
-            "content": "<!-- wp:paragraph -->\n<p>Folklórny súbor Chemlon z Humenného prináša na javisko piesne a tance severovýchodného Slovenska – zemplínske, rusínske a sotácke. Za viac ako päťdesiat rokov sme vystupovali na festivaloch v 25 krajinách, od Portugalska po Egypt a USA.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Programy</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@programy@@<br>Program prispôsobíme priestoru aj času, ktorý máte – od krátkeho vstupu po celovečerný koncert so živou ľudovou hudbou.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Na stiahnutie</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-znacka.zip\">Logá súboru (SVG a PNG)</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-fotky.zip\">Fotky pre médiá a plagáty</a></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Krátky popis súboru na kopírovanie</h2>\n<!-- /wp:heading -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Folklórny súbor Chemlon z Humenného (Slovensko) vznikol v roku 1971. Prináša na javisko tance, piesne a hudbu stredného a horného Zemplína – zemplínske, rusínske a sotácke tradície. Súbor tvorí tanečná zložka, ľudová hudba Sokolej a spevácke skupiny Hačure a Bosoročky; vystupoval v 25 krajinách sveta.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Kontakt</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@ludia@@<br>E-mail: [chemlon_udaj kluc=\"org_email\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Napíšte nám termín, miesto a typ podujatia. Pošleme vám návrh programu, technické požiadavky a počet účinkujúcich.</p>\n<!-- /wp:paragraph -->",
-            "content_en": "<!-- wp:paragraph -->\n<p>The Chemlon Folk Ensemble from Humenné brings the songs and dances of north-eastern Slovakia to the stage – the Zemplín, Rusyn and Sotak traditions. In more than fifty years we have performed at festivals in 25 countries, from Portugal to Egypt and the USA.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Programmes</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@programy@@<br>We adapt the programme to your stage and timing – from a short appearance to a full-evening concert with live folk music.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Downloads</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-znacka.zip\">Ensemble logos (SVG and PNG)</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-fotky.zip\">Photos for press and posters</a></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Short description to copy</h2>\n<!-- /wp:heading -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>The Chemlon Folk Ensemble from Humenné, Slovakia, was founded in 1971. It brings to the stage the dances, songs and music of central and upper Zemplín – Zemplín, Rusyn and Sotak traditions. The ensemble consists of a dance company, the Sokolej folk band and the Hačure and Bosoročky singing groups, and has performed in 25 countries.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Contact</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@ludia@@<br>E-mail: [chemlon_udaj kluc=\"org_email\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Send us the date, place and kind of event. We will reply with a programme proposal, technical requirements and the number of performers.</p>\n<!-- /wp:paragraph -->",
+            "content": "<!-- wp:paragraph -->\n<p>Folklórny súbor Chemlon z Humenného prináša na javisko piesne a tance severovýchodného Slovenska – zemplínske, rusínske a sotácke. Za viac ako päťdesiat rokov sme vystupovali na festivaloch v 25 krajinách, od Portugalska po Egypt a USA.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Programy</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@programy@@<br>Program prispôsobíme priestoru aj času, ktorý máte – od krátkeho vstupu po celovečerný koncert so živou ľudovou hudbou.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Na stiahnutie</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-znacka.zip\">Logá súboru (SVG a PNG)</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-fotky.zip\">Fotky pre médiá a plagáty</a></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Krátky popis súboru na kopírovanie</h2>\n<!-- /wp:heading -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>Folklórny súbor Chemlon z Humenného (Slovensko) vznikol v roku 1971. Prináša na javisko tance, piesne a hudbu stredného a horného Zemplína – zemplínske, rusínske a sotácke tradície. Súbor tvorí tanečná zložka, ľudová hudba Sokolej a spevácke skupiny Hačure a Bosoročky; vystupoval v 25 krajinách sveta.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Kontakt</h2>\n<!-- /wp:heading -->\n\n@@ludia@@\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Napíšte nám termín, miesto a typ podujatia. Pošleme vám návrh programu, technické požiadavky a počet účinkujúcich.</p>\n<!-- /wp:paragraph -->",
+            "content_en": "<!-- wp:paragraph -->\n<p>The Chemlon Folk Ensemble from Humenné brings the songs and dances of north-eastern Slovakia to the stage – the Zemplín, Rusyn and Sotak traditions. In more than fifty years we have performed at festivals in 25 countries, from Portugal to Egypt and the USA.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Programmes</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>@@programy@@<br>We adapt the programme to your stage and timing – from a short appearance to a full-evening concert with live folk music.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Downloads</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-znacka.zip\">Ensemble logos (SVG and PNG)</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"/znacka/fschemlon-fotky.zip\">Photos for press and posters</a></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Short description to copy</h2>\n<!-- /wp:heading -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>The Chemlon Folk Ensemble from Humenné, Slovakia, was founded in 1971. It brings to the stage the dances, songs and music of central and upper Zemplín – Zemplín, Rusyn and Sotak traditions. The ensemble consists of a dance company, the Sokolej folk band and the Hačure and Bosoročky singing groups, and has performed in 25 countries.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Contact</h2>\n<!-- /wp:heading -->\n\n@@ludia@@\n\n<!-- wp:paragraph -->\n<p>E-mail: [chemlon_udaj kluc=\"org_email\"]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Send us the date, place and kind of event. We will reply with a programme proposal, technical requirements and the number of performers.</p>\n<!-- /wp:paragraph -->",
             "image": 26,
             "gallery": [],
             "sort": 20,
@@ -964,23 +992,13 @@
                     "name": "Mgr. Miroslav Kerekanič",
                     "role": "Umelecký vedúci",
                     "role_en": "Artistic director",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Programy, termíny a technické požiadavky.",
-                    "points_en": "Programmes, dates and technical requirements.",
-                    "phone": "+421 915 704 567",
-                    "photo": 29
+                    "phone_here": true
                 },
                 {
                     "name": "Ľudovít Džubák",
                     "role": "Vedúci MSS Hačure",
                     "role_en": "Leader of MSS Hačure",
-                    "since": "",
-                    "since_en": "",
-                    "points": "Vystúpenia mužskej speváckej skupiny Hačure.",
-                    "points_en": "Performances of the Hačure male singing group.",
-                    "phone": "+421 907 956 406",
-                    "photo": 30
+                    "phone_here": true
                 }
             ],
             "people_title": "",
