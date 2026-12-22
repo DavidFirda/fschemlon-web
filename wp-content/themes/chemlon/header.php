@@ -20,7 +20,7 @@ $socialsAt = $ready && chemlon_theme_socials() ? (string)get_theme_mod('chemlon_
 <header class="site-header<?php echo chemlon_theme_hero_header() ? ' is-over-hero' : ''; ?>" id="site-header">
   <div class="wrap header-inner socials-<?php echo esc_attr($socialsAt); ?>">
     <a class="brand" href="<?php echo esc_url(chemlon_theme_home()); ?>" aria-label="<?php echo esc_attr(sprintf(__('%s, úvodná stránka', 'chemlon'), get_bloginfo('name'))); ?>">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <?php echo chemlon_theme_logo('brand-mark'); ?>
     </a>
     <?php if ($socialsAt === 'logo') { chemlon_theme_header_socials('logo'); } ?>
     <nav class="main-nav" id="hlavne-menu" aria-label="<?php esc_attr_e('Hlavné menu', 'chemlon'); ?>">

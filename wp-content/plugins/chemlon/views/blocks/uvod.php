@@ -28,7 +28,7 @@ $count = count($slides);
       <?php if ($a['logo']):
           $logo = wp_attachment_is_image((int)$a['logo_image']) ? (int)$a['logo_image'] : 0; ?>
         <?php if ($logo): ?><span class="hero-logo hero-logo--image"><?php echo chemlon_img($logo, 'medium_large', '20rem', '', false); ?></span>
-        <?php else: ?><span class="hero-logo" aria-hidden="true"></span><?php endif; ?>
+        <?php else: echo function_exists('chemlon_theme_logo') ? chemlon_theme_logo('hero-logo') : ''; endif; ?>
       <?php endif; ?>
       <h1 id="hero-h"><span class="sr-only"><?php echo esc_html(get_bloginfo('name')); ?>: </span><?php echo chemlon_accent($a['title']); ?></h1>
       <?php if (trim($a['text']) !== ''): ?><p class="hero-lead"><?php echo esc_html($a['text']); ?></p><?php endif; ?>

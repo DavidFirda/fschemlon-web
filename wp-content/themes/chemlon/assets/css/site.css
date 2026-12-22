@@ -282,7 +282,15 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
   -webkit-mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat;
   transition: transform .34s var(--ease-out); }
 .brand:hover .brand-mark { transform: scale(1.03) rotate(-.6deg); }
-@media (forced-colors: active) { .brand-mark { background: CanvasText; forced-color-adjust: none; } }
+/* Built-in logo (SVG): lettering in currentColor, the boot in its own colours – light lines on photos and in the dark mode */
+:is(.brand-mark, .hero-logo, .footer-logo).logo-svg { --cizma-linka: #3F4040; --cizma-pas: #DA3832; --cizma-pero: #758EC4; --cizma-kvety: #FFFFFF; height: auto; overflow: visible; background: none; -webkit-mask: none; mask: none; }
+:is(.hero-logo, .footer-logo).logo-svg, :root[data-theme="dark"] .logo-svg, .has-hero-header:not(.menu-open) .is-over-hero .logo-svg { --cizma-linka: #FFFFFF; --cizma-pas: #E2402F; --cizma-pero: #9DB4E4; }
+.brand-mark.logo-svg { width: auto; height: clamp(2.9rem, 2.35rem + 1.7vw, 3.7rem); aspect-ratio: auto; }
+@media (max-width: 389px) { .brand-mark.logo-svg { width: calc(100vw - 12.7rem); height: auto; } }
+.brand-mark.logo-svg--napis { height: clamp(2.15rem, 1.75rem + 1.4vw, 2.9rem); }
+.hero-logo.logo-svg { width: clamp(13rem, 9rem + 10vw, 21rem); aspect-ratio: auto; color: #FFFFFF; }
+.footer-logo.logo-svg { width: min(17rem, 90%); aspect-ratio: auto; color: #E8EEF9; }
+@media (forced-colors: active) { .brand-mark:not(.logo-svg) { background: CanvasText; forced-color-adjust: none; } }
 .brand-logo { height: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem); width: auto; }
 .brand-years { display: inline-block; padding: .22rem .62rem; border-radius: 999px; background: var(--action); color: #FFFFFF; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.4rem; }
@@ -309,6 +317,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
   .header-inner { gap: .9rem; }
   .main-nav ul { gap: 1rem; }
   .header-socials--logo { padding-left: .5rem; }
+  .brand-mark.logo-svg:not(.logo-svg--napis) { height: 3rem; }
   .header-socials a { width: 36px; }
 }
 .lang-switch { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 .6rem; flex: none; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out); }
@@ -506,7 +515,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .shows-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 /* ---------- About & numbers ---------- */
-.about { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
 @media (min-width: 960px) { .about { grid-template-columns: 1.05fr .95fr; } }
 .about-copy h2 { margin-bottom: 1.5rem; }
 .about-lead { font-size: var(--t-large); line-height: 1.55; color: var(--ink); max-width: 38rem; }
@@ -566,7 +575,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .group:hover .group-more .ikona--sipka { transform: translateX(5px); }
 
 /* ---------- Children: the way from the art school to the ensemble ---------- */
-.kids-grid { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.kids-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
 @media (min-width: 960px) { .kids-grid { grid-template-columns: .9fr 1.1fr; } }
 .kids-visual { position: relative; }
 .kids-photo { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--shadow-3); }
@@ -724,7 +733,7 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .footer-mail { margin: 0 0 .35rem; }
 .footer-contact .footer-links { margin-top: .25rem; }
 .footer-logo { display: block; width: min(14rem, 80%); aspect-ratio: var(--logo-ratio, 1908 / 468); background: #E8EEF9; -webkit-mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; mask: var(--logo-mask, url("../img/logo-chemlon.svg")) left center / contain no-repeat; }
-@media (forced-colors: active) { .footer-logo { background: CanvasText; forced-color-adjust: none; } }
+@media (forced-colors: active) { .footer-logo:not(.logo-svg) { background: CanvasText; forced-color-adjust: none; } }
 .footer-logo-img { max-height: 4rem; width: auto; }
 .footer-claim { margin: 1.25rem 0 1.25rem; max-width: 24rem; font-family: var(--display); font-style: italic; font-size: var(--t-large); line-height: 1.35; color: #FFFFFF; font-variation-settings: "SOFT" 30, "WONK" 1; }
 .site-footer .footer-social { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; color: var(--safran); }
@@ -742,13 +751,13 @@ a:hover .arrow, .btn:hover .arrow { transform: translateX(4px); }
 .footer-langs a[aria-current] { color: var(--safran); font-weight: 600; }
 
 /* ---------- Page heads ---------- */
-.page-head { position: relative; overflow: hidden; background: var(--tint); padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(2.5rem, 1.5rem + 3vw, 4.25rem); }
+.page-head { position: relative; overflow: hidden; background: var(--tint); padding-block: calc(var(--header-h) + clamp(2.25rem, 1.5rem + 3.5vw, 5rem)) clamp(2.5rem, 1.5rem + 3vw, 4.25rem); }
 .page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--pas-h); background-color: var(--ornament); opacity: .3;
   -webkit-mask: var(--pas-img) 0 50% / var(--pas-w) var(--pas-h) repeat-x; mask: var(--pas-img) 0 50% / var(--pas-w) var(--pas-h) repeat-x; }
 .page-head > .wrap { position: relative; padding-bottom: 1rem; }
 .page-head h1 { margin-bottom: .4em; max-width: 18ch; }
 .page-head .lead { margin-bottom: 0; }
-.page-head--compact { padding-block: clamp(2.25rem, 1.5rem + 3vw, 3.75rem) clamp(2rem, 1.25rem + 2vw, 3rem); }
+.page-head--compact { padding-block: calc(var(--header-h) + clamp(1.75rem, 1.25rem + 2.5vw, 3.25rem)) clamp(2rem, 1.25rem + 2vw, 3rem); }
 .page-head--compact h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); }
 .page-head--light { background: var(--bg); }
 .cover { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(26rem, 72svh, 48rem); overflow: hidden; background: var(--modra-noc); color: #FFFFFF; }

@@ -17,7 +17,7 @@ add_action('after_setup_theme', function (): void {
     add_theme_support('post-thumbnails');
     add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets']);
     add_theme_support('responsive-embeds');
-    // Logo: Vzhľad → Prispôsobiť → Identita webu. Without one, the built-in "Chemlon" wordmark is used.
+    // Logo: Vzhľad → Prispôsobiť → Identita webu. Without one, the built-in logo is used (boot with the hat + "Chemlon").
     add_theme_support('custom-logo', ['flex-width' => true, 'flex-height' => true, 'unlink-homepage-logo' => true]);
     add_theme_support('editor-styles');
     add_editor_style(['assets/css/site.css', 'assets/css/editor.css']);
@@ -85,6 +85,30 @@ function chemlon_theme_logo_url(): array
     }
     $src = wp_get_attachment_image_src($id, 'full');
     return $src ? ['url' => $src[0], 'w' => (int)$src[1], 'h' => (int)$src[2]] : [];
+}
+
+/**
+ * The logo as HTML: the built-in one is an SVG whose colours come from the CSS (blue lettering on light
+ * pages, white on photos; the boot in its own colours). An uploaded logo is a mask, see above.
+ * Each file assets/img/logo-*.svg holds one symbol „logo“; its parts read --cizma-* and currentColor.
+ */
+function chemlon_theme_logo(string $class, string $label = ''): string
+{
+    $aria = $label !== '' ? ' role="img" aria-label="' . esc_attr($label) . '"' : ' aria-hidden="true"';
+    if (chemlon_theme_logo_url()) {
+        return '<span class="' . esc_attr($class) . '"' . $aria . '></span>';
+    }
+    $style = chemlon_theme_logo_style();
+    [$w, $h] = $style === 'napis' ? [1945, 468] : [2576, 660];
+    $src = get_template_directory_uri() . '/assets/img/logo-' . $style . '.svg?v=6#logo';
+    return '<svg class="' . esc_attr($class . ' logo-svg logo-svg--' . $style) . '" width="' . $w . '" height="' . $h . '" viewBox="0 0 ' . $w . ' ' . $h . '"' . $aria . ' focusable="false"><use href="' . esc_url($src) . '"/></svg>';
+}
+
+/** Built-in logo: farebne (coloured boot), jednofarebne (boot in the colour of the lettering), napis (lettering only). */
+function chemlon_theme_logo_style(): string
+{
+    $style = (string)get_theme_mod('chemlon_logo_style', 'farebne');
+    return in_array($style, ['farebne', 'jednofarebne', 'napis'], true) ? $style : 'farebne';
 }
 
 function chemlon_theme_logo_css(): void
@@ -172,8 +196,8 @@ add_action('login_enqueue_scripts', function (): void {
     $logo = esc_url($own ? $own['url'] : get_template_directory_uri() . '/assets/img/logo-chemlon.svg');
     echo '<style>
       body.login { background: #FBF7F0; font-family: "Instrument Sans", system-ui, sans-serif; }
-      .login h1 a { background: none; width: auto; height: 64px; margin: 0 auto 1.5rem; text-indent: 0; overflow: hidden; font-size: 0; }
-      .login h1 a::before { content: ""; display: block; width: 260px; height: 64px; margin: 0 auto; background: #0045A4; -webkit-mask: url("' . $logo . '") center / contain no-repeat; mask: url("' . $logo . '") center / contain no-repeat; }
+      body.login h1 a, body.login .wp-login-logo a { background: none; display: block; width: auto; height: 78px; margin: 0 auto 1.5rem; text-indent: 0; overflow: hidden; font-size: 0; }
+      body.login h1 a::before { content: ""; display: block; width: 300px; height: 78px; margin: 0 auto; background: #0045A4; -webkit-mask: url("' . $logo . '") center / contain no-repeat; mask: url("' . $logo . '") center / contain no-repeat; }
       .login form { border-radius: 14px; border-color: #E5DACB; box-shadow: none; }
       .wp-core-ui .button-primary { background: #DE2410; border-color: #DE2410; border-radius: 999px; }
       .wp-core-ui .button-primary:hover, .wp-core-ui .button-primary:focus { background: #B81C0B; border-color: #B81C0B; }

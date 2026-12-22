@@ -33,7 +33,7 @@ function chemlon_block_defs(): array
             'variants' => ['slideshow' => 'Fotky sa striedajú', 'single' => 'Jedna fotka'],
             'fields' => [
                 ['logo', 'toggle', 'Logo nad nadpisom', false, 'Logo je už v hlavičke nad fotkou, tu je navyše.'],
-                ['logo_image', 'image', 'Iné logo nad nadpisom (nepovinné)', 0, 'Bez neho sa použije nápis Chemlon. Najlepšie PNG alebo SVG s priehľadným pozadím.'],
+                ['logo_image', 'image', 'Iné logo nad nadpisom (nepovinné)', 0, 'Bez neho sa použije logo súboru. Najlepšie PNG alebo SVG s priehľadným pozadím.'],
                 ['title', 'text', 'Veľký nadpis', 'Piesne a tance *horného Zemplína*', 'Časť medzi *hviezdičkami* bude červenou kurzívou.'],
                 ['text', 'textarea', 'Text pod nadpisom', ''],
                 ['images', 'images', 'Fotky', [], 'Prvá fotka sa zobrazí hneď a použije sa aj pri zdieľaní na sociálnych sieťach. Na celú šírku obrazovky – ideálne aspoň 2400 px na šírku.', 1920],

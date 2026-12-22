@@ -9,9 +9,13 @@ defined('ABSPATH') || exit;
 add_action('customize_register', function (WP_Customize_Manager $wp): void {
     $wp->add_section('chemlon', ['title' => 'FS Chemlon', 'priority' => 30, 'description' => 'Poradie, texty a prechody častí úvodnej stránky upravíte priamo na stránke Úvod v editore blokov.']);
 
+    $wp->add_setting('chemlon_logo_style', ['default' => 'farebne', 'sanitize_callback' => fn($v) => in_array($v, ['farebne', 'jednofarebne', 'napis'], true) ? $v : 'farebne']);
+    $wp->add_control('chemlon_logo_style', ['section' => 'title_tagline', 'priority' => 8, 'label' => 'Vstavané logo súboru', 'type' => 'select',
+        'choices' => ['farebne' => 'Farebná čižma a nápis Chemlon', 'jednofarebne' => 'Čižma vo farbe nápisu', 'napis' => 'Len nápis Chemlon'],
+        'description' => 'Platí v hlavičke, v pätičke a nad nadpisom úvodu. Keď nižšie nahráte vlastné logo, použije sa to.']);
     $wp->add_setting('chemlon_logo_colors', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp->add_control('chemlon_logo_colors', ['section' => 'title_tagline', 'priority' => 9, 'label' => 'Logo vo vlastných farbách', 'type' => 'checkbox',
-        'description' => 'Bez zaškrtnutia web logo prefarbí (modré v hlavičke, biele na fotkách) – logo musí mať priehľadné pozadie (PNG alebo WebP). Bez vlastného loga sa použije vstavaný nápis Chemlon.']);
+        'description' => 'Bez zaškrtnutia web logo prefarbí (modré v hlavičke, biele na fotkách) – logo musí mať priehľadné pozadie (PNG alebo WebP). Týka sa len vlastného nahratého loga.']);
 
     $wp->add_setting('chemlon_share_image', ['default' => 0, 'sanitize_callback' => 'absint']);
     $wp->add_control(new WP_Customize_Media_Control($wp, 'chemlon_share_image', ['section' => 'chemlon', 'mime_type' => 'image', 'label' => 'Obrázok pri zdieľaní na sociálnych sieťach',

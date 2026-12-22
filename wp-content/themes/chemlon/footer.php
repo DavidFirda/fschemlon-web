@@ -11,7 +11,7 @@ $socials = chemlon_theme_socials();
   <span class="pas" aria-hidden="true"></span>
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <span class="footer-logo" role="img" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>"></span>
+      <?php echo chemlon_theme_logo('footer-logo', get_bloginfo('name')); ?>
       <?php if ($ready && ($claim = chemlon_option_l('footer_text')) !== ''): ?><p class="footer-claim"><?php echo esc_html($claim); ?></p><?php endif; ?>
       <?php if ($socials): ?>
         <p class="footer-follow"><?php esc_html_e('Sledujte nás', 'chemlon'); ?></p>

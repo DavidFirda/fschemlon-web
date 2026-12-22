@@ -211,6 +211,9 @@ class Chemlon_Import
             $name = basename($src);
             $existing = get_posts(['post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_chemlon_import', 'meta_value' => 'file:' . $name, 'lang' => '']);
             $id = $existing ? (int)$existing[0] : 0;
+            if ($id) {
+                chemlon_refresh_download($id, $src);
+            }
             if (!$id) {
                 $upload = wp_upload_bits($name, null, (string)file_get_contents($src));
                 if (!empty($upload['error'])) {
